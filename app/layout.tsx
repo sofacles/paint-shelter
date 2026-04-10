@@ -108,13 +108,10 @@ export default function RootLayout({
               </div>
             </div>
           </nav>
-          <div
-
-          >
+          <div>
             {children}
           </div>
         </div>
-
       </body>
     </html>
   );
