@@ -1,3 +1,19 @@
 Some things I learned while porting this project over:
 
-I
+In page.tsx, I want to render SEO-ready html but then have that html be replaced by my React SPA, so I go
+
+
+```
+return (
+    <div className="flex justify-around flex-wrap"> {theTiles}
+      <PaintSPA initialPaints={allPaints} />
+    </div>)
+
+```
+
+`theTiles` are creating on the server after the paints are fetched from the DB.
+PaintSPA has a 'use client' directive, but that doesn't mean it doesn't get run on the server!  BrowserRouter uses `document.something()` under the hood, so when Nextjs renders BrowserRouter on the server side, there is no document defined, so you see an error.
+
+Much like you have to in any other technology, like a `tansstack start` project with a SSR component for SEO and a SPA component for... the SPA, or a `.net core` app that has the server version of your component in a cshtml file and you add a client side app to the project for your SPA, you have to manage the showing and hiding of the server rendered and client rendered stuff.
+
+ 

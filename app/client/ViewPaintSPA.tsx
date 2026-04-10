@@ -11,7 +11,13 @@ export type PaintSPAPropsType = {
 
 export function PaintSPA({ initialPaints }: PaintSPAPropsType) {
     const [mounted, setMounted] = useState(false)
-    useEffect(() => setMounted(true), [])
+    useEffect(() => {
+        setMounted(true)
+        var serverGeneratedContent = document.getElementById("server-side-view-paints");
+        if (serverGeneratedContent) {
+            serverGeneratedContent.style.display = "none"
+        }
+    }, [])
 
     //This is to prevent a "document is not defined" warning in the browser while this component is being rendered on the server
     if (!mounted) return null  // server render: output nothing, let the SSR tiles show

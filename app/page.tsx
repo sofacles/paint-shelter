@@ -11,7 +11,12 @@ export default async function Home() {
   const client = await clientPromise
   const db = client.db('paints')
   const allPaintChips = await db.collection('paintCans').find({}).toArray()
-  const allPaints: Array<PaintType> = allPaintChips.map((p: PaintType) => ({ _id: p._id.toString(), name: p.name, imageName: p.imageName, brand: p.brand }))
+  const allPaints: Array<PaintType> = allPaintChips.map((p: PaintType) => {
+    return {
+      ...p,
+      _id: p._id.toString()
+    };
+  });
 
 
   let theTiles = allPaints?.map((chip: PaintType) => {
@@ -19,7 +24,43 @@ export default async function Home() {
   });
 
   return (
-    <div className="flex justify-around flex-wrap"> {theTiles}
-      <PaintSPA initialPaints={allPaints} />
+    <div className="">
+      <>  <form>
+        <h2 className="block md:hidden mt-4">
+          Show me opened paints that people want to get rid of
+        </h2>
+        <div className="items-baseline flex mt-4 max-h-[3rem]">
+          <span className="hidden md:inline  mr-2 md:mr-1">
+            Show me opened paints that people want to get rid of
+          </span>
+          <label htmlFor="milesFrom" className="mr-2  ">
+            within
+          </label>
+          <input
+            className="mr-2 w-[80px] rounded-md h-6"
+            type="text"
+            value="miles from"
+          />
+
+          <label htmlFor="milesFrom" className="mr-2">
+            miles of
+          </label>
+          <input
+            type="text"
+            className="mr-2 w-[80px]  rounded-md h-6"
+            value=""
+          />
+          <input
+            className="bg-emerald-100 flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 p-2 rounded-md"
+            type="submit"
+            value="OK"
+          />
+        </div>
+
+      </form>
+        <div id="server-side-view-paints" className="flex justify-around flex-wrap">{theTiles}</div>
+        <PaintSPA initialPaints={allPaints} />
+      </>
+
     </div>)
 }
