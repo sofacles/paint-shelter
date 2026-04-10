@@ -1,0 +1,33 @@
+"use client"
+import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import type { PaintType } from '@/lib/types';
+import GiveAwayPaint from './give-away-paint/GiveAwayPaint';
+import ViewPaints from './ViewPaints';
+import NavBar from './NavBar';
+export type PaintSPAPropsType = {
+    initialPaints: Array<PaintType>
+}
+
+export function PaintSPA({ initialPaints }: PaintSPAPropsType) {
+    const [mounted, setMounted] = useState(false)
+    useEffect(() => setMounted(true), [])
+
+    //This is to prevent a "document is not defined" warning in the browser while this component is being rendered on the server
+    if (!mounted) return null  // server render: output nothing, let the SSR tiles show
+
+    return (
+        <BrowserRouter>
+            <div>
+                <NavBar />
+                <Routes>
+                    <Route path="/" element={<ViewPaints initialPaints={initialPaints} />} />
+                    <Route path="/give-away" element={<GiveAwayPaint />} />
+                </Routes>
+            </div>
+
+        </BrowserRouter>
+    )
+
+}
+
