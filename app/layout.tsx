@@ -32,10 +32,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <div className="min-h-screen bg-gray-100 flex flex-col  py-6 px-6 lg:px-8  min-w-fit">
-
-          <div>
-            {children}
-          </div>
+          {children}
         </div>
       </body>
     </html>

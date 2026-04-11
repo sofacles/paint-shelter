@@ -19,7 +19,7 @@ export const ImageTile = ({ paintUnit }: PaintTileProps) => {
 
     return (
 
-        <div className={`p-4 h-128 min-h-full`} style={rgbStyle}>
+        <div className={`p-4 h-64 m-2 min-h-full`} style={rgbStyle}>
             {paintUnit.imageName ? (
                 <img alt="paint color" width={200} src={`/paintImages/${paintUnit.imageName}.jpeg`} />
             ) : (
