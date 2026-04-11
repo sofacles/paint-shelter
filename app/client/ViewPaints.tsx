@@ -42,7 +42,6 @@ function ViewPaints({ initialPaints }: ViewPaintsPropsType) {
     return (
         <>
             <ZipCode onUpdated={handleZipCodeChange} value={zipObj} />
-
             <div className="flex justify-around flex-wrap"> {theTiles}</div>
         </>
     );
