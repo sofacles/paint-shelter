@@ -4,7 +4,8 @@ import { ImageTile } from '@/app/client/ImageTile';
 import { PaintSPA } from "@/app/client/ViewPaintSPA"
 import ServerNavBar from "@/app/server/NavBar";
 
-
+//Every SSR page route replaces the contents of  server-side-some-id with a client side SPA.  The nav bar is rendered by both the SSR 
+//component and the SPA.  I might not make a server side view for every route. 
 
 export default async function Home() {
 
@@ -25,7 +26,7 @@ export default async function Home() {
   });
 
   return (
-    <div className="flex justify-around flex-wrap">
+    <div>
 
       <div id="server-side-view-paints" >
         <ServerNavBar />
@@ -62,7 +63,7 @@ export default async function Home() {
           </div>
 
         </form>
-        <div>{theTiles}</div>
+        <div className="flex justify-around flex-wrap">{theTiles}</div>
       </div>
       <PaintSPA initialPaints={allPaints} />
     </div>)
