@@ -16,4 +16,6 @@ PaintSPA has a 'use client' directive, but that doesn't mean it doesn't get run 
 
 Much like you have to in any other technology, like a `tansstack start` project with a SSR component for SEO and a SPA component for... the SPA, or a `.net core` app that has the server version of your component in a cshtml file and you add a client side app to the project for your SPA, you have to manage the showing and hiding of the server rendered and client rendered stuff.
 
+ Tailwind note: if you have two class names that have the same specificity, like hidden and md:block, you might think it matters what order you put these things into your className string.  No.  What matters is what order they appear in the css itself!
+
  
