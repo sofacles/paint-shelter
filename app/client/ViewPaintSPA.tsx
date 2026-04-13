@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import type { PaintType } from '@/lib/types';
 import GiveAwayPaint from './give-away-paint/GiveAwayPaint';
 import ViewPaints from './ViewPaints';
+import ThankYou from './ThankYou';
 import NavBar from './NavBar';
 import { ThirdColorProvider } from './give-away-paint/third-color/ThirdColorContext';
 export type PaintSPAPropsType = {
@@ -32,7 +33,9 @@ export function PaintSPA({ initialPaints }: PaintSPAPropsType) {
                     <Route path="/" element={<ViewPaints initialPaints={initialPaints} />} />
                     <Route path="/give-away" element={<ThirdColorProvider>
                         <GiveAwayPaint />
-                    </ThirdColorProvider>} />
+                    </ThirdColorProvider>}
+                    />
+                    <Route path="/thank-you" element={<ThankYou />} />
 
                 </Routes>
             </div>
