@@ -9,6 +9,12 @@ export type PaintType = {
     quantity: string;
     sheen: string;
     zipCode: string;
+    postedOn: Date;
+};
+
+// For inserts — no _id (Mongo generates it), postedOn gets set at insert time
+export type NewPaint = Omit<PaintType, '_id' | 'postedOn'> & {
+    postedOn?: Date;
 };
 
 export type PaintTileProps = {

@@ -15,6 +15,8 @@ import ValidatedSelectOtherInput from "@/app/client/give-away-paint/select-other
 
 import ValidatedStep1 from "@/app/client/ValidatedStep1";
 import { PostPaint } from "@/app/client/PaintService";
+import { NewPaint } from "@/lib/types";
+import { addNewPaint } from '@/api/paint';
 
 function GiveAwayPaint() {
     const navigate = useNavigate();
@@ -24,9 +26,17 @@ function GiveAwayPaint() {
     const { getValues, handleSubmit } = methods;
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
-        const response = await PostPaint(data);
-
-        if (response && response.status === 201) {
+        debugger;
+        const theNewPaint: NewPaint = {
+            ...data,
+            emailConfirmed: false,
+            emailRef: 'foo',
+            imageName: 'blah',
+            rgb: (data.oneOf.rgb) || "no rgb"
+        }
+        const response = await addNewPaint(theNewPaint);
+        debugger;
+        if (response) {
             navigate("/thank-you");
         }
     };

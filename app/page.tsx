@@ -44,7 +44,7 @@ export default async function Home() {
             <input
               className="mr-2 w-[80px] rounded-md h-6"
               type="text"
-              defaultValue="miles from"
+              defaultValue="20"
             />
 
             <label htmlFor="milesFrom" className="mr-2">
@@ -53,7 +53,7 @@ export default async function Home() {
             <input
               type="text"
               className="mr-2 w-[80px]  rounded-md h-6"
-              defaultValue=""
+              defaultValue="98122"
             />
             <input
               className="bg-emerald-100 flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 p-2 rounded-md"
