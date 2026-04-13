@@ -81,16 +81,15 @@ function GiveAwayPaint() {
                                     edit step 1
                                 </a>
                             </div>
-                            <div
-                                className={`flex flex-row justify-center ${getValues("oneOf.uploadPhoto.data")?.name ? "" : "hidden"
-                                    }`}
-                            >
-                                <img
-                                    src={getValues("oneOf.uploadPhoto.preview")}
-                                    width="100px"
-                                    height="100px"
-                                />
-                            </div>
+                            {getValues("oneOf.uploadPhoto.data")?.name && (
+                                <div className="flex flex-row justify-center">
+                                    <img
+                                        src={getValues("oneOf.uploadPhoto.preview")}
+                                        width="100px"
+                                        height="100px"
+                                    />
+                                </div>
+                            )}
 
                             <span
                                 style={selectedColorText}

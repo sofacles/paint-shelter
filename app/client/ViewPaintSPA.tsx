@@ -5,6 +5,7 @@ import type { PaintType } from '@/lib/types';
 import GiveAwayPaint from './give-away-paint/GiveAwayPaint';
 import ViewPaints from './ViewPaints';
 import NavBar from './NavBar';
+import { ThirdColorProvider } from './give-away-paint/third-color/ThirdColorContext';
 export type PaintSPAPropsType = {
     initialPaints: Array<PaintType>
 }
@@ -29,7 +30,9 @@ export function PaintSPA({ initialPaints }: PaintSPAPropsType) {
                 <Routes>
 
                     <Route path="/" element={<ViewPaints initialPaints={initialPaints} />} />
-                    <Route path="/give-away" element={<GiveAwayPaint />} />
+                    <Route path="/give-away" element={<ThirdColorProvider>
+                        <GiveAwayPaint />
+                    </ThirdColorProvider>} />
 
                 </Routes>
             </div>
