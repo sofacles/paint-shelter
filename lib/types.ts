@@ -1,3 +1,9 @@
+export type PersonWithEmail = {
+    email: string;
+    secret: string, // AKA slug.  When a user replies to the automatic PostPaint email, the URL will need to have the secret in it.
+    emailConfirmed: boolean;
+}
+
 export type PaintType = {
     _id: string;
     emailConfirmed: boolean;
@@ -15,6 +21,7 @@ export type PaintType = {
 // For inserts — no _id (Mongo generates it), postedOn gets set at insert time
 export type NewPaint = Omit<PaintType, '_id' | 'postedOn'> & {
     postedOn?: Date;
+    email: string;
 };
 
 export type PaintTileProps = {
