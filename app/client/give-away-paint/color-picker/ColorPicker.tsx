@@ -6,6 +6,7 @@ import ThirdColorControl from "../third-color/ThirdColorControl";
 import { ThirdColorContext } from "../third-color/ThirdColorContext";
 
 import "@/app/app.css"
+import "@/app/client/give-away-paint/color-picker/color-picker.css"
 
 export type ColorPickerProps = {
   onColorChosen: (color: string) => void;
