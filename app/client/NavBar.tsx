@@ -69,12 +69,12 @@ const NavBar = () => {
                         </Link>
                     </li>
                     <li>
-                        <a
-                            href="/admin"
+                        <Link
+                            to="/admin"
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underlinepr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
                         >
                             Admin
-                        </a>
+                        </Link>
                     </li>
                 </ul>
             </div>

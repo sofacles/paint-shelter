@@ -12,11 +12,20 @@ export default async function Home() {
 
   const client = await clientPromise
   const db = client.db('paints')
-  const allPaintChips = await db.collection('paintCans').find({}).toArray()
-  const allPaints: Array<PaintType> = allPaintChips.map((p: PaintType) => {
+  const allPaintChips = await db.collection<PaintType>('paintCans').find({}).toArray()
+  const allPaints: Array<PaintType> = allPaintChips.map((p) => {
     return {
-      ...p,
-      _id: p._id.toString()
+      _id: p._id.toString(),
+      emailConfirmed: p.emailConfirmed,
+      emailRef: p.emailRef.toString(),
+      rgb: p.rgb,
+      name: p.name,
+      imageName: p.imageName,
+      brand: p.brand,
+      quantity: p.quantity,
+      sheen: p.sheen,
+      zipCode: p.zipCode,
+      postedOn: p.postedOn
     };
   });
 
