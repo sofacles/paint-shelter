@@ -50,7 +50,6 @@ function GiveAwayPaint() {
         }
 
         const response = await addNewPaint(theNewPaint);
-        debugger;
         if (response) {
             navigate("/thank-you");
         }

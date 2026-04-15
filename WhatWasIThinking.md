@@ -23,3 +23,5 @@ Much like you have to in any other technology, like a `tansstack start` project 
  When I replace the server nav bar with the client navbar, the nav renders in a style that doesn't respect md: and sm: styles in the first render.  Apparently any style in a @media only gets applied after the first paint.  So, I could maybe useRef on some DOM element and set a state variable to that to know which version of two navBars to render...
  But that seems to go against how Tailwind and react generally work.  I should really try tor a responsive design.
 I gave up and just let the client side render it. For some reason I don't see the flash of non md: content when I cut the <ul> of links out of the server side nav bar.
+
+Before I try to get image uploading working, I'm going to get the admin page working and deploy this thing to Vercel.

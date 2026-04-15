@@ -41,3 +41,5 @@ export {
     DEFAULT_UPLOAD_PHOTO,
     OPTION_DEFAULT,
 };
+
+export const ACCESS_TOKEN_LIFESPAN = 60 * 40;
