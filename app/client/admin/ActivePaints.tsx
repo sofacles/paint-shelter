@@ -1,6 +1,5 @@
 'use client'
 import { PaintCan } from "./PaintCan";
-import Admin from "./Admin";
 import type { AdminPaintType } from "@/lib/types";
 
 type ActivePaintsProps = {
@@ -17,7 +16,7 @@ const ActivePaints = (props: ActivePaintsProps) => {
 
   return (
     <div>
-      <Admin />
+
       <span>ActivePaints on the client</span>
       <table>
         <thead>
