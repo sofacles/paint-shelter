@@ -3,8 +3,8 @@
 import type { PaintTileProps } from '@/lib/types';
 import ComplementaryColor from "@/lib/OppositeColor";
 
-export const ImageTile = ({ paintUnit }: PaintTileProps) => {
-    const { name, rgb, zipCode } = paintUnit;
+export const ImageTile = ({ paint }: PaintTileProps) => {
+    const { name, rgb, zipCode } = paint;
     const rgbStyle = {
         backgroundColor: `#${rgb}`,
     };
@@ -20,8 +20,8 @@ export const ImageTile = ({ paintUnit }: PaintTileProps) => {
     return (
 
         <div className={`p-4 h-64 m-2 min-h-full`} style={rgbStyle}>
-            {paintUnit.imageName ? (
-                <img alt="paint color" width={200} src={`/paintImages/${paintUnit.imageName}.jpeg`} />
+            {paint.imageName ? (
+                <img alt="paint color" width={200} src={`/paintImages/${paint.imageName}.jpeg`} />
             ) : (
                 <img
                     alt="paint color"

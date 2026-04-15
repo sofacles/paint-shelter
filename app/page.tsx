@@ -31,7 +31,7 @@ export default async function Home() {
 
 
   let theTiles = allPaints?.map((chip: PaintType) => {
-    return <ImageTile key={chip._id.toString()} paintUnit={chip} />;
+    return <ImageTile key={chip._id.toString()} paint={chip} />;
   });
 
   return (

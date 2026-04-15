@@ -39,16 +39,30 @@ export default async function Home() {
     }
   ]).toArray()
 
+  const allPaints: Array<AdminPaintType> = paintsWithEmails.map((p) => {
+    return {
+      _id: p._id.toString(),
+      emailConfirmed: p.emailConfirmed,
+      email: p.email,
+      rgb: p.rgb,
+      name: p.name,
+      imageName: p.imageName,
+      brand: p.brand,
+      quantity: p.quantity,
+      sheen: p.sheen,
+      zipCode: p.zipCode,
+      postedOn: p.postedOn
+    };
+  });
 
-
-  let theTiles = paintsWithEmails?.map((chip: AdminPaintType) => {
-    return <ImageTile key={chip._id.toString()} paintUnit={chip} />;
+  let theTiles = allPaints?.map((chip: AdminPaintType) => {
+    return <ImageTile key={chip._id.toString()} paint={chip} />;
   });
 
   return (
     <div>
       <PaintChipAdmin />
 
-      <AdminSPA initialPaints={paintsWithEmails} />
+      <AdminSPA initialPaints={allPaints} />
     </div>)
 }

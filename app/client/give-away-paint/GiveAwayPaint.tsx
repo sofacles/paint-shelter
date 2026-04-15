@@ -25,15 +25,30 @@ function GiveAwayPaint() {
     const methods = useForm<Inputs>({ mode: "all" });
     const { getValues, handleSubmit } = methods;
 
-    const onSubmit: SubmitHandler<Inputs> = async (data) => {
+    const onSubmit: SubmitHandler<Inputs> = async (data: Inputs) => {
         debugger;
+        const {
+            email,
+            oneOf,
+            name,
+            brand,
+            quantity,
+            sheen,
+            zipCode
+        } = data;
         const theNewPaint: NewPaint = {
-            ...data,
+            brand,
+            emailRef: "",
+            email,
             emailConfirmed: false,
-            emailRef: 'foo',
-            imageName: 'blah',
-            rgb: (data.oneOf.rgb) || "no rgb"
+            imageName: '',
+            name,
+            rgb: (oneOf.rgb) || "no rgb",
+            quantity,
+            sheen,
+            zipCode
         }
+
         const response = await addNewPaint(theNewPaint);
         debugger;
         if (response) {

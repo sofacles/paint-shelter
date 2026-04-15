@@ -14,6 +14,9 @@ export const PaintCan = (props: AdminPaintTypeCanProps) => {
     height: "90%",
   };
 
+  if (!paint || !paint.rgb) {
+    debugger;
+  }
   const rgbStyle = {
     backgroundColor: `#${paint.rgb}`,
     height: "30px",
@@ -61,9 +64,7 @@ export const PaintCan = (props: AdminPaintTypeCanProps) => {
           <div style={rgbStyle} />
         )}
       </BTD>
-      <BTD title={paint.emailRef}>{`...${paint.emailRef.slice(
-        -6
-      )}`}</BTD>
+      <BTD>{paint.email}</BTD>
       <BTD>
         email confirmed?
         <input

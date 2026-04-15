@@ -12,7 +12,7 @@ const ActivePaints = (props: ActivePaintsProps) => {
   const handleDelete = (id: string) => { }
 
   let thePaints = paints.map((chip) => {
-    return <PaintCan key={chip._id} paintUnit={chip} onDelete={handleDelete} />;
+    return <PaintCan key={chip._id} paint={chip} onDelete={handleDelete} />;
   });
 
   return (

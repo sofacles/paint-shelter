@@ -37,7 +37,7 @@ function ViewPaints({ initialPaints }: ViewPaintsPropsType) {
     };
 
     let theTiles = paints?.map((chip) => {
-        return <ImageTile key={chip._id.toString()} paintUnit={chip} />;
+        return <ImageTile key={chip._id.toString()} paint={chip} />;
     });
     return (
         <>

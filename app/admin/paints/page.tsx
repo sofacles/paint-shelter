@@ -31,10 +31,26 @@ const PaintChipAdmin = async () => {
                 emailConfirmed: '$person.emailConfirmed'
             }
         }
-    ]).toArray()
+    ])
+        .toArray();
 
-
-    let thePaints = paintsWithEmails.map((chip) => {
+    const allPaints: Array<AdminPaintType> = paintsWithEmails.map((p) => {
+        return {
+            _id: p._id.toString(),
+            emailConfirmed: p.emailConfirmed,
+            emailRef: p.emailRef.toString(),
+            email: p.email,
+            rgb: p.rgb,
+            name: p.name,
+            imageName: p.imageName,
+            brand: p.brand,
+            quantity: p.quantity,
+            sheen: p.sheen,
+            zipCode: p.zipCode,
+            postedOn: p.postedOn
+        };
+    });
+    let thePaints = allPaints.map((chip) => {
         return <PaintCan key={chip._id} paint={chip} />;
     });
 

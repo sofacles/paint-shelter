@@ -28,7 +28,7 @@ export type AdminPaintType = PaintType & {
     email: string
 }
 export type PaintTileProps = {
-    paintUnit: PaintType;
+    paint: PaintType;
 };
 
 export interface RGB {
