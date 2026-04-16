@@ -1,5 +1,5 @@
 'use client'
-import { PaintCan } from "./PaintCan";
+import { AdminPaintCanRow } from "./AdminPaintCanRow";
 import type { AdminPaintType } from "@/lib/types";
 
 type ActivePaintsProps = {
@@ -11,7 +11,7 @@ const ActivePaints = (props: ActivePaintsProps) => {
   const handleDelete = (id: string) => { }
 
   let thePaints = paints.map((chip) => {
-    return <PaintCan key={chip._id} paint={chip} onDelete={handleDelete} />;
+    return <AdminPaintCanRow key={chip._id} paint={chip} onDelete={handleDelete} />;
   });
 
   return (

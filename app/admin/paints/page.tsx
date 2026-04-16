@@ -1,6 +1,6 @@
 import { PaintType, AdminPaintType } from '@/lib/types'
 import clientPromise from '@/lib/dbAccess'
-import PaintCan from '@/app/admin/paints/PaintCan';
+import AdminPaintCanRow from '@/app/admin/paints/AdminPaintCanRow';
 
 const PaintChipAdmin = async () => {
     const client = await clientPromise
@@ -51,7 +51,7 @@ const PaintChipAdmin = async () => {
         };
     });
     let thePaints = allPaints.map((chip) => {
-        return <PaintCan key={chip._id} paint={chip} />;
+        return <AdminPaintCanRow key={chip._id} paint={chip} />;
     });
 
     return (

@@ -3,7 +3,7 @@ import BTD from "@/app/admin/BorderedTableCell";
 import type { AdminPaintType } from '@/lib/types'
 
 
-const PaintCan = (props: { paint: AdminPaintType }) => {
+const AdminPaintCanRow = (props: { paint: AdminPaintType }) => {
     const { paint } = props;
     const imgStyle = {
         height: "90%",
@@ -14,9 +14,6 @@ const PaintCan = (props: { paint: AdminPaintType }) => {
         height: "30px",
         width: "160px",
     };
-
-
-
 
 
     return (
@@ -51,4 +48,4 @@ const PaintCan = (props: { paint: AdminPaintType }) => {
 };
 
 
-export default PaintCan;
+export default AdminPaintCanRow;
