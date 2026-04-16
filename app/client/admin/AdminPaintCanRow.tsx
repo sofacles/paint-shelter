@@ -8,7 +8,7 @@ interface AdminPaintCanProps {
   onDelete: (id: string) => void;
 }
 
-export const AdminPaintCanRow = (props: AdminPaintTypeCanProps) => {
+export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
   const { paint, onDelete } = props;
   const emailConfirmedRef = useRef<HTMLInputElement>(null);
   const imgStyle = {
@@ -68,7 +68,6 @@ export const AdminPaintCanRow = (props: AdminPaintTypeCanProps) => {
         <button
           className="bg-emerald-400 border-2 rounded-md p-1  hover:border-red-500"
           onClick={async (e) => {
-            debugger;
             const a = await deletePaint(paint._id)
             debugger;
           }}
