@@ -14,7 +14,6 @@ import {
 import ValidatedSelectOtherInput from "@/app/client/give-away-paint/select-other-input/ValidatedSelectOtherInput";
 
 import ValidatedStep1 from "@/app/client/ValidatedStep1";
-import { PostPaint } from "@/app/client/PaintService";
 import { NewPaint } from "@/lib/types";
 import { addNewPaint } from '@/api/paint';
 
