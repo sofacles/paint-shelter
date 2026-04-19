@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 import clientPromise from '@/lib/dbAccess'
 import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import { ObjectId, type Document } from 'mongodb'
+import { revalidatePath } from "next/cache";
 
 
 export async function addNewPaint(newPaint: NewPaint) {
@@ -27,13 +28,13 @@ export async function addNewPaint(newPaint: NewPaint) {
         return { success: false, error: `${err}` }
     }
 
-
     try {
         const result = await db.collection('paintCans').insertOne({
             ...newPaint,
             emailRef: personWithEmailResult.insertedId
         });
-        return { success: true, newPaint, result: result.insertedId }
+        revalidatePath('/')
+        return { success: true, newPaint: newPaint, result: result.insertedId.toString() }
     } catch (err) {
         return { success: false, error: `${err}` }
     }

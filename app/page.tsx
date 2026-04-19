@@ -3,6 +3,7 @@ import type { PaintType } from '@/lib/types';
 import { ImageTile } from '@/app/client/ImageTile';
 import { PaintSPA } from "@/app/client/ViewPaintSPA"
 import ServerNavBar from "@/app/server/NavBar";
+import { convertToPaintType } from '@/lib/serverUtils';
 
 //Every SSR page route replaces the contents of  server-side-some-id with a client side SPA.  The nav bar is rendered by both the SSR 
 //component and the SPA.  I might not make a server side view for every route. 
@@ -14,19 +15,7 @@ export default async function Home() {
   const db = client.db('paints')
   const allPaintChips = await db.collection<PaintType>('paintCans').find({}).toArray()
   const allPaints: Array<PaintType> = allPaintChips.map((p) => {
-    return {
-      _id: p._id.toString(),
-      emailConfirmed: p.emailConfirmed,
-      emailRef: p.emailRef.toString(),
-      rgb: p.rgb,
-      name: p.name,
-      imageName: p.imageName,
-      brand: p.brand,
-      quantity: p.quantity,
-      sheen: p.sheen,
-      zipCode: p.zipCode,
-      postedOn: p.postedOn
-    };
+    return convertToPaintType(p)
   });
 
 

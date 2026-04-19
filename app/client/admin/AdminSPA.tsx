@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import Admin from "./Admin";
 import ActivePaints from '@/app/client/admin/ActivePaints';
 import type { AdminPaintType } from '@/lib/types';
 

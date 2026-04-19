@@ -4,6 +4,7 @@ import PaintChipAdmin from '@/app/admin/paints/page'
 import { ImageTile } from '@/app/client/ImageTile';
 import AdminSPA from "@/app/client/admin/AdminSPA"
 import ServerNavBar from "@/app/server/NavBar";
+import { convertToAdminPaintType } from '@/lib/serverUtils';
 
 
 export default async function Home() {
@@ -25,34 +26,24 @@ export default async function Home() {
     },
     {
       $project: {                      // shape the output
-        name: 1,
+
         brand: 1,
+        email: '$person.email',
+        emailConfirmed: '$person.emailConfirmed',
+        emailRef: 1,
+        imageName: 1,
+        name: 1,
+        postedOn: 1,
+        quantity: 1,
         rgb: 1,
         sheen: 1,
-        quantity: 1,
         zipCode: 1,
-        imageName: 1,
-        postedOn: 1,
-        email: '$person.email',
-        emailConfirmed: '$person.emailConfirmed'
       }
     }
   ]).toArray()
 
   const allPaints: Array<AdminPaintType> = paintsWithEmails.map((p) => {
-    return {
-      _id: p._id.toString(),
-      emailConfirmed: p.emailConfirmed,
-      email: p.email,
-      rgb: p.rgb,
-      name: p.name,
-      imageName: p.imageName,
-      brand: p.brand,
-      quantity: p.quantity,
-      sheen: p.sheen,
-      zipCode: p.zipCode,
-      postedOn: p.postedOn
-    };
+    return convertToAdminPaintType(p);
   });
 
   let theTiles = allPaints?.map((chip: AdminPaintType) => {

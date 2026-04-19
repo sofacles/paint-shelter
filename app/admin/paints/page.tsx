@@ -1,6 +1,7 @@
 import { PaintType, AdminPaintType } from '@/lib/types'
 import clientPromise from '@/lib/dbAccess'
 import AdminPaintCanRow from '@/app/admin/paints/AdminPaintCanRow';
+import { convertToAdminPaintType } from '@/lib/serverUtils';
 
 const PaintChipAdmin = async () => {
     const client = await clientPromise
@@ -35,20 +36,7 @@ const PaintChipAdmin = async () => {
         .toArray();
 
     const allPaints: Array<AdminPaintType> = paintsWithEmails.map((p) => {
-        return {
-            _id: p._id.toString(),
-            emailConfirmed: p.emailConfirmed,
-            emailRef: p.emailRef.toString(),
-            email: p.email,
-            rgb: p.rgb,
-            name: p.name,
-            imageName: p.imageName,
-            brand: p.brand,
-            quantity: p.quantity,
-            sheen: p.sheen,
-            zipCode: p.zipCode,
-            postedOn: p.postedOn
-        };
+        return convertToAdminPaintType(p)
     });
     let thePaints = allPaints.map((chip) => {
         return <AdminPaintCanRow key={chip._id} paint={chip} />;

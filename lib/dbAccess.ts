@@ -13,7 +13,7 @@ let clientPromise: Promise<MongoClient>
 if (process.env.NODE_ENV === 'development') {
     // In dev, preserve client across hot reloads
     if (!(global as any)._mongoClientPromise) {
-        client = new MongoClient(uri)
+        client = new MongoClient(uri || '')
         const promise = client.connect()
         // Clear the cache if connection fails so the next request can retry
         promise.catch((ex) => {
@@ -25,7 +25,8 @@ if (process.env.NODE_ENV === 'development') {
     }
     clientPromise = (global as any)._mongoClientPromise
 } else {
-    client = new MongoClient(uri)
+    console.log(`Here in dbAccess, the mongo uri is ${uri}`)
+    client = new MongoClient(uri || '')
     clientPromise = client.connect()
 }
 
