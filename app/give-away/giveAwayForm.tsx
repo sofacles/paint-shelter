@@ -15,6 +15,7 @@ import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/Valida
 
 import ValidatedStep1 from "@/app/client/ValidatedStep1";
 import { NewPaint } from "@/lib/types";
+import { ThirdColorProvider } from "./third-color/ThirdColorContext";
 
 function GiveAwayPaint() {
     const router = useRouter();
@@ -24,6 +25,7 @@ function GiveAwayPaint() {
     const { getValues, handleSubmit } = methods;
 
     const onSubmit: SubmitHandler<Inputs> = async (data: Inputs) => {
+        debugger;
         const {
             email,
             oneOf,
@@ -69,94 +71,96 @@ function GiveAwayPaint() {
     };
 
     return (
-        <div className="mt-8 bg-green-50 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
-            <div className="py-8 px-6 shadow rounded-lg sm:px-10 ">
-                <FormProvider {...methods}>
-                    <form
-                        className="space-y-6 mb-0"
-                        name="give-away-paint"
-                        data-testid="give-away-paint-form"
-                        encType="multipart/form-data"
-                        onSubmit={handleSubmit(onSubmit)}
-                    >
-                        <h1 className="text-lg font-semibold text-emerald-700">
-                            Give somebody your old paint.
-                        </h1>
-
-                        <section
-                            className={`space-y-6 mb-0 ${step1Completed ? "hidden" : ""}`}
+        <ThirdColorProvider>
+            <div className="mt-8 bg-green-50 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
+                <div className="py-8 px-6 shadow rounded-lg sm:px-10 ">
+                    <FormProvider {...methods}>
+                        <form
+                            className="space-y-6 mb-0"
+                            name="give-away-paint"
+                            data-testid="give-away-paint-form"
+                            encType="multipart/form-data"
+                            onSubmit={handleSubmit(onSubmit)}
                         >
-                            <ValidatedStep1 onDone={() => setStep1Completed(true)} />
-                        </section>
+                            <h1 className="text-lg font-semibold text-emerald-700">
+                                Give somebody your old paint.
+                            </h1>
 
-                        <section
-                            className={`space-y-6 mb-0 ${step1Completed ? "" : "hidden"}`}
-                        >
-                            <div className="w-full pr-16 text-right">
-                                <a
-                                    href="#"
-                                    className="p-1 text-sm t underline text-emerald-500 hover:no-underline hover:bg-emerald-100"
-                                    onClick={() => {
-                                        setStep1Completed(false);
-                                    }}
-                                >
-                                    edit step 1
-                                </a>
-                            </div>
-                            {getValues("oneOf.uploadPhoto.data")?.name && (
-                                <div className="flex flex-row justify-center">
-                                    <img
-                                        src={getValues("oneOf.uploadPhoto.preview")}
-                                        width="100px"
-                                        height="100px"
-                                    />
-                                </div>
-                            )}
-
-                            <span
-                                style={selectedColorText}
-                                className="text-2xl flex flex-row justify-center"
+                            <section
+                                className={`space-y-6 mb-0 ${step1Completed ? "hidden" : ""}`}
                             >
-                                this was  #{getValues("oneOf.rgb")}
-                            </span>
-                        </section>
+                                <ValidatedStep1 onDone={() => setStep1Completed(true)} />
+                            </section>
 
-                        <LabeledInput id="name" label="Color name" />
-                        <ValidatedSelectOtherInput
-                            id="brand"
-                            initialValues={DEFAULT_PAINTS}
-                        />
-                        <ValidatedSelectOtherInput
-                            id="quantity"
-                            initialValues={DEFAULT_QUANTITIES}
-                        />
+                            <section
+                                className={`space-y-6 mb-0 ${step1Completed ? "" : "hidden"}`}
+                            >
+                                <div className="w-full pr-16 text-right">
+                                    <a
+                                        href="#"
+                                        className="p-1 text-sm t underline text-emerald-500 hover:no-underline hover:bg-emerald-100"
+                                        onClick={() => {
+                                            setStep1Completed(false);
+                                        }}
+                                    >
+                                        edit step 1
+                                    </a>
+                                </div>
+                                {getValues("oneOf.uploadPhoto.data")?.name && (
+                                    <div className="flex flex-row justify-center">
+                                        <img
+                                            src={getValues("oneOf.uploadPhoto.preview")}
+                                            width="100px"
+                                            height="100px"
+                                        />
+                                    </div>
+                                )}
 
-                        <LabeledInput id="email" inputType="email" label="Email" />
-                        <LabeledInput
-                            id="confirmEmail"
-                            inputType="email"
-                            label="Confirm email"
-                        />
+                                <span
+                                    style={selectedColorText}
+                                    className="text-2xl flex flex-row justify-center"
+                                >
+                                    this was  #{getValues("oneOf.rgb")}
+                                </span>
+                            </section>
 
-                        <ValidatedSelectOtherInput
-                            id="sheen"
-                            initialValues={DEFAULT_SHEENS}
-                        />
-
-                        <LabeledInput id="zipCode" label="Zip code" />
-
-                        <div className="sm:flex sm:flex-wrap sm:justify-end">
-                            <input
-                                className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
-                                type="submit"
-                                value="save"
-                                id="save"
+                            <LabeledInput id="name" label="Color name" />
+                            <ValidatedSelectOtherInput
+                                id="brand"
+                                initialValues={DEFAULT_PAINTS}
                             />
-                        </div>
-                    </form>
-                </FormProvider>
+                            <ValidatedSelectOtherInput
+                                id="quantity"
+                                initialValues={DEFAULT_QUANTITIES}
+                            />
+
+                            <LabeledInput id="email" inputType="email" label="Email" />
+                            <LabeledInput
+                                id="confirmEmail"
+                                inputType="email"
+                                label="Confirm email"
+                            />
+
+                            <ValidatedSelectOtherInput
+                                id="sheen"
+                                initialValues={DEFAULT_SHEENS}
+                            />
+
+                            <LabeledInput id="zipCode" label="Zip code" />
+
+                            <div className="sm:flex sm:flex-wrap sm:justify-end">
+                                <input
+                                    className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
+                                    type="submit"
+                                    value="save"
+                                    id="save"
+                                />
+                            </div>
+                        </form>
+                    </FormProvider>
+                </div>
             </div>
-        </div>
+        </ThirdColorProvider>
     );
 }
 
