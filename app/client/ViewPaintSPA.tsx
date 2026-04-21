@@ -29,8 +29,8 @@ export function PaintSPA({ initialPaints }: PaintSPAPropsType) {
             <div>
                 <NavBar />
                 <Routes>
-
                     <Route path="/" element={<ViewPaints initialPaints={initialPaints} />} />
+                    <Route path="/view-paints" element={<ViewPaints initialPaints={initialPaints} />} />
                     <Route path="/give-away" element={<ThirdColorProvider>
                         <GiveAwayPaint />
                     </ThirdColorProvider>}

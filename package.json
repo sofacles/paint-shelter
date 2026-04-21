@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "nuke": "rm -rf .next && pnpm dev"
   },
   "dependencies": {
     "@hookform/error-message": "^2.0.1",
