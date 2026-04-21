@@ -1,5 +1,7 @@
+'use client'
+
 import { useContext } from "react";
-import "../../../app.css"
+import "@/app/app.css"
 import { ThirdColorContext } from "../third-color/ThirdColorContext";
 import ComplementaryColor from "./OppositeColor";
 import { RGB } from "@/lib/types";
@@ -44,6 +46,7 @@ const ColorPixel = ({ r, g, b, updateSelectedValue }: ColorPixelProps) => {
       data-testid={`pixel-${hexValue}`}
       className="color-pixel"
       onClick={() => {
+        debugger;
         setBlueValue({ ...blueValue, selectedHexValue: hexValue });
         updateSelectedValue(hexValue);
       }}

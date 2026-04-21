@@ -1,12 +1,13 @@
+'use client'
 import { FocusEvent, useContext, useState } from "react";
 
 import { ColorPixel } from "./ColorPixel";
-import ComplementaryColor from "./OppositeColor";
-import ThirdColorControl from "../third-color/ThirdColorControl";
-import { ThirdColorContext } from "../third-color/ThirdColorContext";
+import ComplementaryColor from '@/lib/OppositeColor';
+import ThirdColorControl from "@/app/give-away/third-color/ThirdColorControl";
+import { ThirdColorContext } from "@/app/give-away/third-color/ThirdColorContext";
 
 import "@/app/app.css"
-import "@/app/client/give-away-paint/color-picker/color-picker.css"
+import "@/app/give-away/color-picker/color-picker.css"
 
 export type ColorPickerProps = {
   onColorChosen: (color: string) => void;

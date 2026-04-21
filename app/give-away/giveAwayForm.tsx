@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 
 import { Inputs } from "@/lib/types";
@@ -11,13 +11,13 @@ import {
     DEFAULT_QUANTITIES,
     DEFAULT_SHEENS,
 } from "@/lib/constants";
-import ValidatedSelectOtherInput from "@/app/client/give-away-paint/select-other-input/ValidatedSelectOtherInput";
+import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/ValidatedSelectOtherInput";
 
 import ValidatedStep1 from "@/app/client/ValidatedStep1";
 import { NewPaint } from "@/lib/types";
 
 function GiveAwayPaint() {
-    const navigate = useNavigate();
+    const router = useRouter();
     const [step1Completed, setStep1Completed] = useState(false);
 
     const methods = useForm<Inputs>({ mode: "all" });
@@ -59,7 +59,7 @@ function GiveAwayPaint() {
             body: fd
         });
         if (response.ok) {
-            navigate("/thank-you");
+            router.push("/thank-you");
         }
     };
 
@@ -117,7 +117,7 @@ function GiveAwayPaint() {
                                 style={selectedColorText}
                                 className="text-2xl flex flex-row justify-center"
                             >
-                                #{getValues("oneOf.rgb")}
+                                this was  #{getValues("oneOf.rgb")}
                             </span>
                         </section>
 

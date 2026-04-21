@@ -1,6 +1,7 @@
+'use client'
 import { Controller, useFormContext } from "react-hook-form";
 import { ErrorMessage } from "@hookform/error-message";
-import Step1 from "./give-away-paint/Step1";
+import Step1 from "../give-away/Step1";
 import { DEFAULT_UPLOAD_PHOTO } from "@/lib/constants";
 
 export interface ValidatedStep1Props {
@@ -18,6 +19,7 @@ const ValidatedStep1 = ({ onDone }: ValidatedStep1Props) => {
 
     return (
         <>
+            <h2>At the top of ValidatedStep1</h2>
             <Controller
                 control={control}
                 name="oneOf"

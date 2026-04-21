@@ -1,5 +1,3 @@
-'use client';
-
 import type { PaintTileProps } from '@/lib/types';
 import ComplementaryColor from "@/lib/OppositeColor";
 

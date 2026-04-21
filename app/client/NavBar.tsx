@@ -1,6 +1,5 @@
 'use client'
 
-import { Link } from "react-router-dom";
 import PaintBucket from "../sharedComponents/BucketIcon"
 import { useState } from "react";
 const NavBar = () => {
@@ -43,30 +42,30 @@ const NavBar = () => {
             >
                 <ul className="flex max-md:flex-col max-md:items-stretch md:flex-row md:w-full md:justify-around font-medium ">
                     <li>
-                        <Link
-                            to="/"
+                        <a
+                            href="/"
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
                             aria-current="page"
                         >
                             Home
-                        </Link>
+                        </a>
                     </li>
 
                     <li>
-                        <Link
+                        <a
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
-                            to="/view-paints"
+                            href="/view-paints"
                         >
                             View paints
-                        </Link>
+                        </a>
                     </li>
                     <li>
-                        <Link
-                            to="/give-away"
+                        <a
+                            href="/give-away"
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
                         >
                             Give away
-                        </Link>
+                        </a>
                     </li>
                 </ul>
             </div>

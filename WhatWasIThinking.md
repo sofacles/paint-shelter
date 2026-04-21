@@ -25,3 +25,6 @@ Much like you have to in any other technology, like a `tansstack start` project 
 I gave up and just let the client side render it. For some reason I don't see the flash of non md: content when I cut the <ul> of links out of the server side nav bar.
 
 Before I try to get image uploading working, I'm going to get the admin page working and deploy this thing to Vercel.
+
+4/21.. that worked OK, but I think I want to try doing as much of this stuff as I can with SSR components, not that I understand that if you switch components, say in a tabbed view or something, React is still using the virtual DOM when it replaces the content of the page area that shows the tab content.  If it hasn't changed, there will be no flash of emptiness for the user.  Let me test that out with two SSR components: ViewPaints and GiveAwayPaint.
+

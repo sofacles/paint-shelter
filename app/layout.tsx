@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import NavBar from "./client/NavBar";
+import NavBar from '@/app/client/NavBar'
 import "./globals.css";
 
 import PaintBucket from "./sharedComponents/BucketIcon";
@@ -34,6 +34,8 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body className="min-h-full flex flex-col">
+        <h1>in the layout page</h1>
+        <NavBar />
         <div className="min-h-screen bg-gray-100 flex flex-col  py-6 px-6 lg:px-8  min-w-fit">
           {children}
         </div>
