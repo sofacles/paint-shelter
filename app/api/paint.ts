@@ -6,42 +6,10 @@ import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import { ObjectId, type Document } from 'mongodb'
 import { revalidatePath } from "next/cache";
 
+//TODO convert this to a route handler.  When you use server actions, at least POST server actions, the framework forces
+// a reload of whatever URL your submit handler POSTs to.  Which Claude says is better, since it shows the user the latest data,
+// but I show a thank you page with no data on it. 
 
-export async function addNewPaint(newPaint: NewPaint) {
-    const client = await clientPromise;
-    const db = client.db('paints');
-
-    //First, save their email
-    let personWithEmail: PersonWithEmail = {
-        email: newPaint.email,
-        secret: uuidv4(),
-        emailConfirmed: false
-    }
-
-    let personWithEmailResult: Document;
-
-    try {
-        personWithEmailResult = await db.collection('personsWithEmails').insertOne(personWithEmail);
-    } catch (err) {
-        console.error("Unable to save a new personWithEmail");
-        console.error(err)
-        return { success: false, error: `${err}` }
-    }
-
-    try {
-        const result = await db.collection('paintCans').insertOne({
-            ...newPaint,
-            emailRef: personWithEmailResult.insertedId
-        });
-        revalidatePath('/')
-        return { success: true, newPaint: newPaint, result: result.insertedId.toString() }
-    } catch (err) {
-        return { success: false, error: `${err}` }
-    }
-
-
-
-}
 
 export async function deletePaint(paintId: string) {
     const client = await clientPromise;

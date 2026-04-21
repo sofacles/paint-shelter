@@ -15,7 +15,6 @@ import ValidatedSelectOtherInput from "@/app/client/give-away-paint/select-other
 
 import ValidatedStep1 from "@/app/client/ValidatedStep1";
 import { NewPaint } from "@/lib/types";
-import { addNewPaint } from '@/api/paint';
 
 function GiveAwayPaint() {
     const navigate = useNavigate();
@@ -25,7 +24,6 @@ function GiveAwayPaint() {
     const { getValues, handleSubmit } = methods;
 
     const onSubmit: SubmitHandler<Inputs> = async (data: Inputs) => {
-        debugger;
         const {
             email,
             oneOf,
@@ -47,9 +45,20 @@ function GiveAwayPaint() {
             sheen,
             zipCode
         }
-
-        const response = await addNewPaint(theNewPaint);
-        if (response) {
+        const fd = new FormData();
+        fd.append("brand", brand)
+        fd.append("name", name);
+        fd.append("email", email)
+        fd.append("quantity", quantity)
+        fd.append("email", email)
+        fd.append("sheen", sheen)
+        fd.append("zipCode", zipCode)
+        fd.append("rgb", theNewPaint.rgb)
+        const response = await fetch("/api/paint", {
+            method: "POST",
+            body: fd
+        });
+        if (response.ok) {
             navigate("/thank-you");
         }
     };

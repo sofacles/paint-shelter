@@ -31,7 +31,6 @@ function ViewPaints({ initialPaints }: ViewPaintsPropsType) {
 
     const handleZipCodeChange = (distance: number, zip: string) => {
         setZipObj({ milesFrom: distance, zipCode: zip });
-        debugger;
 
         //document.cookie = `zipCode=${zip}`;
     };

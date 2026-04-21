@@ -1,4 +1,4 @@
-import { login } from '@/api/login'
+import { login } from '@/app/api/login'
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ returnTo?: string }> }) {
     const { returnTo } = await searchParams
