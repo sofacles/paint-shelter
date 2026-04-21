@@ -2,8 +2,9 @@ import { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from "uuid";
 import clientPromise from '@/lib/dbAccess'
-import type { NewPaint, PersonWithEmail } from '@/lib/types';
+import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import type { Document } from 'mongodb'
+import { ObjectId } from 'mongodb';
 
 export async function POST(request: NextRequest) {
   const formData = await request.formData()
@@ -51,5 +52,60 @@ export async function POST(request: NextRequest) {
 
   } catch (err) {
     return NextResponse.json({ success: false, error: `${err}` })
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  const formData = await request.formData()
+  const paintID = String(formData.get("paintID")) ?? "";
+  const client = await clientPromise;
+  const db = client.db('paints');
+
+  try {
+    const paint = await db.collection('paintCans')
+      .aggregate<AdminPaintType>([
+        {
+          $match: {
+            _id: new ObjectId(paintID)
+          }
+        },
+        {
+          $lookup: {
+            from: 'personsWithEmails',
+            localField: 'emailRef',
+            foreignField: '_id',
+            as: 'person'
+          }
+        },
+        { $unwind: '$person' },
+        {
+          $project: {
+            name: 1,
+            brand: 1,
+            rgb: 1,
+            sheen: 1,
+            quantity: 1,
+            zipCode: 1,
+            imageName: 1,
+            postedOn: 1,
+            email: '$person.email',
+            emailConfirmed: '$person.emailConfirmed',
+            emailRef: 1
+          }
+        }
+      ]).toArray();
+    const thePaint = paint[0];
+
+
+    const deletePersonWithEmailResult = db.collection('personsWithEmails').findOneAndDelete({ _id: new ObjectId(thePaint.emailRef) })
+    const deletePaintResult = db.collection('paintCans').findOneAndDelete({ _id: new ObjectId(paintID) });
+
+    const batchResult = await Promise.all([deletePersonWithEmailResult, deletePaintResult]);
+    return NextResponse.json({ success: true, batchResult });
+
+
+  } catch (err) {
+    return NextResponse.json({ success: false, error: `${err}` });
+
   }
 }

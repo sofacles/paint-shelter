@@ -26,7 +26,6 @@ export default async function Home() {
     },
     {
       $project: {                      // shape the output
-
         brand: 1,
         email: '$person.email',
         emailConfirmed: '$person.emailConfirmed',

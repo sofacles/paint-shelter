@@ -20,16 +20,18 @@ const PaintChipAdmin = async () => {
         },
         {
             $project: {                      // shape the output
-                name: 1,
                 brand: 1,
+                email: '$person.email',
+                emailConfirmed: '$person.emailConfirmed',
+                emailRef: 1,
+                imageName: 1,
+                name: 1,
+                postedOn: 1,
+                quantity: 1,
                 rgb: 1,
                 sheen: 1,
-                quantity: 1,
-                zipCode: 1,
-                imageName: 1,
-                postedOn: 1,
-                email: '$person.email',
-                emailConfirmed: '$person.emailConfirmed'
+                zipCode: 1
+
             }
         }
     ])

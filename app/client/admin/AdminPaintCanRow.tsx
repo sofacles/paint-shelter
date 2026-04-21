@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import BTD from "./BorderedTableCell";
 import type { AdminPaintType } from "@/lib/types";
-import { deletePaint } from "@/app/api/paint";
+
 
 interface AdminPaintCanProps {
   paint: AdminPaintType
@@ -65,7 +65,10 @@ export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
         <button
           className="bg-emerald-400 border-2 rounded-md p-1  hover:border-red-500"
           onClick={async (e) => {
-            const a = await deletePaint(paint._id)
+            const fd = new FormData()
+            fd.append("paintID", paint._id)
+
+            const a = await fetch("/api/paint", { method: "DELETE", body: fd })
           }}
         >
           delete
