@@ -6,6 +6,7 @@ import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import type { Document } from 'mongodb'
 import { ObjectId } from 'mongodb';
 import { put } from "@vercel/blob";
+import { revalidatePath } from 'next/cache';
 
 export async function POST(request: NextRequest) {
   const formData = await request.formData()
@@ -60,7 +61,7 @@ export async function POST(request: NextRequest) {
       ...newPaint,
       emailRef: personWithEmailResult.insertedId
     });
-
+    revalidatePath("/")
     return NextResponse.json({ success: true, newPaint: newPaint, result: result.insertedId.toString() })
 
   } catch (err) {
