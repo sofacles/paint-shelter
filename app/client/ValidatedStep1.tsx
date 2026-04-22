@@ -43,7 +43,6 @@ const ValidatedStep1 = ({ onDone }: ValidatedStep1Props) => {
                                 onBlur();
                             }}
                             onDone={() => {
-                                debugger;
                                 onDone();
                             }}
                         />

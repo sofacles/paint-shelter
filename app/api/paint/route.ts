@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     const imageFile = formData.get('uploadPhoto') as File | null
     if (imageFile) {
-      const extension = imageFile.name.substring(imageFile.name.lastIndexOf('.'))
+      const extension = imageFile.name.substring(imageFile.name.lastIndexOf('.') + 1)
       const newFileName = `p${uuidv4()}.${extension}`;
       const blob = await put(newFileName, imageFile, {
         access: 'public',           // or 'private'
