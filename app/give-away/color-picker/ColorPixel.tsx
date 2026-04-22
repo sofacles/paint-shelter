@@ -46,7 +46,6 @@ const ColorPixel = ({ r, g, b, updateSelectedValue }: ColorPixelProps) => {
       data-testid={`pixel-${hexValue}`}
       className="color-pixel"
       onClick={() => {
-        debugger;
         setBlueValue({ ...blueValue, selectedHexValue: hexValue });
         updateSelectedValue(hexValue);
       }}

@@ -19,13 +19,13 @@ export const ImageTile = ({ paint }: PaintTileProps) => {
 
         <div className={`p-4 h-64 m-2 min-h-full`} style={rgbStyle}>
             {paint.imageName ? (
-                <img alt="paint color" width={200} src={`/paintImages/${paint.imageName}.jpeg`} />
+                <img alt="paint color" width={200} src={paint.imageName} />
             ) : (
                 <img
                     alt="paint color"
                     className="opacity-0"
                     width={200}
-                    src={`uploads/blank.png`}
+                    src={paint.imageName}
                 />
             )}
             <div className="relative bottom-2 right-2"></div>

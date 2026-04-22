@@ -25,7 +25,6 @@ function GiveAwayPaint() {
     const { getValues, handleSubmit } = methods;
 
     const onSubmit: SubmitHandler<Inputs> = async (data: Inputs) => {
-        debugger;
         const {
             email,
             oneOf,
@@ -56,6 +55,10 @@ function GiveAwayPaint() {
         fd.append("sheen", sheen)
         fd.append("zipCode", zipCode)
         fd.append("rgb", theNewPaint.rgb)
+        if (oneOf.uploadPhoto?.data) {
+            fd.append("uploadPhoto", oneOf.uploadPhoto.data);
+        }
+
         const response = await fetch("/api/paint", {
             method: "POST",
             body: fd

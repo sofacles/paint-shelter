@@ -5,6 +5,7 @@ import clientPromise from '@/lib/dbAccess'
 import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import type { Document } from 'mongodb'
 import { ObjectId } from 'mongodb';
+import { put } from "@vercel/blob";
 
 export async function POST(request: NextRequest) {
   const formData = await request.formData()
@@ -43,6 +44,18 @@ export async function POST(request: NextRequest) {
       sheen: getFormString("sheen"),
       zipCode: getFormString("zipCode")
     }
+
+    const imageFile = formData.get('uploadPhoto') as File | null
+    if (imageFile) {
+      const extension = imageFile.name.substring(imageFile.name.lastIndexOf('.'))
+      const newFileName = `p${uuidv4()}.${extension}`;
+      const blob = await put(newFileName, imageFile, {
+        access: 'public',           // or 'private'
+      })
+
+      newPaint.imageName = blob.url;
+    }
+
     const result = await db.collection('paintCans').insertOne({
       ...newPaint,
       emailRef: personWithEmailResult.insertedId

@@ -19,7 +19,6 @@ const ValidatedStep1 = ({ onDone }: ValidatedStep1Props) => {
 
     return (
         <>
-            <h2>At the top of ValidatedStep1</h2>
             <Controller
                 control={control}
                 name="oneOf"
@@ -44,6 +43,7 @@ const ValidatedStep1 = ({ onDone }: ValidatedStep1Props) => {
                                 onBlur();
                             }}
                             onDone={() => {
+                                debugger;
                                 onDone();
                             }}
                         />
