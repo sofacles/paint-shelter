@@ -123,7 +123,7 @@ function GiveAwayPaint() {
                                     style={selectedColorText}
                                     className="text-2xl flex flex-row justify-center"
                                 >
-                                    this was  #{getValues("oneOf.rgb")}
+                                    Your 12-bit color: #{getValues("oneOf.rgb")}
                                 </span>
                             </section>
 
