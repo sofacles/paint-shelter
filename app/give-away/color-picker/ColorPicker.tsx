@@ -63,12 +63,13 @@ const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
     return (
       <div className="flex flex-wrap">
         <span className="w-1/3 flex justify-end p-2">
-          <label
+          {isDefault ? (<label
             className="block text-sm  text-gray-900 dark:text-white"
             htmlFor="name"
           >
             Pick a color:
-          </label>
+          </label>) : (<label style={{ color: `#${blueValue.selectedHexValue}` }}>{!isDefault && `#${blueValue.selectedHexValue}`}
+          </label>)}
         </span>
         <div className="w-2/3 flex">
           <button
@@ -84,6 +85,8 @@ const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
             Color picker
           </button>
         </div>
+
+
       </div>
     );
   }

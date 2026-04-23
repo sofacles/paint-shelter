@@ -56,11 +56,11 @@ const Step1 = (props: ValidatedStep1Props) => {
                         }}
                         type="file"
                         className="text-sm text-black
-          file:mr-5 file:py-1 file:px-2 file:border-[1px]
-          file:text-xs file:font-medium file:rounded-md
-          file:bg-emerald-300 
-          hover:file:cursor-pointer hover:file:bg-emerald-100
-          hover:file:text-stone-800"
+                                    file:mr-5 file:py-1 file:px-2 file:border-[1px]
+                                    file:text-xs file:font-medium file:rounded-md
+                                    file:bg-emerald-300 
+                                    hover:file:cursor-pointer hover:file:bg-emerald-100
+                                    hover:file:text-stone-800"
                     />
                 </div>
             </div>
