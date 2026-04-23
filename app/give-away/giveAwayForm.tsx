@@ -68,7 +68,7 @@ function GiveAwayPaint() {
         }
     };
 
-    let selectedColorText = {
+    let selectedColorStyle = {
         color: "#" + getValues("oneOf.rgb"),
         display: getValues("oneOf.rgb") ? "flex" : "none",
     };
@@ -109,6 +109,7 @@ function GiveAwayPaint() {
                                         edit step 1
                                     </a>
                                 </div>
+                                <h2>Step 2: about your paint...</h2>
                                 {getValues("oneOf.uploadPhoto.data")?.name && (
                                     <div className="flex flex-row justify-center">
                                         <img
@@ -120,45 +121,47 @@ function GiveAwayPaint() {
                                 )}
 
                                 <span
-                                    style={selectedColorText}
+                                    style={selectedColorStyle}
                                     className="text-2xl flex flex-row justify-center"
                                 >
                                     Your 12-bit color: #{getValues("oneOf.rgb")}
                                 </span>
+
+                                <LabeledInput id="name" label="Color name" />
+                                <ValidatedSelectOtherInput
+                                    id="brand"
+                                    initialValues={DEFAULT_PAINTS}
+                                />
+                                <ValidatedSelectOtherInput
+                                    id="quantity"
+                                    initialValues={DEFAULT_QUANTITIES}
+                                />
+
+                                <LabeledInput id="email" inputType="email" label="Email" />
+                                <LabeledInput
+                                    id="confirmEmail"
+                                    inputType="email"
+                                    label="Confirm email"
+                                />
+
+                                <ValidatedSelectOtherInput
+                                    id="sheen"
+                                    initialValues={DEFAULT_SHEENS}
+                                />
+
+                                <LabeledInput id="zipCode" label="Zip code" />
+
+                                <div className="sm:flex sm:flex-wrap sm:justify-end">
+                                    <input
+                                        className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
+                                        type="submit"
+                                        value="save"
+                                        id="save"
+                                    />
+                                </div>
                             </section>
 
-                            <LabeledInput id="name" label="Color name" />
-                            <ValidatedSelectOtherInput
-                                id="brand"
-                                initialValues={DEFAULT_PAINTS}
-                            />
-                            <ValidatedSelectOtherInput
-                                id="quantity"
-                                initialValues={DEFAULT_QUANTITIES}
-                            />
 
-                            <LabeledInput id="email" inputType="email" label="Email" />
-                            <LabeledInput
-                                id="confirmEmail"
-                                inputType="email"
-                                label="Confirm email"
-                            />
-
-                            <ValidatedSelectOtherInput
-                                id="sheen"
-                                initialValues={DEFAULT_SHEENS}
-                            />
-
-                            <LabeledInput id="zipCode" label="Zip code" />
-
-                            <div className="sm:flex sm:flex-wrap sm:justify-end">
-                                <input
-                                    className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
-                                    type="submit"
-                                    value="save"
-                                    id="save"
-                                />
-                            </div>
                         </form>
                     </FormProvider>
                 </div>
