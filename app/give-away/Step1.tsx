@@ -24,7 +24,7 @@ const Step1 = (props: ValidatedStep1Props) => {
     return (
         <>
             <h2 className="text-emerald-700">
-                Step 1: give people something to look at
+                Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the crappy little color picker
             </h2>
             <div className="flex flex-wrap">
                 <span className="w-1/3 flex justify-end p-2">
@@ -94,7 +94,7 @@ const Step1 = (props: ValidatedStep1Props) => {
                         }
                     }}
                 >
-                    done
+                    Go to Step 2
                 </button>
             </div>
         </>
