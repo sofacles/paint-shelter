@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server';
+import { after, NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from "uuid";
 import clientPromise from '@/lib/dbAccess'
@@ -7,6 +7,11 @@ import type { Document } from 'mongodb'
 import { ObjectId } from 'mongodb';
 import { put } from "@vercel/blob";
 import { revalidatePath } from 'next/cache';
+import { Resend } from 'resend';
+import dotEnv from "dotenv";
+import { BASE_URL } from '@/lib/constants'
+
+dotEnv.config();
 
 export async function POST(request: NextRequest) {
   const formData = await request.formData()
@@ -62,11 +67,32 @@ export async function POST(request: NextRequest) {
       emailRef: personWithEmailResult.insertedId
     });
     revalidatePath("/")
+    after(async () => {
+      sendConfirmationEmail(newPaint.email, result.insertedId.toString(), personWithEmail.secret)
+    })
     return NextResponse.json({ success: true, newPaint: newPaint, result: result.insertedId.toString() })
 
   } catch (err) {
     return NextResponse.json({ success: false, error: `${err}` })
   }
+}
+
+export async function sendConfirmationEmail(toAddress: string, paintId: string, slug: string) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const confirmUrl = `${BASE_URL}/confirm-donor-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
+  const deleteEmail = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
+  const html = `<html><body><h1>Thanks for posting your paint.</h1> 
+                <div>Please <a href=${confirmUrl}>confirm your email</a > and we'll start showing your paint to people within 20 miles of your zipcode.<div>
+                <div>When you've successfully gotten rid of your paint, please click this link to <a href=${deleteEmail} >delete your paint.</a > </div>
+              </body><html>`;
+  await resend.emails.send({
+    from: `noreply@${BASE_URL}`,
+    to: toAddress,
+    subject: "Please confirm your email",
+    html,
+    text: "thanks"
+
+  })
 }
 
 export async function DELETE(request: NextRequest) {
@@ -119,7 +145,7 @@ export async function DELETE(request: NextRequest) {
 
 
   } catch (err) {
-    return NextResponse.json({ success: false, error: `${err}` });
+    return NextResponse.json({ success: false, error: `${err} ` });
 
   }
 }
