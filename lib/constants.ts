@@ -43,3 +43,5 @@ export {
 };
 
 export const ACCESS_TOKEN_LIFESPAN = 60 * 40;
+
+export const BASE_URL = "scrap-paint.com";
