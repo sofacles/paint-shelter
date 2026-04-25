@@ -11,9 +11,8 @@ import "@/app/give-away/color-picker/color-picker.css"
 
 export type ColorPickerProps = {
   onColorChosen: (color: string) => void;
-  onBlur: (e: FocusEvent<HTMLButtonElement>) => void;
 };
-const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
+const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   const COLOR_MAX = 15;
 
   const { blueValue, setBlueValue, isDefault, setIsDefault } =
@@ -47,6 +46,10 @@ const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
     );
   }
 
+  let selectedColorBackgroundStyle = {
+    backgroundColor: `#${ComplementaryColor(blueValue.selectedHexValue)}`,
+    padding: "2px"
+  }
   let selectedColorStyle = {
     color: "#" + blueValue.selectedHexValue,
   };
@@ -75,7 +78,7 @@ const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
           <button
             className="border border-emerald-800 bg-emerald-300  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
             data-testid="open-color-picker-btn"
-            onBlur={onBlur}
+
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();
@@ -100,13 +103,15 @@ const ColorPicker = ({ onBlur, onColorChosen }: ColorPickerProps) => {
           </div>
           <ThirdColorControl />
         </div>
-        <div
-          className={`my-6 ${isDefault ? "text-sm" : "text-2xl"}`}
-          style={selectedColorStyle}
-        >
-          {isDefault
-            ? "click on the box and arrows to get started"
-            : `#${blueValue.selectedHexValue}`}
+        <div style={selectedColorBackgroundStyle}>
+          <div
+            className={`my-6 ${isDefault ? "text-sm" : "text-2xl"}`}
+            style={selectedColorStyle}
+          >
+            {isDefault
+              ? "click on the box and arrows to get started"
+              : `#${blueValue.selectedHexValue} right here`}
+          </div>
         </div>
 
         <button

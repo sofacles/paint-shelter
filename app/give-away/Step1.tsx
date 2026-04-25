@@ -17,14 +17,14 @@ const Step1 = (props: ValidatedStep1Props) => {
     } = useFormContext();
     const [wasFileUploadBlurred, setWasFileUploadBlurred] = useState(false);
     const [wasColorPickerBlurred, setWasColorPickerBlurred] = useState(false);
-    const { isDefault } = useContext(ThirdColorContext);
+    const { isDefault: thirdColorDefault } = useContext(ThirdColorContext);
     const [fileName, setFileName] = useState("");
     const [rgb, setRgb] = useState("");
 
     return (
         <>
             <h2 className="text-emerald-700">
-                Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the crappy little color picker
+                Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the color picker
             </h2>
             <div className="flex flex-wrap">
                 <span className="w-1/3 flex justify-end p-2">
@@ -48,12 +48,7 @@ const Step1 = (props: ValidatedStep1Props) => {
                                 rgb,
                             });
                         }}
-                        onBlur={() => {
-                            setWasFileUploadBlurred(true);
-                            if (wasColorPickerBlurred) {
-                                props.onBlur();
-                            }
-                        }}
+
                         type="file"
                         className="text-sm text-black
                                     file:mr-5 file:py-1 file:px-2 file:border-[1px]
@@ -73,18 +68,13 @@ const Step1 = (props: ValidatedStep1Props) => {
                         rgb: val,
                     });
                 }}
-                onBlur={() => {
-                    setWasColorPickerBlurred(true);
-                    if (wasFileUploadBlurred) {
-                        props.onBlur();
-                    }
-                }}
+
             />
 
             <div className="flex flex-row justify-end">
                 <button
                     className="bg-emerald-300 border-2 text-sm hover:bg-emerald-100 border-emerald-800 p-1 rounded-md disabled:opacity-50"
-                    disabled={isDefault && !fileName}
+                    disabled={thirdColorDefault && !fileName}
                     onClick={(e) => {
                         e.stopPropagation();
                         e.preventDefault();
