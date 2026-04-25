@@ -73,7 +73,7 @@ const Step1 = (props: ValidatedStep1Props) => {
 
             <div className="flex flex-row justify-end">
                 <button
-                    className="bg-emerald-300 border-2 text-sm hover:bg-emerald-100 border-emerald-800 p-1 rounded-md disabled:opacity-50"
+                    className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 border-emerald-800 p-1 rounded-md disabled:opacity-50"
                     disabled={thirdColorDefault && !fileName}
                     onClick={(e) => {
                         e.stopPropagation();
