@@ -46,12 +46,9 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
     );
   }
 
-  let selectedColorBackgroundStyle = {
-    backgroundColor: `#${ComplementaryColor(blueValue.selectedHexValue)}`,
-    padding: "2px"
-  }
   let selectedColorStyle = {
-    color: "#" + blueValue.selectedHexValue,
+    backgroundColor: "#" + blueValue.selectedHexValue,
+    color: "#333"
   };
 
   let okBtnStyle = {
@@ -103,17 +100,14 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           </div>
           <ThirdColorControl />
         </div>
-        <div style={selectedColorBackgroundStyle}>
+        <div className="flex flex-row w-full my-6">
           <div
-            className={`my-6 ${isDefault ? "text-sm" : "text-2xl"}`}
-            style={selectedColorStyle}
+            className={`w-1/2 flex text-m justify-end mr-5`}
           >
-            {isDefault
-              ? "click on the box and arrows to get started"
-              : `#${blueValue.selectedHexValue} right here`}
+            RGB: #{blueValue.selectedHexValue}
           </div>
+          <div className="w-1/2" style={selectedColorStyle}></div>
         </div>
-
         <button
           style={okBtnStyle}
           className={`${isDefault ? "bg-green-300" : ""
