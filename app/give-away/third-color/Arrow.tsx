@@ -9,7 +9,7 @@ const ArrowButton = ({ direction = "up", text }: ArrowButtonProps) => {
   }
   // Adding .1 to rotation to workaround Safari rotation bug:  https://stackoverflow.com/questions/40363916/svg-transform-rotate-by-90-180-or-270-degrees-not-working-on-circle-in-safari-i
   return (
-    <button type="button">
+    <button type="button" aria-label={direction === "up" ? "increase blue amount" : "decrease blue amount"}>
       <svg
         height="50"
         width="30"
