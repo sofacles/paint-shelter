@@ -1,6 +1,6 @@
 'use client'
 
-import PaintBucket from "../sharedComponents/BucketIcon"
+import PaintBucket from "../shared-components/BucketIcon"
 import { useState } from "react";
 const NavBar = () => {
     const [hamburgerHasBeenClicked, setHamburgerHasBeenClicked] = useState(false);

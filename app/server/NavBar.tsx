@@ -1,5 +1,5 @@
 
-import PaintBucket from "../sharedComponents/BucketIcon"
+import PaintBucket from "../shared-components/BucketIcon"
 
 const NavBar = () => {
     return (<nav className="bg-white border-gray-200 dark:bg-gray-900">

@@ -1,5 +1,5 @@
 import { GetAdminMessages, deleteMessage } from "./useAdminService";
-import BTD from "./BorderedTableCell";
+import BTD from "./bordered-table-cell";
 
 const AdminMessages = () => {
   const { messages, setMessages } = GetAdminMessages();

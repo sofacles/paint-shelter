@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import NavBar from '@/app/client/NavBar'
+import NavBar from '@/app/client/nav-bar'
 import "./globals.css";
-
-import PaintBucket from "./sharedComponents/BucketIcon";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

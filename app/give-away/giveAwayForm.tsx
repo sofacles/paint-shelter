@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 
 import { Inputs } from "@/lib/types";
-import LabeledInput from "@/app/client/LabeledInput";
+import LabeledInput from "@/app/client/labeled-input";
 import {
     DEFAULT_PAINTS,
     DEFAULT_QUANTITIES,

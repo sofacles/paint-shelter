@@ -4,7 +4,7 @@ import {
   deletePersonWithEmail,
   updateEmailConfirmed,
 } from "./useAdminService";
-import BTD from "./BorderedTableCell";
+import BTD from "./bordered-table-cell";
 
 type CheckBoxRefType = HTMLInputElement | null;
 const PersonsWithEmails = () => {
