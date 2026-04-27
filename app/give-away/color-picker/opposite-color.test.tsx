@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import ComplementaryColor from "./OppositeColor";
+import ComplementaryColor from "./opposite-color";
 
 test("should wrap to zero if necessary", () => {
   const compl = ComplementaryColor("888");

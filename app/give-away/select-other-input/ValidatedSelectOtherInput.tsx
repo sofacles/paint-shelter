@@ -1,6 +1,6 @@
 import { ErrorMessage } from "@hookform/error-message";
 import { Controller, useFormContext } from "react-hook-form";
-import SelectOtherInput from "@/app/give-away/select-other-input/SelectOtherInput";
+import SelectOtherInput from "@/app/give-away/select-other-input/select-other-input";
 
 import { OPTION_DEFAULT } from "@/lib/constants";
 import { ALLOWED_IDS_FOR_SELECT } from "@/lib/types";

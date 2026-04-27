@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { UploadPhotoType } from "@/lib/types";
-import ColorPicker from "./color-picker/ColorPicker";
+import ColorPicker from "./color-picker/color-picker";
 import { ThirdColorContext } from "./third-color/ThirdColorContext";
 import { WizardContext } from "./wizard-context";
 

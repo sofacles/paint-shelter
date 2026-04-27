@@ -3,7 +3,7 @@
 import { useContext } from "react";
 import "@/app/app.css"
 import { ThirdColorContext } from "../third-color/ThirdColorContext";
-import ComplementaryColor from "./OppositeColor";
+import ComplementaryColor from "./opposite-color";
 import { RGB } from "@/lib/types";
 
 const HexValues = [
