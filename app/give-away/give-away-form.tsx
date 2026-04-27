@@ -5,17 +5,17 @@ import { useRouter } from "next/navigation";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 
 import { Inputs } from "@/lib/types";
-import LabeledInput from "@/app/client/LabeledInput";
+import LabeledInput from "@/app/client/labeled-input";
 import {
     DEFAULT_PAINTS,
     DEFAULT_QUANTITIES,
     DEFAULT_SHEENS,
 } from "@/lib/constants";
-import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/ValidatedSelectOtherInput";
+import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/validated-select-other-input";
 
-import ValidatedStep1 from "@/app/client/ValidatedStep1";
+import ValidatedStep1 from "@/app/client/validated-step-1";
 import { NewPaint } from "@/lib/types";
-import { ThirdColorProvider } from "./third-color/ThirdColorContext";
+import { ThirdColorProvider } from "./third-color/third-color-context";
 import { WizardProvider } from "./wizard-context";
 
 function GiveAwayPaint() {

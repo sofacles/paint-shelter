@@ -3,8 +3,8 @@ import {
   getAdminPersonWithEmails,
   deletePersonWithEmail,
   updateEmailConfirmed,
-} from "./useAdminService";
-import BTD from "./BorderedTableCell";
+} from "./use-admin-service";
+import BTD from "./bordered-table-cell";
 
 type CheckBoxRefType = HTMLInputElement | null;
 const PersonsWithEmails = () => {

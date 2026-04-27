@@ -1,7 +1,7 @@
 
 
 
-import GiveAwayForm from "@/app/give-away/giveAwayForm"
+import GiveAwayForm from "@/app/give-away/give-away-form"
 
 function GiveAwayPaint() {
 

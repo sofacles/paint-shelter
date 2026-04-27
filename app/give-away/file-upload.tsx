@@ -16,16 +16,7 @@ const FileUpload = (props: FileUploadProps) => {
             <input
                 onChange={(e) => {
                     props.onFileNameChanged(e.target.files![0].name)
-                    const img = {
-                        preview: URL.createObjectURL(e.target.files![0]),
-                        data: e.target.files![0],
-                    };
-                    props.onChange({
-                        uploadPhoto: img,
-                        rgb,
-                    });
                 }}
-
                 type="file"
                 className="text-sm text-black
                         file:mr-5 file:py-1 file:px-2 file:border-[1px]

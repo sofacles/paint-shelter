@@ -1,5 +1,5 @@
 import { FocusEvent, useEffect, useState, useRef } from "react";
-import FlexSelect from "./FlexSelect";
+import FlexSelect from "./flex-select";
 import { OPTION_DEFAULT } from "@/lib/constants";
 import { ALLOWED_IDS_FOR_SELECT } from "@/lib/types";
 

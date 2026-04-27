@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import BTD from "./BorderedTableCell";
+import BTD from "./bordered-table-cell";
 import type { AdminPaintType } from "@/lib/types";
 
 

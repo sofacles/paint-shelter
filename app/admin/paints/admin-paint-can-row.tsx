@@ -1,5 +1,4 @@
-//TODO: rename to AdminPaintCanRow?
-import BTD from "@/app/admin/BorderedTableCell";
+import BTD from "@/app/admin/bordered-table-cell";
 import type { AdminPaintType } from '@/lib/types'
 
 

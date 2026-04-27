@@ -1,10 +1,10 @@
 'use client'
 import { useContext, useState } from "react";
 
-import { ColorPixel } from "./ColorPixel";
+import { ColorPixel } from "./color-pixel";
 import ComplementaryColor from '@/lib/OppositeColor';
-import ThirdColorControl from "@/app/give-away/third-color/ThirdColorControl";
-import { ThirdColorContext } from "@/app/give-away/third-color/ThirdColorContext";
+import ThirdColorControl from "@/app/give-away/third-color/third-color-control";
+import { ThirdColorContext } from "@/app/give-away/third-color/third-color-context";
 import { WizardContext } from "@/app/give-away/wizard-context";
 
 

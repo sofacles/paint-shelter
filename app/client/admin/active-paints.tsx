@@ -1,5 +1,5 @@
 'use client'
-import { AdminPaintCanRow } from "./AdminPaintCanRow";
+import { AdminPaintCanRow } from "./admin-paint-can-row";
 import type { AdminPaintType } from "@/lib/types";
 
 type ActivePaintsProps = {

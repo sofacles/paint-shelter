@@ -1,4 +1,4 @@
-import { ViewPaints } from '@/app/view-paints/ViewPaints'
+import { ViewPaints } from '@/app/view-paints/view-paints'
 import type { PaintType } from '@/lib/types';
 import { convertToPaintType } from '@/lib/serverUtils';
 import clientPromise from '@/lib/dbAccess';

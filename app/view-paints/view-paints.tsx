@@ -1,8 +1,8 @@
 "use client"
 import { useState, useEffect } from 'react'
-import { ImageTile } from './ImageTile';
+import { ImageTile } from './image-tile';
 import type { PaintType, ZipCodeFieldsType } from '@/lib/types';
-import ZipCode from '../client/ZipCode';
+import ZipCode from '../client/zip-code';
 
 
 
