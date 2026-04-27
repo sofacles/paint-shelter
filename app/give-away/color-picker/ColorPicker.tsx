@@ -1,10 +1,12 @@
 'use client'
-import { FocusEvent, useContext, useState } from "react";
+import { useContext, useState } from "react";
 
 import { ColorPixel } from "./ColorPixel";
 import ComplementaryColor from '@/lib/OppositeColor';
 import ThirdColorControl from "@/app/give-away/third-color/ThirdColorControl";
 import { ThirdColorContext } from "@/app/give-away/third-color/ThirdColorContext";
+import { WizardContext } from "@/app/give-away/wizard-context";
+
 
 import "@/app/app.css"
 import "@/app/give-away/color-picker/color-picker.css"
@@ -14,7 +16,7 @@ export type ColorPickerProps = {
 };
 const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   const COLOR_MAX = 15;
-
+  const { dispatch } = useContext(WizardContext);
   const { blueValue, setBlueValue, isDefault, setIsDefault } =
     useContext(ThirdColorContext);
 
@@ -80,6 +82,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
               e.stopPropagation();
               e.preventDefault();
               setIsEditing(true);
+              dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "false" })
             }}
           >
             Color picker
@@ -116,6 +119,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
             e.stopPropagation();
             e.preventDefault();
             setIsEditing(false);
+            dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "true" })
           }}
         >
           OK
