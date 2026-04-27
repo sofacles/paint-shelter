@@ -1,6 +1,6 @@
 import { CSSProperties, SyntheticEvent, useContext } from "react";
 import { ThirdColorContext } from "./ThirdColorContext";
-import Arrow from "./Arrow";
+import Arrow from "./arrow";
 
 const ThirdColorControl = () => {
   const { blueValue, setBlueValue, isDefault, setIsDefault } =
