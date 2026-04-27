@@ -2,7 +2,7 @@ import clientPromise from '@/lib/dbAccess'
 import type { PaintType, AdminPaintType } from '@/lib/types';
 import PaintChipAdmin from '@/app/admin/paints/page'
 import { ImageTile } from '@/app/view-paints/ImageTile';
-import AdminSPA from "@/app/client/admin/AdminSPA"
+import AdminSPA from "@/app/client/admin/admin-spa"
 import ServerNavBar from "@/app/server/NavBar";
 import { convertToAdminPaintType } from '@/lib/serverUtils';
 

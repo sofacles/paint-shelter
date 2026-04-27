@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import ActivePaints from '@/app/client/admin/ActivePaints';
+import ActivePaints from '@/app/client/admin/active-paints';
 import type { AdminPaintType } from '@/lib/types';
 
 type AdminSpaProps = {
