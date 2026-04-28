@@ -1,5 +1,5 @@
 import type { PaintTileProps } from '@/lib/types';
-import ComplementaryColor from "@/lib/OppositeColor";
+import ComplementaryColor from "@/lib/opposite-color";
 
 export const ImageTile = ({ paint }: PaintTileProps) => {
     const { name, rgb, zipCode } = paint;

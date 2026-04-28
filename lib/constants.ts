@@ -43,5 +43,7 @@ export {
 };
 
 export const ACCESS_TOKEN_LIFESPAN = 60 * 40;
+//The maximum distance I want people to drive to get a half a can of paint
+export const MAX_SEARCH_DISTANCE = 20;
 
 export const BASE_URL = "scrap-paint.com";

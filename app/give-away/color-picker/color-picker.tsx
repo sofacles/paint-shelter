@@ -2,7 +2,7 @@
 import { useContext, useState } from "react";
 
 import { ColorPixel } from "./color-pixel";
-import ComplementaryColor from '@/lib/OppositeColor';
+import ComplementaryColor from '@/lib/opposite-color';
 import ThirdColorControl from "@/app/give-away/third-color/third-color-control";
 import { ThirdColorContext } from "@/app/give-away/third-color/third-color-context";
 import { WizardContext } from "@/app/give-away/wizard-context";

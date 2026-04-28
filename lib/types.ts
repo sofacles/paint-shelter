@@ -62,6 +62,12 @@ export type MessageToDonorFields = {
 export type ALLOWED_IDS_FOR_SELECT = "brand" | "quantity" | "sheen";
 
 export type ZipCodeFieldsType = { milesFrom: number; zipCode: string };
+
+export type ZipCodeType = {
+    zip: string,
+    lat: number,
+    lng: number;
+}
 // export type OnZipCodeChangeReturnType = {
 //   milesFrom: number;
 //   zipCode: string;

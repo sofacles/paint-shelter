@@ -1,7 +1,7 @@
 import { PaintType, AdminPaintType } from '@/lib/types'
 import clientPromise from '@/lib/dbAccess'
 import AdminPaintCanRow from '@/app/admin/paints/admin-paint-can-row';
-import { convertToAdminPaintType } from '@/lib/serverUtils';
+import { convertToAdminPaintType } from '@/lib/server-utils';
 
 const PaintChipAdmin = async () => {
     const client = await clientPromise
