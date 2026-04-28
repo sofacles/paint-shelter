@@ -2,7 +2,7 @@
 const R = 6371; // km
 const KM_to_Miles = 0.62137119;
 
-const toRad = function (n) {
+const toRad = function (n: number) {
     return (n * Math.PI) / 180;
 };
 
