@@ -1,8 +1,9 @@
 "use client"
-import { useState, useEffect } from 'react'
-import { ImageTile } from './image-tile';
+import { useState } from 'react'
+
+import { ImageTile } from '@/app/image-tile';
 import type { PaintType, ZipCodeFieldsType } from '@/lib/types';
-import ZipCode from '../client/zip-code';
+import ZipCode from '@/app/zip-code';
 
 
 
@@ -12,7 +13,7 @@ export type PaintSPAPropsType = {
 
 export function ViewPaints({ initialPaints }: PaintSPAPropsType) {
     const [zipObj, setZipObj] = useState<ZipCodeFieldsType>({
-        zipCode: "98122",
+        zipCode: "",
         milesFrom: 20,
     });
 
@@ -20,6 +21,8 @@ export function ViewPaints({ initialPaints }: PaintSPAPropsType) {
         setZipObj({ milesFrom: distance, zipCode: zip });
 
         //document.cookie = `zipCode=${zip}`;
+
+
     };
     let theTiles = initialPaints?.map((chip) => {
         return <ImageTile key={chip._id.toString()} paint={chip} />;

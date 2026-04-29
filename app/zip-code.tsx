@@ -1,8 +1,10 @@
 'use client'
 
-import { ZipCodeFieldsType } from "@/lib/types";
-import { FormProvider, useForm } from "react-hook-form";
-import { ErrorMessage } from "@hookform/error-message";
+import { useRouter } from 'next/navigation'
+import { ZipCodeFieldsType } from "@/lib/types"
+import { FormProvider, useForm } from "react-hook-form"
+import { ErrorMessage } from "@hookform/error-message"
+
 export type ZipCodePropsType = {
     onUpdated: (distance: number, zip: string) => void;
     value: ZipCodeFieldsType;
@@ -10,6 +12,7 @@ export type ZipCodePropsType = {
 
 const ZipCode = (props: ZipCodePropsType) => {
     const { zipCode, milesFrom } = props.value;
+    const router = useRouter();
     const methods = useForm<ZipCodeFieldsType>({ mode: "all" });
     const {
         handleSubmit,
@@ -20,6 +23,7 @@ const ZipCode = (props: ZipCodePropsType) => {
     const onSubmit = async (data: ZipCodeFieldsType) => {
         const { milesFrom, zipCode } = data;
         props.onUpdated(milesFrom, zipCode);
+        router.push(`/${zipCode}`)
     };
 
     return (
@@ -33,20 +37,9 @@ const ZipCode = (props: ZipCodePropsType) => {
                         Show me opened paints that people want to get rid of
                     </span>
                     <label htmlFor="milesFrom" className="mr-2  ">
-                        within
+                        within 20 miles of
                     </label>
-                    <input
-                        className="mr-2 w-[80px] rounded-md h-6"
-                        type="text"
-                        {...register("milesFrom", {
-                            required: "enter a number",
-                            value: milesFrom,
-                        })}
-                    />
 
-                    <label htmlFor="milesFrom" className="mr-2">
-                        miles of
-                    </label>
                     <input
                         type="text"
                         className="mr-2 w-[80px]  rounded-md h-6"

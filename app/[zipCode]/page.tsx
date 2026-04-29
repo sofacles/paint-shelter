@@ -1,6 +1,6 @@
 export const revalidate = 3;
 
-import { ViewPaints } from '@/app/view-paints/view-paints'
+import { ViewPaints } from '@/app/view-paints'
 import type { PaintType, ZipCodeType } from '@/lib/types';
 import { convertToPaintType } from '@/lib/server-utils';
 import clientPromise from '@/lib/dbAccess';
