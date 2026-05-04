@@ -29,7 +29,7 @@ export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
       },
       body: JSON.stringify({
         emailConfirmed: emailConfirmedRef.current?.checked,
-        _id: paint._id,
+        paintId: paint._id,
       }),
     }).then((x) => {
       if (x.status === 204) {
