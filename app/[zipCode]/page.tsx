@@ -14,7 +14,7 @@ const ViewPaintForZipCode = async (props: ViewPaintsForZipCodeProps) => {
     const { zipCode } = await params;
     const client = await clientPromise
     const db = client.db('paints')
-    const allPaintChipsPromise = db.collection<PaintType>('paintCans').find({}).toArray();
+    const allPaintChipsPromise = db.collection<PaintType>('paintCans').find({ emailConfirmed: true }).toArray();
     const searchZipCodesPromise = db.collection<ZipCodeType>('postalCode').find({}).toArray();
 
     const [allPaintChips, allZipCodes] = await Promise.all([allPaintChipsPromise, searchZipCodesPromise]);

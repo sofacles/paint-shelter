@@ -1,5 +1,4 @@
-import { after, NextRequest } from 'next/server';
-import { NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from "uuid";
 import clientPromise from '@/lib/dbAccess'
 import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';

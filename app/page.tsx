@@ -6,7 +6,7 @@ import clientPromise from '@/lib/dbAccess';
 const ViewPaintRoot = async () => {
   const client = await clientPromise
   const db = client.db('paints')
-  const allPaintChips = await db.collection<PaintType>('paintCans').find({}).toArray()
+  const allPaintChips = await db.collection<PaintType>('paintCans').find({ emailConfirmed: true }).toArray()
   const allPaints: Array<PaintType> = allPaintChips.map((p) => {
     return convertToPaintType(p)
   });

@@ -22,8 +22,8 @@ export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
   };
 
   const updateEmailConfirmed = () => {
-    fetch("/api/admin/paints", {
-      method: "PUT",
+    fetch("/api/admin/confirm-donor-email", {
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
