@@ -21,4 +21,12 @@ describe('aOrAnd', () => {
         expect(aOrAnd('ULTRA')).toBe('an')
         expect(aOrAnd('Flat')).toBe('a')
     })
+
+    test('returns "a" for an empty string', () => {
+        expect(aOrAnd('')).toBe('a')
+    })
+
+    test('treats "y" as a consonant', () => {
+        expect(aOrAnd('yellow')).toBe('a')
+    })
 })

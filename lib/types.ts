@@ -27,6 +27,11 @@ export type NewPaint = Omit<PaintType, '_id' | 'postedOn'> & {
 export type AdminPaintType = PaintType & {
     email: string
 }
+
+export type MessageAboutPaint = {
+    email: string;
+    messageText: string;
+}
 export type PaintTileProps = {
     paint: PaintType;
 };

@@ -24,6 +24,8 @@ export async function POST(request: NextRequest) {
                 { $set: { emailConfirmed: isEmailConfirmed } },
                 { returnDocument: 'after' })
 
+            revalidatePath('/');
+
             return NextResponse.json({
                 success: true,
                 updatedPersonWithEmailResult: updatedPersonWithEmailResult?._id,
