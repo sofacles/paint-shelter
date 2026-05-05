@@ -10,12 +10,13 @@ import { BASE_URL } from '@/lib/constants'
 
 dotEnv.config();
 const { RESEND_API_KEY } = process.env;
-export async function sendConfirmationEmailToRecipient(toAddress: string, paintId: string, slug: string) {
+export async function sendConfirmationEmailToPaintRecipient(toAddress: string, paintId: string, slug: string) {
     const resend = new Resend(RESEND_API_KEY);
     const confirmUrl = `${BASE_URL}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
-    const deleteEmail = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
-    const html = `<html><body><h1>Would you like this paint?</h1> 
-                  <div>Please <a href=${confirmUrl}>confirm your email</a > and we'll pass your message on to the owner of the paint </div>
+    const html = `<html><head>
+    <style>a {color: blue;} a:hover {text-decoration:underline}</style> 
+    </head><body><h1>Would you like this paint?</h1> 
+                  <div>Please <a href="https://${confirmUrl}">confirm your emailzz</a> and we'll pass your message on to the owner of the paint </div>
                 </body><html>`;
     await resend.emails.send({
         from: `noreply@${BASE_URL}`,
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, error: `${err}` });
     }
     after(async () => {
-        sendConfirmationEmailToRecipient(eMail, personWithEmailResult.insertedId.toString(), personWithEmail.secret)
+        sendConfirmationEmailToPaintRecipient(eMail, personWithEmailResult.insertedId.toString(), personWithEmail.secret)
     })
     return NextResponse.json({ success: true, message: '' });
 
