@@ -1,5 +1,7 @@
+import Link from 'next/link'
 import type { PaintTileProps } from '@/lib/types';
 import ComplementaryColor from "@/lib/opposite-color";
+import MessageSendIcon from "@/app/send-message/message-send-icon";
 
 export const ImageTile = ({ paint }: PaintTileProps) => {
     const { name, rgb, zipCode } = paint;
@@ -25,12 +27,13 @@ export const ImageTile = ({ paint }: PaintTileProps) => {
                     alt="paint color"
                     className="opacity-0"
                     width={200}
-                    src={paint.imageName}
+                    src={"blank.png"}
                 />
             )}
-            <div className="relative bottom-2 right-2"></div>
-            <div className="p-0 m-0 w-full mb-4" style={tileTextStyle}>
-                {name}, {zipCode}
+
+            <div className="flex p-0 m-0 w-full my-4" style={tileTextStyle}>
+                {name}, {zipCode}  <Link href={`/send-message/${paint._id}`}><MessageSendIcon />
+                </Link>
             </div>
         </div>
     );

@@ -1,6 +1,6 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from "uuid";
-import clientPromise from '@/lib/dbAccess'
+import mongoClientConnection from '@/lib/dbAccess'
 import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import type { Document } from 'mongodb'
 import { ObjectId } from 'mongodb';
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   const getFormString = (fieldName: string) => String(formData.get(fieldName)) ?? '';
 
   const eMail = getFormString("email");
-  const client = await clientPromise;
+  const client = await mongoClientConnection;
   const db = client.db('paints');
   //First, save their email
   let personWithEmail: PersonWithEmail = {
@@ -97,7 +97,7 @@ export async function sendConfirmationEmail(toAddress: string, paintId: string, 
 export async function DELETE(request: NextRequest) {
   const formData = await request.formData()
   const paintID = String(formData.get("paintID")) ?? "";
-  const client = await clientPromise;
+  const client = await mongoClientConnection;
   const db = client.db('paints');
 
   try {
