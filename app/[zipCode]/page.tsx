@@ -3,7 +3,7 @@ export const revalidate = 3;
 import { ViewPaints } from '@/app/view-paints'
 import type { PaintType, ZipCodeType } from '@/lib/types';
 import { convertToPaintType } from '@/lib/server-utils';
-import clientPromise from '@/lib/dbAccess';
+import mongoClientConnection from '@/lib/dbAccess';
 import GetDistanceBetween from '@/lib/distanceCalculator';
 import { MAX_SEARCH_DISTANCE } from '@/lib/constants';
 
@@ -12,7 +12,7 @@ type ViewPaintsForZipCodeProps = { params: Promise<{ zipCode: string }> };
 const ViewPaintForZipCode = async (props: ViewPaintsForZipCodeProps) => {
     const { params } = props;
     const { zipCode } = await params;
-    const client = await clientPromise
+    const client = await mongoClientConnection
     const db = client.db('paints')
     const allPaintChipsPromise = db.collection<PaintType>('paintCans').find({ emailConfirmed: true }).toArray();
     const searchZipCodesPromise = db.collection<ZipCodeType>('postalCode').find({}).toArray();

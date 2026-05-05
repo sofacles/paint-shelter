@@ -3,7 +3,7 @@ import dotEnv from 'dotenv';
 import { v4 as uuidv4 } from "uuid";
 import { Resend } from 'resend';
 import type { Document } from 'mongodb'
-import clientPromise from "@/lib/dbAccess";
+import mongoClientConnection from "@/lib/dbAccess";
 import { PersonWithEmail } from "@/lib/types";
 import { BASE_URL } from '@/lib/constants'
 
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, message: 'need all of these: email, confirmEmail and some text in the email' })
     }
 
-    const client = await clientPromise;
+    const client = await mongoClientConnection;
     const db = client.db('paints');
     //First, save their email
     let personWithEmail: PersonWithEmail = {

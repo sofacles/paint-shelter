@@ -1,11 +1,11 @@
 
-import clientPromise from '@/lib/dbAccess'
+import mongoClientConnection from '@/lib/dbAccess'
 import { ObjectId } from 'mongodb'
 import { AdminPaintType } from './types';
 import { convertToAdminPaintType } from '@/lib/server-utils';
 
 export const getCombinedPaintAndEmail = async (paintID: string) => {
-    const client = await clientPromise
+    const client = await mongoClientConnection
     const db = client.db('paints')
 
     const combinedPaintAndEmail = await db.collection('paintCans').aggregate<AdminPaintType>([

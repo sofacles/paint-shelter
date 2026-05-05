@@ -1,10 +1,10 @@
 import { PaintType, AdminPaintType } from '@/lib/types'
-import clientPromise from '@/lib/dbAccess'
+import mongoClientConnection from '@/lib/dbAccess'
 import AdminPaintCanRow from '@/app/admin/paints/admin-paint-can-row';
 import { convertToAdminPaintType } from '@/lib/server-utils';
 
 const PaintChipAdmin = async () => {
-    const client = await clientPromise
+    const client = await mongoClientConnection
     const db = client.db('paints')
     const paintsWithEmails = await db.collection('paintCans').aggregate<AdminPaintType>([
         {

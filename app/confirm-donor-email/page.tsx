@@ -1,4 +1,4 @@
-import clientPromise from '@/lib/dbAccess'
+import mongoClientConnection from '@/lib/dbAccess'
 import { ObjectId } from 'mongodb';
 //prevent this page from being prerendered, since it requires props
 export const dynamic = 'force-dynamic'
@@ -10,7 +10,7 @@ const home = async ({ searchParams }: { searchParams: Promise<{ email?: string, 
       <p>Invalid request</p>
     </div>
   }
-  const client = await clientPromise
+  const client = await mongoClientConnection
   const db = client.db('paints');
   //see if the slug matches the token
   const updatedPersonWithEmail = await db.collection('personsWithEmails').findOneAndUpdate(

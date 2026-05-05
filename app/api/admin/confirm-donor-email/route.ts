@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
-import clientPromise from '@/lib/dbAccess'
+import mongoClientConnection from '@/lib/dbAccess'
 import { getCombinedPaintAndEmail } from '@/lib/get-combined-paint-and-email'
 
 export async function POST(request: NextRequest) {
     const wtf = await request.json();
     const { paintId, emailConfirmed: isEmailConfirmed } = wtf
-    const client = await clientPromise;
+    const client = await mongoClientConnection;
     const db = client.db('paints');
     const theCorrespondingPersonWithEmailAndPaint = await getCombinedPaintAndEmail(paintId);
     if (theCorrespondingPersonWithEmailAndPaint) {
