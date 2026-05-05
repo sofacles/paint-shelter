@@ -1,8 +1,11 @@
+import { useRouter } from 'next/navigation'
 import type { PaintTileProps } from '@/lib/types';
 import ComplementaryColor from "@/lib/opposite-color";
+import MessageSendIcon from "@/public/message-send";
 
 export const ImageTile = ({ paint }: PaintTileProps) => {
     const { name, rgb, zipCode } = paint;
+    const router = useRouter();
     const rgbStyle = {
         backgroundColor: `#${rgb}`,
     };
@@ -28,9 +31,10 @@ export const ImageTile = ({ paint }: PaintTileProps) => {
                     src={paint.imageName}
                 />
             )}
-            <div className="relative bottom-2 right-2"></div>
-            <div className="p-0 m-0 w-full mb-4" style={tileTextStyle}>
-                {name}, {zipCode}
+
+            <div className="flex p-0 m-0 w-full my-4" style={tileTextStyle}>
+                {name}, {zipCode}  <button onClick={() => router.push(`/send-message/${paint._id}`)}><MessageSendIcon />
+                </button>
             </div>
         </div>
     );
