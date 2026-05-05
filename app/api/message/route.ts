@@ -1,0 +1,64 @@
+import { after, NextRequest, NextResponse } from "next/server";
+import dotEnv from 'dotenv';
+import { v4 as uuidv4 } from "uuid";
+import { Resend } from 'resend';
+import type { Document } from 'mongodb'
+import clientPromise from "@/lib/dbAccess";
+import { PersonWithEmail } from "@/lib/types";
+import { BASE_URL } from '@/lib/constants'
+
+
+dotEnv.config();
+const { RESEND_API_KEY } = process.env;
+export async function sendConfirmationEmailToRecipient(toAddress: string, paintId: string, slug: string) {
+    const resend = new Resend(RESEND_API_KEY);
+    const confirmUrl = `${BASE_URL}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
+    const deleteEmail = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
+    const html = `<html><body><h1>Would you like this paint?</h1> 
+                  <div>Please <a href=${confirmUrl}>confirm your email</a > and we'll pass your message on to the owner of the paint </div>
+                </body><html>`;
+    await resend.emails.send({
+        from: `noreply@${BASE_URL}`,
+        to: toAddress,
+        subject: "Please confirm your email",
+        html,
+        text: "thanks"
+
+    })
+}
+
+export async function POST(request: NextRequest) {
+    const formData = await request.formData();
+    const getFormString = (fieldName: string) => String(formData.get(fieldName)) ?? '';
+    const eMail = getFormString("email");
+    const confirmEmail = getFormString("confirmEmail");
+    const text = getFormString("text");
+    if (!(eMail && confirmEmail && text)) {
+        return NextResponse.json({ success: false, message: 'need all of these: email, confirmEmail and some text in the email' })
+    }
+
+    const client = await clientPromise;
+    const db = client.db('paints');
+    //First, save their email
+    let personWithEmail: PersonWithEmail = {
+        email: eMail || '',
+        secret: uuidv4(),
+        emailConfirmed: false
+    }
+
+    let personWithEmailResult: Document;
+
+    try {
+        personWithEmailResult = await db.collection('personsWithEmails').insertOne(personWithEmail);
+    } catch (err) {
+        console.error("Unable to save a new personWithEmail");
+        console.error(err)
+        return NextResponse.json({ success: false, error: `${err}` });
+    }
+    after(async () => {
+        sendConfirmationEmailToRecipient(eMail, personWithEmailResult.insertedId.toString(), personWithEmail.secret)
+    })
+    return NextResponse.json({ success: true, message: '' });
+
+
+}
