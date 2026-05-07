@@ -2,7 +2,7 @@ import { after, NextRequest, NextResponse } from "next/server";
 import dotEnv from 'dotenv';
 import { v4 as uuidv4 } from "uuid";
 import { Resend } from 'resend';
-import type { Document } from 'mongodb'
+import { ObjectId, type Document } from 'mongodb'
 import mongoClientConnection from "@/lib/dbAccess";
 import { PersonWithEmail } from "@/lib/types";
 import { BASE_URL } from '@/lib/constants'
@@ -38,10 +38,12 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, message: 'need all of these: email, confirmEmail and some text in the email' })
     }
 
+    const paintId = getFormString('paintId');
+
     const client = await mongoClientConnection;
     const db = client.db('paints');
     //First, save their email
-    let personWithEmail: PersonWithEmail = {
+    let recipientWithEmail: PersonWithEmail = {
         email: eMail || '',
         secret: uuidv4(),
         emailConfirmed: false
@@ -50,14 +52,33 @@ export async function POST(request: NextRequest) {
     let personWithEmailResult: Document;
 
     try {
-        personWithEmailResult = await db.collection('personsWithEmails').insertOne(personWithEmail);
+        //TODO: check if we already have this email.  If we do, we can skip this step.
+        personWithEmailResult = await db.collection('personsWithEmails').insertOne(recipientWithEmail);
     } catch (err) {
         console.error("Unable to save a new personWithEmail");
         console.error(err)
         return NextResponse.json({ success: false, error: `${err}` });
     }
+
+    const newMessage = {
+        emailConfirmed: false,
+        interestedPartyEmail: new ObjectId(personWithEmailResult._id),
+        text: text,
+        paintId: paintId,
+    };
+    try {
+        //save the message in the unconfirmed state
+        await db.collection('messages').insertOne(newMessage);
+    } catch (err) {
+        console.error("Unable to save message");
+        console.error(JSON.stringify(newMessage))
+        console.error("Message:")
+        console.error(err)
+        return NextResponse.json({ success: false, error: `${err}` });
+    }
+
     after(async () => {
-        sendConfirmationEmailToPaintRecipient(eMail, personWithEmailResult.insertedId.toString(), personWithEmail.secret)
+        sendConfirmationEmailToPaintRecipient(eMail, paintId, recipientWithEmail.secret)
     })
     return NextResponse.json({ success: true, message: '' });
 
