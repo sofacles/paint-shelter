@@ -25,7 +25,6 @@ if (process.env.NODE_ENV === 'development') {
     }
     mongoClientConnection = (global as any)._mongoClientConnection
 } else {
-    console.log(`Here in dbAccess, the mongo uri is ${uri}`)
     client = new MongoClient(uri || '')
     mongoClientConnection = client.connect()
 }
