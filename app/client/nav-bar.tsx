@@ -4,12 +4,12 @@ import PaintBucket from "../shared-components/bucket-icon"
 import { useState } from "react";
 const NavBar = () => {
     const [hamburgerHasBeenClicked, setHamburgerHasBeenClicked] = useState(false);
-    return (<nav className="bg-white border-gray-200 dark:bg-gray-900">
+    return (<nav className="bg-white h-16 border-gray-200 dark:bg-gray-900">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
             <a href="/" className="flex items-center mr-4">
                 <PaintBucket />
                 <span className="ml-4 text-2xl text-emerald-600 font-semibold whitespace-nowrap dark:text-white">
-                    Paint Shelter
+                    Scrap paint
                 </span>
             </a>
             <button
