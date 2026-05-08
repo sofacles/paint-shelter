@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 import mongoClientConnection from '@/lib/dbAccess'
 import { ObjectId } from 'mongodb';
 import { BASE_URL } from '@/lib/constants'
-import { AdminPaintType } from "@/lib/types";
+import { MessageAboutPaint } from "@/lib/types";
 
 //prevent this page from being prerendered, since it requires props
 export const dynamic = 'force-dynamic'
@@ -14,7 +14,7 @@ export type ConfirmRecipientEmailPropsType = { searchParams: Promise<{ email?: s
 dotEnv.config();
 const { RESEND_API_KEY } = process.env;
 
-const home = async ({ searchParams }: ConfirmRecipientEmailPropsType) => {
+const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: ConfirmRecipientEmailPropsType) => {
   const { token, paintId, email } = await searchParams;
   if (!token || token.length < 12 || !paintId || paintId.length < 12 || !email || email.length < 4) {
     return <div className="px-6 py-4" id="confirm-email-ssr">
@@ -42,19 +42,26 @@ const home = async ({ searchParams }: ConfirmRecipientEmailPropsType) => {
     { $set: { emailConfirmed: true } },
     { returnDocument: 'after' })
 
-  let foo: any = "unset";
-  if (findThisMessageResult !== null) {
-    foo = findThisMessageResult;
-  }
+
   after(async () => {
     //send an email to the donor. First, get the paint donor's email address
-    const bar = foo;
     const thePaintInQuestionAggregated = await db.collection('paintCans')
-      .aggregate<AdminPaintType>([
+      .aggregate<MessageAboutPaint>([
         {
           $match: {
-            _id: new ObjectId(paintId)
+            _id: new ObjectId('69fcf1bf562af1685809d277')
           }
+        },
+        {
+          $lookup: {
+            from: 'messages',
+            localField: '_id',
+            foreignField: 'paintId',
+            as: 'message'
+          }
+        },
+        {
+          $unwind: '$message'
         },
         {
           $lookup: {
@@ -67,26 +74,19 @@ const home = async ({ searchParams }: ConfirmRecipientEmailPropsType) => {
         { $unwind: '$person' },
         {
           $project: {
-            name: 1,
-            brand: 1,
-            imageName: 1,
             postedOn: 1,
             email: '$person.email',
-            emailConfirmed: '$person.emailConfirmed',
+            messageText: '$message.text',
             emailRef: 1
           }
         }
       ])
     const thePaintInQuestion = await thePaintInQuestionAggregated.toArray();
-
-
-    console.log('paintId:', paintId, 'result:', JSON.stringify(thePaintInQuestion, null, 2));
     const thePaint = thePaintInQuestion[0];
-
-    const { email: donorEmail } = thePaint;
-
-    sendMessageToDonorInEmail(donorEmail, paintId, foo)
+    const { email: donorEmail, messageText } = thePaint;
+    sendMessageToDonorInEmail(donorEmail, paintId, messageText)
   })
+
   return (
     <div className="px-6 py-4" id="confirm-email-ssr">
       <p>Email confirmed, thank you!</p>
@@ -111,4 +111,4 @@ export async function sendMessageToDonorInEmail(donorEmail: string, paintId: str
   })
 }
 
-export default home;
+export default ConfirmRecipientEmailAddressAndSendMailToDonor;

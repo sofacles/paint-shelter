@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
         emailConfirmed: false,
         interestedPartyEmail: new ObjectId(personWithEmailResult._id),
         text: text,
-        paintId: paintId,
+        paintId: new ObjectId(paintId),
     };
     try {
         //save the message in the unconfirmed state
