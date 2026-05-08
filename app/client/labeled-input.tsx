@@ -1,7 +1,7 @@
 import { ErrorMessage } from "@hookform/error-message";
 import { useFormContext } from "react-hook-form";
 
-import { aOrAnd } from "@/lib/utils";
+import { aOrAn } from "@/lib/utils";
 
 export type LabeledInputProps = {
     label: string;
@@ -20,9 +20,9 @@ const LabeledInput = ({ id, label, inputType = "text" }: LabeledInputProps) => {
                     <label htmlFor="name">{label}:</label>
                 </span>
                 <input
-                    className="ml-10 sm:ml-0 w-2/3 rounded-md"
+                    className="ml-10 sm:ml-0 w-2/3 rounded-md dark:text-emerald-900"
                     data-testid={`textbox-${id}`}
-                    {...register(id, { required: `Please add ${aOrAnd(id)} ${id}` })}
+                    {...register(id, { required: `Please add ${aOrAn(id)} ${id}` })}
                     type={inputType}
                 />
             </div>

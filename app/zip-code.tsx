@@ -30,11 +30,11 @@ const ZipCode = (props: ZipCodePropsType) => {
         <FormProvider {...methods}>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <h2 className="block md:hidden mt-4">
-                    Show me opened paints that people want to get rid of
+                    Show me opened paints
                 </h2>
                 <div className="items-baseline flex mt-4 max-h-[3rem]">
                     <span className="hidden md:inline  mr-2 md:mr-1">
-                        Show me opened paints that people want to get rid of
+                        Show me opened paints
                     </span>
                     <label htmlFor="milesFrom" className="mr-2  ">
                         within 20 miles of
@@ -50,7 +50,8 @@ const ZipCode = (props: ZipCodePropsType) => {
                         })}
                     />
                     <input
-                        className="bg-emerald-100 flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 p-2 rounded-md"
+                        className="bg-emerald-100 dark:bg-emerald-900 dark:text-emerald-100 text-black flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 
+                        p-2 rounded-md"
                         type="submit"
                         value="OK"
                     />

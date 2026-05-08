@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 
@@ -15,13 +15,15 @@ import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/valida
 
 import ValidatedStep1 from "@/app/client/validated-step-1";
 import { NewPaint } from "@/lib/types";
-import { ThirdColorProvider } from "./third-color/third-color-context";
 import { WizardProvider } from "./wizard-context";
+import { OppositeHexColor } from "./color-picker/opposite-color";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
 function GiveAwayPaint() {
     const router = useRouter();
     const [step1Completed, setStep1Completed] = useState(false);
-
+    const { state } = useContext(RgbContext);
+    const { isDefault, selectedHexValue } = state;
     const methods = useForm<Inputs>({ mode: "all" });
     const { getValues, handleSubmit } = methods;
 
@@ -76,98 +78,97 @@ function GiveAwayPaint() {
 
     return (
         <WizardProvider>
-            <ThirdColorProvider>
-                <div className="mt-8 bg-green-50 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
-                    <div className="py-8 px-6 shadow rounded-lg sm:px-10 ">
-                        <FormProvider {...methods}>
-                            <form
-                                className="space-y-6 mb-0"
-                                name="give-away-paint"
-                                data-testid="give-away-paint-form"
-                                encType="multipart/form-data"
-                                onSubmit={handleSubmit(onSubmit)}
+            <div className="bg-emerald-50 dark:bg-emerald-700 rounded-md mt-8 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
+                <div className="py-8 px-6 shadow rounded-lg sm:px-10 pb-24">
+                    <FormProvider {...methods}>
+                        <form
+                            className="space-y-6 mb-0"
+                            name="give-away-paint"
+                            data-testid="give-away-paint-form"
+                            encType="multipart/form-data"
+                            onSubmit={handleSubmit(onSubmit)}
+                        >
+                            <h1 className="text-lg font-semibold text-emerald-800 dark:text-emerald-100">
+                                Give away paint
+                            </h1>
+
+                            <section className={`space-y-6 mb-0 ${step1Completed ? "hidden" : ""}`}>
+                                <ValidatedStep1 onDone={() => setStep1Completed(true)} />
+                            </section>
+
+                            <section
+                                className={`space-y-6 mb-0 ${step1Completed ? "" : "hidden"}`}
                             >
-                                <h1 className="text-lg font-semibold text-emerald-700">
-                                    Give somebody your old paint.
-                                </h1>
+                                <div className="w-full pr-16 text-right">
+                                    <a
+                                        href="#"
+                                        className="p-1 text-sm t underline text-emerald-500 hover:no-underline hover:bg-emerald-100"
+                                        onClick={() => {
+                                            setStep1Completed(false);
+                                        }}
+                                    >
+                                        edit step 1
+                                    </a>
+                                </div>
 
-                                <section className={`space-y-6 mb-0 ${step1Completed ? "hidden" : ""}`}>
-                                    <ValidatedStep1 onDone={() => setStep1Completed(true)} />
-                                </section>
-
-                                <section
-                                    className={`space-y-6 mb-0 ${step1Completed ? "" : "hidden"}`}
-                                >
-                                    <div className="w-full pr-16 text-right">
-                                        <a
-                                            href="#"
-                                            className="p-1 text-sm t underline text-emerald-500 hover:no-underline hover:bg-emerald-100"
-                                            onClick={() => {
-                                                setStep1Completed(false);
-                                            }}
-                                        >
-                                            edit step 1
-                                        </a>
+                                {getValues("oneOf.uploadPhoto.data")?.name && (
+                                    <div className="flex flex-row justify-center">
+                                        <img
+                                            src={getValues("oneOf.uploadPhoto.preview")}
+                                            width="100px"
+                                            height="100px"
+                                        />
                                     </div>
+                                )}
 
-                                    {getValues("oneOf.uploadPhoto.data")?.name && (
-                                        <div className="flex flex-row justify-center">
-                                            <img
-                                                src={getValues("oneOf.uploadPhoto.preview")}
-                                                width="100px"
-                                                height="100px"
-                                            />
-                                        </div>
-                                    )}
-
-                                    <span
+                                {!isDefault && <div style={{ background: OppositeHexColor(selectedHexValue) }}
+                                    className="p-4 border dark:border-emerald-100"><span
                                         style={selectedColorStyle}
                                         className="text-2xl flex flex-row justify-center"
                                     >
                                         Your 12-bit color: #{getValues("oneOf.rgb")}
-                                    </span>
+                                    </span></div>
+                                }
 
-                                    <h2>Step 2: about your paint</h2>
-                                    <LabeledInput id="name" label="Color name" />
-                                    <ValidatedSelectOtherInput
-                                        id="brand"
-                                        initialValues={DEFAULT_PAINTS}
+                                <h2>Step 2: about your paint</h2>
+                                <LabeledInput id="name" label="Color name" />
+                                <ValidatedSelectOtherInput
+                                    id="brand"
+                                    initialValues={DEFAULT_PAINTS}
+                                />
+                                <ValidatedSelectOtherInput
+                                    id="quantity"
+                                    initialValues={DEFAULT_QUANTITIES}
+                                />
+
+                                <LabeledInput id="email" inputType="email" label="Email" />
+                                <LabeledInput
+                                    id="confirmEmail"
+                                    inputType="email"
+                                    label="Confirm email"
+                                />
+
+                                <ValidatedSelectOtherInput
+                                    id="sheen"
+                                    initialValues={DEFAULT_SHEENS}
+                                />
+
+                                <LabeledInput id="zipCode" label="Zip code" />
+
+                                <div className="sm:flex sm:flex-wrap sm:justify-end">
+                                    <input
+                                        className="bg-emerald-300 hover:bg-emerald-100 border-2
+                                        border-emerald-800 p-2 rounded-md dark:text-emerald-900"
+                                        type="submit"
+                                        value="save"
+                                        id="save"
                                     />
-                                    <ValidatedSelectOtherInput
-                                        id="quantity"
-                                        initialValues={DEFAULT_QUANTITIES}
-                                    />
-
-                                    <LabeledInput id="email" inputType="email" label="Email" />
-                                    <LabeledInput
-                                        id="confirmEmail"
-                                        inputType="email"
-                                        label="Confirm email"
-                                    />
-
-                                    <ValidatedSelectOtherInput
-                                        id="sheen"
-                                        initialValues={DEFAULT_SHEENS}
-                                    />
-
-                                    <LabeledInput id="zipCode" label="Zip code" />
-
-                                    <div className="sm:flex sm:flex-wrap sm:justify-end">
-                                        <input
-                                            className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
-                                            type="submit"
-                                            value="save"
-                                            id="save"
-                                        />
-                                    </div>
-                                </section>
-
-
-                            </form>
-                        </FormProvider>
-                    </div>
+                                </div>
+                            </section>
+                        </form>
+                    </FormProvider>
                 </div>
-            </ThirdColorProvider>
+            </div>
         </WizardProvider>
     );
 }

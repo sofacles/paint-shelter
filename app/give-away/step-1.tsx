@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { UploadPhotoType } from "@/lib/types";
 import ColorPicker from "./color-picker/color-picker";
-import { ThirdColorContext } from "./third-color/third-color-context";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 import { WizardContext } from "./wizard-context";
 
 export interface ValidatedStep1Props {
@@ -18,15 +18,16 @@ const Step1 = (props: ValidatedStep1Props) => {
     } = useFormContext();
     const [wasFileUploadBlurred, setWasFileUploadBlurred] = useState(false);
     const [wasColorPickerBlurred, setWasColorPickerBlurred] = useState(false);
-    const { isDefault: thirdColorDefault } = useContext(ThirdColorContext);
+    const { state: rgbState } = useContext(RgbContext)
+    const { isDefault } = rgbState;
     const [fileName, setFileName] = useState("");
     const [rgb, setRgb] = useState("");
-    const { state, dispatch } = useContext(WizardContext);
+    const { state } = useContext(WizardContext);
 
     return (
         <>
-            <h2 className="text-emerald-700">
-                Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the color picker
+            <h2 className="text-emerald-800 dark:text-emerald-100">
+                Step 1: upload a picture of the paint and/or pick your color in the color picker
             </h2>
             {!state.colorPickerActive &&
                 <div className="flex flex-wrap">
@@ -38,7 +39,7 @@ const Step1 = (props: ValidatedStep1Props) => {
                             Upload a photo:
                         </label>
                     </span>
-                    <div className="w-2/3 flex items-center">
+                    <div className="w-2/3 flex items-center break-all overflow-wrap text-wrap">
                         <input
                             onChange={(e) => {
                                 setFileName(e.target.files![0].name);
@@ -53,8 +54,8 @@ const Step1 = (props: ValidatedStep1Props) => {
                             }}
 
                             type="file"
-                            className="text-sm text-black
-                                    file:mr-5 file:py-1 file:px-2 file:border-[1px]
+                            className="text-sm text-black dark:text-black
+                                    file:mr-5 file:py-1 file:px-2 file:border
                                     file:text-xs file:font-medium file:rounded-md
                                     file:bg-emerald-300 
                                     hover:file:cursor-pointer hover:file:bg-emerald-100
@@ -76,8 +77,8 @@ const Step1 = (props: ValidatedStep1Props) => {
 
             <div className="flex flex-row justify-end">
                 <button
-                    className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 border-emerald-800 p-1 rounded-md disabled:opacity-50"
-                    disabled={thirdColorDefault && !fileName}
+                    className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 text-black border-emerald-800 p-1 rounded-md disabled:opacity-50"
+                    disabled={isDefault && !fileName}
                     onClick={(e) => {
                         e.stopPropagation();
                         e.preventDefault();

@@ -16,7 +16,7 @@ export async function sendConfirmationEmailToPaintRecipient(toAddress: string, p
     const html = `<html><head>
     <style>a {color: blue;} a:hover {text-decoration:underline}</style> 
     </head><body><h1>Would you like this paint?</h1> 
-                  <div>Please <a href="https://${confirmUrl}">confirm your emailzz</a> and we'll pass your message on to the owner of the paint </div>
+                  <div>Please <a href="https://${confirmUrl}">confirm your email</a> and we'll pass your message on to the owner of the paint </div>
                 </body><html>`;
     await resend.emails.send({
         from: `noreply@${BASE_URL}`,

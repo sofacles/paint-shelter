@@ -1,8 +1,7 @@
 'use client'
 
 import { useContext } from "react";
-import "@/app/app.css"
-import { ThirdColorContext } from "../third-color/third-color-context";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 import ComplementaryColor from "./opposite-color";
 import { RGB } from "@/lib/types";
 
@@ -31,13 +30,14 @@ export interface ColorPixelProps extends RGB {
 
 const ColorPixel = ({ r, g, b, updateSelectedValue }: ColorPixelProps) => {
   const hexValue = HexValues[r] + HexValues[g] + HexValues[b];
-  const { blueValue, setBlueValue } = useContext(ThirdColorContext);
+  const { state, dispatch } = useContext(RgbContext);
+  const { selectedHexValue } = state;
   let style = {
     backgroundColor: "#" + hexValue,
     border: `1px solid #${hexValue}`,
   };
 
-  if (blueValue.selectedHexValue === hexValue + "") {
+  if (selectedHexValue === hexValue + "") {
     style.border = `1px solid #${ComplementaryColor(hexValue)}`;
   }
 
@@ -46,7 +46,7 @@ const ColorPixel = ({ r, g, b, updateSelectedValue }: ColorPixelProps) => {
       data-testid={`pixel-${hexValue}`}
       className="color-pixel"
       onClick={() => {
-        setBlueValue({ ...blueValue, selectedHexValue: hexValue });
+        dispatch({ type: "UPDATE_SELECTED_RGB", cargo: hexValue })
         updateSelectedValue(hexValue);
       }}
       style={style}
