@@ -9,7 +9,7 @@ const NavBar = () => {
             <a href="/" className="flex items-center mr-4">
                 <PaintBucket />
                 <span className="ml-4 text-2xl text-emerald-600 font-semibold whitespace-nowrap dark:text-white">
-                    Take this paint
+                    Paint Shelter
                 </span>
             </a>
             <button
@@ -54,9 +54,9 @@ const NavBar = () => {
                     <li>
                         <a
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
-                            href="/view-paints"
+                            href="/latest-paints"
                         >
-                            View paints
+                            Get paint
                         </a>
                     </li>
                     <li>
@@ -64,7 +64,7 @@ const NavBar = () => {
                             href="/give-away"
                             className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700 bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-white"
                         >
-                            Give away
+                            Give away paint
                         </a>
                     </li>
                 </ul>

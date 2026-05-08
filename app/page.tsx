@@ -1,17 +1,9 @@
-import { ViewPaints } from '@/app/view-paints'
-import type { PaintType } from '@/lib/types';
-import { convertToPaintType } from '@/lib/server-utils';
-import mongoClientConnection from '@/lib/dbAccess';
+import About from '@/app/about'
 
-const ViewPaintRoot = async () => {
-  const client = await mongoClientConnection
-  const db = client.db('paints')
-  const allPaintChips = await db.collection<PaintType>('paintCans').find({ emailConfirmed: true }).toArray()
-  const allPaints: Array<PaintType> = allPaintChips.map((p) => {
-    return convertToPaintType(p)
-  });
+const HomePage = async () => {
 
-  return <ViewPaints initialPaints={allPaints} />;
+
+  return <About />;
 }
 
-export default ViewPaintRoot;
+export default HomePage;
