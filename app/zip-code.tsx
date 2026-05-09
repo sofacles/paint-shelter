@@ -50,7 +50,7 @@ const ZipCode = (props: ZipCodePropsType) => {
                         })}
                     />
                     <input
-                        className="bg-emerald-100 dark:bg-emerald-900 dark:text-emerald-100 text-emerald-900 flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 
+                        className="bg-emerald-100 dark:bg-emerald-900 dark:text-emerald-100 text-emerald-800 flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 
                         p-2 rounded-md"
                         type="submit"
                         value="OK"

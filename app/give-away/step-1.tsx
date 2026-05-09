@@ -25,7 +25,7 @@ const Step1 = (props: ValidatedStep1Props) => {
 
     return (
         <>
-            <h2 className="text-emerald-700">
+            <h2 className="text-emerald-800">
                 Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the color picker
             </h2>
             {!state.colorPickerActive &&
@@ -76,7 +76,7 @@ const Step1 = (props: ValidatedStep1Props) => {
 
             <div className="flex flex-row justify-end">
                 <button
-                    className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 text-emerald-900 border-emerald-800 p-1 rounded-md disabled:opacity-50"
+                    className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 text-emerald-800 border-emerald-800 p-1 rounded-md disabled:opacity-50"
                     disabled={thirdColorDefault && !fileName}
                     onClick={(e) => {
                         e.stopPropagation();

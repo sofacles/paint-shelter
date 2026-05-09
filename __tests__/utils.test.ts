@@ -1,32 +1,32 @@
 import { expect, test, describe } from 'vitest'
-import { aOrAnd } from '@/lib/utils'
+import { aOrAn } from '@/lib/utils'
 
-describe('aOrAnd', () => {
+describe('aOrAn', () => {
     test('returns "an" for words starting with a vowel', () => {
-        expect(aOrAnd('eggshell')).toBe('an')
-        expect(aOrAnd('other')).toBe('an')
-        expect(aOrAnd('umbrella')).toBe('an')
-        expect(aOrAnd('item')).toBe('an')
-        expect(aOrAnd('apple')).toBe('an')
+        expect(aOrAn('eggshell')).toBe('an')
+        expect(aOrAn('other')).toBe('an')
+        expect(aOrAn('umbrella')).toBe('an')
+        expect(aOrAn('item')).toBe('an')
+        expect(aOrAn('apple')).toBe('an')
     })
 
     test('returns "a" for words starting with a consonant', () => {
-        expect(aOrAnd('flat')).toBe('a')
-        expect(aOrAnd('semi-gloss')).toBe('a')
-        expect(aOrAnd('Benjamin')).toBe('a')
+        expect(aOrAn('flat')).toBe('a')
+        expect(aOrAn('semi-gloss')).toBe('a')
+        expect(aOrAn('Benjamin')).toBe('a')
     })
 
     test('is case-insensitive for the first letter', () => {
-        expect(aOrAnd('Eggshell')).toBe('an')
-        expect(aOrAnd('ULTRA')).toBe('an')
-        expect(aOrAnd('Flat')).toBe('a')
+        expect(aOrAn('Eggshell')).toBe('an')
+        expect(aOrAn('ULTRA')).toBe('an')
+        expect(aOrAn('Flat')).toBe('a')
     })
 
     test('returns "a" for an empty string', () => {
-        expect(aOrAnd('')).toBe('a')
+        expect(aOrAn('')).toBe('a')
     })
 
     test('treats "y" as a consonant', () => {
-        expect(aOrAnd('yellow')).toBe('a')
+        expect(aOrAn('yellow')).toBe('a')
     })
 })

@@ -87,7 +87,7 @@ function GiveAwayPaint() {
                                 encType="multipart/form-data"
                                 onSubmit={handleSubmit(onSubmit)}
                             >
-                                <h1 className="text-lg font-semibold text-emerald-700">
+                                <h1 className="text-lg font-semibold text-emerald-800">
                                     Give somebody your old paint.
                                 </h1>
 

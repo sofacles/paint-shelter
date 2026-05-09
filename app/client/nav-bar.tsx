@@ -8,9 +8,9 @@ const NavBar = () => {
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
             <a href="/" className="flex items-center mr-4">
                 <PaintBucket />
-                <span className="ml-4 text-2xl text-emerald-600 font-semibold whitespace-nowrap dark:text-white">
+                <h1 className="ml-4 text-2xl text-emerald-600 dark:text-emerald-100 font-semibold whitespace-nowrap">
                     Scrap paint
-                </span>
+                </h1>
             </a>
             <button
                 type="button"
@@ -44,8 +44,8 @@ const NavBar = () => {
                     <li>
                         <a
                             href="/"
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700
-                             bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-black"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-800
+                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100  md:p-0"
                             aria-current="page"
                         >
                             Home
@@ -54,8 +54,8 @@ const NavBar = () => {
 
                     <li>
                         <a
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700
-                             bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-black"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-800
+                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100 md:p-0"
                             href="/latest-paints"
                         >
                             Get paint
@@ -64,8 +64,8 @@ const NavBar = () => {
                     <li>
                         <a
                             href="/give-away"
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-700
-                             bg-emerald-100 rounded md:bg-transparent md:text-emerald-700 md:p-0 dark:text-black"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-emerald-800
+                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100 md:p-0"
                         >
                             Give away paint
                         </a>
