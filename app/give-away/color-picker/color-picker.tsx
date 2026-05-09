@@ -65,17 +65,20 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
     return (
       <div className="flex flex-wrap">
         <span className="w-1/3 flex justify-end p-2">
+          {/* This is where the two elements get exchanged  */}
           {isDefault ? (<label
             className="block text-sm  text-gray-900 dark:text-white"
             htmlFor="name"
           >
             Pick a color:
-          </label>) : (<label style={{ color: `#${blueValue.selectedHexValue}` }}>{!isDefault && `#${blueValue.selectedHexValue}`}
+          </label>) : (<label
+            style={{ color: `#${blueValue.selectedHexValue}` }}>
+            {!isDefault && `#${blueValue.selectedHexValue}`}
           </label>)}
         </span>
         <div className="w-2/3 flex">
           <button
-            className="border border-emerald-800 bg-emerald-300  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
+            className="border border-emerald-800 bg-emerald-300 text-emerald-900  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
             data-testid="open-color-picker-btn"
 
             onClick={(e) => {
@@ -87,6 +90,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           >
             Color picker
           </button>
+
         </div>
 
 
@@ -111,19 +115,32 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           </div>
           <div className="w-1/2" style={selectedColorStyle}></div>
         </div>
-        <button
-          style={okBtnStyle}
-          className={`${isDefault ? "bg-green-300" : ""
-            } px-8 w-full rounded-md hover:bg-emerald-100`}
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            setIsEditing(false);
-            dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "true" })
-          }}
-        >
-          OK
-        </button>
+        <div className="flex justify-center">
+          <button
+            style={okBtnStyle}
+            className={`${isDefault ? "bg-green-300" : ""
+              } px-8 rounded-md hover:bg-emerald-100`}
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              setIsEditing(false);
+              dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "true" })
+            }}
+          >
+            OK
+          </button>
+          <button
+            className="bg-amber-500 px-8 ml-8 rounded-md hover:bg-emerald-100"
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              setIsEditing(false);
+              dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "true" })
+            }}
+          >
+            Cancel
+          </button>
+        </div>
       </div>
     </div>
   );
