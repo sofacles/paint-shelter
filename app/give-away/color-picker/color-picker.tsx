@@ -78,7 +78,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
         </span>
         <div className="w-2/3 flex">
           <button
-            className="border border-emerald-800 bg-emerald-300 text-emerald-800  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
+            className="border bg-emerald-300 text-black  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
             data-testid="open-color-picker-btn"
 
             onClick={(e) => {
