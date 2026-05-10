@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 
@@ -16,11 +16,14 @@ import ValidatedSelectOtherInput from "@/app/give-away/select-other-input/valida
 import ValidatedStep1 from "@/app/client/validated-step-1";
 import { NewPaint } from "@/lib/types";
 import { WizardProvider } from "./wizard-context";
+import { OppositeHexColor } from "./color-picker/opposite-color";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
 function GiveAwayPaint() {
     const router = useRouter();
     const [step1Completed, setStep1Completed] = useState(false);
-
+    const { state } = useContext(RgbContext);
+    const { selectedHexValue } = state;
     const methods = useForm<Inputs>({ mode: "all" });
     const { getValues, handleSubmit } = methods;
 
@@ -85,8 +88,8 @@ function GiveAwayPaint() {
                             encType="multipart/form-data"
                             onSubmit={handleSubmit(onSubmit)}
                         >
-                            <h1 className="text-lg font-semibold text-emerald-800">
-                                Give somebody your old paint.
+                            <h1 className="text-lg font-semibold text-emerald-800 dark:text-emerald-100">
+                                Give away paint
                             </h1>
 
                             <section className={`space-y-6 mb-0 ${step1Completed ? "hidden" : ""}`}>
@@ -118,12 +121,13 @@ function GiveAwayPaint() {
                                     </div>
                                 )}
 
-                                <span
-                                    style={selectedColorStyle}
-                                    className="text-2xl flex flex-row justify-center"
-                                >
-                                    Your 12-bit color: #{getValues("oneOf.rgb")}
-                                </span>
+                                <div style={{ background: OppositeHexColor(selectedHexValue) }}
+                                    className="p-4 border dark:border-emerald-100"><span
+                                        style={selectedColorStyle}
+                                        className="text-2xl flex flex-row justify-center"
+                                    >
+                                        Your 12-bit color: #{getValues("oneOf.rgb")}
+                                    </span></div>
 
                                 <h2>Step 2: about your paint</h2>
                                 <LabeledInput id="name" label="Color name" />

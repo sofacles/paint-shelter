@@ -9,6 +9,7 @@ import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
 import "@/app/app.css"
 import "@/app/give-away/color-picker/color-picker.css"
+import { OppositeHexColor } from "./opposite-color";
 
 export type ColorPickerProps = {
   onColorChosen: (color: string) => void;
@@ -71,10 +72,11 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
             htmlFor="name"
           >
             Pick a color:
-          </label>) : (<label
-            style={{ color: `#${selectedHexValue}` }}>
-            {!isDefault && `#${selectedHexValue}`}
-          </label>)}
+          </label>) : (<div style={{ background: OppositeHexColor(selectedHexValue) }}
+            className="p-4 border dark:border-emerald-100"><span
+              style={{ color: `#${selectedHexValue}` }}>
+              {!isDefault && `#${selectedHexValue}`}
+            </span></div>)}
         </span>
         <div className="w-2/3 flex">
           <button

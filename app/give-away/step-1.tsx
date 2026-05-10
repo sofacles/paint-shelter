@@ -27,7 +27,7 @@ const Step1 = (props: ValidatedStep1Props) => {
     return (
         <>
             <h2 className="text-emerald-800">
-                Step 1: upload a picture of the paint... on the wall, or maybe spread onto a little piece of cardboard and/or pick your color in the color picker
+                Step 1: upload a picture of the paint and/or pick your color in the color picker
             </h2>
             {!state.colorPickerActive &&
                 <div className="flex flex-wrap">
