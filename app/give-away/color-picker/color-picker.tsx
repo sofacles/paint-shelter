@@ -72,7 +72,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
             htmlFor="name"
           >
             Pick a color:
-          </label>) : (<div style={{ background: OppositeHexColor(selectedHexValue) }}
+          </label>) : (<div style={{ background: isDefault ? "tranparent" : OppositeHexColor(selectedHexValue) }}
             className="p-4 border dark:border-emerald-100"><span
               style={{ color: `#${selectedHexValue}` }}>
               {!isDefault && `#${selectedHexValue}`}

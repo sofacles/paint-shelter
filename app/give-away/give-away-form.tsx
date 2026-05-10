@@ -23,7 +23,7 @@ function GiveAwayPaint() {
     const router = useRouter();
     const [step1Completed, setStep1Completed] = useState(false);
     const { state } = useContext(RgbContext);
-    const { selectedHexValue } = state;
+    const { isDefault, selectedHexValue } = state;
     const methods = useForm<Inputs>({ mode: "all" });
     const { getValues, handleSubmit } = methods;
 
@@ -78,7 +78,7 @@ function GiveAwayPaint() {
 
     return (
         <WizardProvider>
-            <div className="mt-8 bg-emerald-50 dark:bg-emerald-900 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
+            <div className="bg-emerald-50 dark:bg-emerald-700 rounded-md mt-8 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="py-8 px-6 shadow rounded-lg sm:px-10 ">
                     <FormProvider {...methods}>
                         <form
@@ -121,13 +121,14 @@ function GiveAwayPaint() {
                                     </div>
                                 )}
 
-                                <div style={{ background: OppositeHexColor(selectedHexValue) }}
+                                {!isDefault && <div style={{ background: OppositeHexColor(selectedHexValue) }}
                                     className="p-4 border dark:border-emerald-100"><span
                                         style={selectedColorStyle}
                                         className="text-2xl flex flex-row justify-center"
                                     >
                                         Your 12-bit color: #{getValues("oneOf.rgb")}
                                     </span></div>
+                                }
 
                                 <h2>Step 2: about your paint</h2>
                                 <LabeledInput id="name" label="Color name" />

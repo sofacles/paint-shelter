@@ -3,7 +3,7 @@ import Link from 'next/link'
 const About = async () => {
 
   return (<div className="text-emerald-800 dark:text-emerald-100 flex flex-col">
-    <h2 className="text-xl text-center mb-20">Get rid of that old can of paint from when you painted a few years ago</h2>
+    <h2 className="text-xl text-center mb-20">Keep a can of paint from going into the landfill</h2>
     <div className="flex flex-col justify-middle align-middle md:items-center">
 
       <Link href="/give-away" className="bg-emerald-300 dark:bg-emerald-800 border-2 hover:bg-emerald-100
