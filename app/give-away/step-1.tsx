@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { UploadPhotoType } from "@/lib/types";
 import ColorPicker from "./color-picker/color-picker";
-import { ThirdColorContext } from "./third-color/third-color-context";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 import { WizardContext } from "./wizard-context";
 
 export interface ValidatedStep1Props {
@@ -18,10 +18,11 @@ const Step1 = (props: ValidatedStep1Props) => {
     } = useFormContext();
     const [wasFileUploadBlurred, setWasFileUploadBlurred] = useState(false);
     const [wasColorPickerBlurred, setWasColorPickerBlurred] = useState(false);
-    const { isDefault: thirdColorDefault } = useContext(ThirdColorContext);
+    const { state: rgbState } = useContext(RgbContext)
+    const { isDefault } = rgbState;
     const [fileName, setFileName] = useState("");
     const [rgb, setRgb] = useState("");
-    const { state, dispatch } = useContext(WizardContext);
+    const { state } = useContext(WizardContext);
 
     return (
         <>
@@ -77,7 +78,7 @@ const Step1 = (props: ValidatedStep1Props) => {
             <div className="flex flex-row justify-end">
                 <button
                     className="bg-emerald-300 border-2 text-sm enabled:hover:bg-emerald-100 text-black border-emerald-800 p-1 rounded-md disabled:opacity-50"
-                    disabled={thirdColorDefault && !fileName}
+                    disabled={isDefault && !fileName}
                     onClick={(e) => {
                         e.stopPropagation();
                         e.preventDefault();

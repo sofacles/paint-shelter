@@ -1,51 +1,33 @@
 import { CSSProperties, SyntheticEvent, useContext } from "react";
-import { ThirdColorContext } from "./third-color-context";
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 import Arrow from "./arrow";
 
 const ThirdColorControl = () => {
-  const { blueValue, setBlueValue, isDefault, setIsDefault } =
-    useContext(ThirdColorContext);
+  const { state, dispatch } = useContext(RgbContext);
+  const { isDefault, selectedHexValue, thirdColorLevel } = state;
 
   const MAX_COLOR = 15;
   const upClick = (event: SyntheticEvent<HTMLElement>) => {
     event.preventDefault();
-    setBlueValue((b) => {
-      if (b.thirdColorLevel < MAX_COLOR) {
-        const oldBlu = parseInt(isDefault ? "7" : b.selectedHexValue[2], 16);
-        let newBlu = oldBlu + 1;
-        return {
-          ...blueValue,
-          thirdColorLevel: b.thirdColorLevel + 1,
-          selectedHexValue: (
-            b.selectedHexValue.substring(0, 2) + newBlu.toString(16)
-          ).toUpperCase(),
-        };
-      }
-      return { ...blueValue };
-    });
-    setIsDefault(false);
-
+    dispatch({ type: "UPDATE_IS_DEFAULT", cargo: false })
+    const oldBlu = parseInt(isDefault ? "7" : selectedHexValue[2], 16);
+    if (thirdColorLevel < MAX_COLOR) {
+      let newBlu = oldBlu + 1;
+      dispatch({ type: "UPDATE_SELECTED_RGB", cargo: selectedHexValue.substring(0, 2) + newBlu.toString(16).toUpperCase() })
+      dispatch({ type: "UPDATE_THIRD_COLOR_VALUE", cargo: newBlu })
+    }
     return false;
   };
 
   const downClick = (event: SyntheticEvent<HTMLElement>) => {
     event.preventDefault();
-    setBlueValue((b) => {
-      if (b.thirdColorLevel > 0) {
-        const oldBlu = parseInt(b.selectedHexValue[2], 16);
-        let newBlu = oldBlu - 1;
-
-        return {
-          ...blueValue,
-          thirdColorLevel: b.thirdColorLevel - 1,
-          selectedHexValue: (
-            b.selectedHexValue.substring(0, 2) + newBlu.toString(16)
-          ).toUpperCase(),
-        };
-      }
-      return { ...blueValue };
-    });
-    setIsDefault(false);
+    dispatch({ type: "UPDATE_IS_DEFAULT", cargo: false })
+    const oldBlu = parseInt(isDefault ? "7" : selectedHexValue[2], 16);
+    if (thirdColorLevel > 0) {
+      let newBlu = oldBlu - 1;
+      dispatch({ type: "UPDATE_SELECTED_RGB", cargo: selectedHexValue.substring(0, 2) + newBlu.toString(16).toUpperCase() })
+      dispatch({ type: "UPDATE_THIRD_COLOR_VALUE", cargo: newBlu })
+    }
     return false;
   };
 

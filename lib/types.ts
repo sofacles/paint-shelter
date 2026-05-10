@@ -73,6 +73,11 @@ export type ZipCodeType = {
     lat: number,
     lng: number;
 }
+
+export type Action = {
+    type: string;
+    cargo: string | number | boolean | undefined;
+}
 // export type OnZipCodeChangeReturnType = {
 //   milesFrom: number;
 //   zipCode: string;

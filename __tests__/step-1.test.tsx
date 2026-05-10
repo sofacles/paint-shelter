@@ -2,7 +2,6 @@ import { expect, test, describe, vi, beforeAll, afterEach } from 'vitest'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { FormProvider, useForm } from 'react-hook-form'
 import Step1 from '@/app/give-away/step-1'
-import { ThirdColorProvider } from '@/app/give-away/third-color/third-color-context'
 import { WizardProvider } from '@/app/give-away/wizard-context'
 
 beforeAll(() => {
@@ -15,16 +14,14 @@ const Wrapper = ({ children }: { children: React.ReactNode }) => {
     const methods = useForm()
     return (
         <WizardProvider>
-            <ThirdColorProvider>
-                <FormProvider {...methods}>
-                    {children}
-                </FormProvider>
-            </ThirdColorProvider>
+            <FormProvider {...methods}>
+                {children}
+            </FormProvider>
         </WizardProvider>
     )
 }
 
-const noop = () => {}
+const noop = () => { }
 
 describe('Step 1 — Go to Step 2 button', () => {
     test('is disabled initially when no color is picked and no file is selected', () => {

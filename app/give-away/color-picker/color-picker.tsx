@@ -4,9 +4,8 @@ import { useContext, useState } from "react";
 import { ColorPixel } from "./color-pixel";
 import ComplementaryColor from '@/lib/opposite-color';
 import ThirdColorControl from "@/app/give-away/third-color/third-color-control";
-import { ThirdColorContext } from "@/app/give-away/third-color/third-color-context";
 import { WizardContext } from "@/app/give-away/wizard-context";
-
+import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
 import "@/app/app.css"
 import "@/app/give-away/color-picker/color-picker.css"
@@ -17,15 +16,16 @@ export type ColorPickerProps = {
 const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   const COLOR_MAX = 15;
   const { dispatch } = useContext(WizardContext);
-  const { blueValue, setBlueValue, isDefault, setIsDefault } =
-    useContext(ThirdColorContext);
+  const { state, dispatch: rgbDispatch } = useContext(RgbContext);
+  const { isDefault, selectedHexValue, thirdColorLevel } = state;
 
   // Each row will have all the possible values of green for the given value of red
   const rows = [];
   const onNewValue = (color: string) => {
     onColorChosen(color);
-    setBlueValue({ ...blueValue, selectedHexValue: color });
-    setIsDefault(false);
+    rgbDispatch({ type: "UPDATE_SELECTED_RGB", cargo: color })
+
+    rgbDispatch({ type: "UPDATE_IS_DEFAULT", cargo: false })
   };
 
   for (let rValue = COLOR_MAX; rValue >= 0; rValue--) {
@@ -36,7 +36,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           updateSelectedValue={onNewValue}
           r={rValue}
           g={gValue}
-          b={blueValue.thirdColorLevel}
+          b={thirdColorLevel}
           key={"" + rValue + gValue}
         />
       );
@@ -49,15 +49,15 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   }
 
   let selectedColorStyle = {
-    backgroundColor: "#" + blueValue.selectedHexValue,
+    backgroundColor: "#" + selectedHexValue,
     color: "#333"
   };
 
   let okBtnStyle = {
-    backgroundColor: isDefault ? "" : `#${blueValue.selectedHexValue}`,
+    backgroundColor: isDefault ? "" : `#${selectedHexValue}`,
     color: isDefault
       ? "black"
-      : `#${ComplementaryColor(blueValue.selectedHexValue)}`,
+      : `#${ComplementaryColor(selectedHexValue)}`,
   };
 
   const [isEditing, setIsEditing] = useState(false);
@@ -72,8 +72,8 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           >
             Pick a color:
           </label>) : (<label
-            style={{ color: `#${blueValue.selectedHexValue}` }}>
-            {!isDefault && `#${blueValue.selectedHexValue}`}
+            style={{ color: `#${selectedHexValue}` }}>
+            {!isDefault && `#${selectedHexValue}`}
           </label>)}
         </span>
         <div className="w-2/3 flex">
@@ -111,7 +111,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           <div
             className={`w-1/2 flex text-m justify-end mr-5`}
           >
-            RGB: #{blueValue.selectedHexValue}
+            RGB: #{selectedHexValue}
           </div>
           <div className="w-1/2" style={selectedColorStyle}></div>
         </div>

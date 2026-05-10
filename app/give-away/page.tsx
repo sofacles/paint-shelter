@@ -1,13 +1,9 @@
+import GiveAwayPaintClientContainer from "@/app/give-away/give-away-client-container"
 
-
-
-import GiveAwayForm from "@/app/give-away/give-away-form"
-
-function GiveAwayPaint() {
-
+function RootPage() {
     return (
-        <GiveAwayForm />
+        <GiveAwayPaintClientContainer />
     );
 }
 
-export default GiveAwayPaint;
+export default RootPage;
