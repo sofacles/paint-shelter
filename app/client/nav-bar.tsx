@@ -5,7 +5,7 @@ import { useState } from "react";
 const NavBar = () => {
     const [hamburgerHasBeenClicked, setHamburgerHasBeenClicked] = useState(false);
     return (<nav className={`bg-white ${hamburgerHasBeenClicked ? "h-58" : "h-16"} border-gray-200 dark:bg-gray-900`} >
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 md:px-4 md:py-0">
             <a href="/" className="flex items-center mr-4">
                 <PaintBucket />
                 <h1 className="ml-4 text-2xl text-emerald-600 dark:text-emerald-100 font-semibold whitespace-nowrap">
