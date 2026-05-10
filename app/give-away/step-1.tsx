@@ -26,7 +26,7 @@ const Step1 = (props: ValidatedStep1Props) => {
 
     return (
         <>
-            <h2 className="text-emerald-800">
+            <h2 className="text-emerald-800 dark:text-emerald-100">
                 Step 1: upload a picture of the paint and/or pick your color in the color picker
             </h2>
             {!state.colorPickerActive &&

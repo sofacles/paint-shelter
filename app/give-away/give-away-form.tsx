@@ -78,7 +78,7 @@ function GiveAwayPaint() {
 
     return (
         <WizardProvider>
-            <div className="mt-8 bg-green-50 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
+            <div className="mt-8 bg-emerald-50 dark:bg-emerald-900 sm:mx-auto sm:w-full sm:max-w-md md:max-w-lg lg:max-w-3xl">
                 <div className="py-8 px-6 shadow rounded-lg sm:px-10 ">
                     <FormProvider {...methods}>
                         <form
