@@ -8,7 +8,6 @@ import { WizardContext } from "@/app/give-away/wizard-context";
 import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
 import "@/app/give-away/color-picker/color-picker.css"
-import { OppositeHexColor } from "./opposite-color";
 
 export type ColorPickerProps = {
   onColorChosen: (color: string) => void;
@@ -92,13 +91,13 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
         }
 
         {!isDefault &&
-          <div className="flex md:flex-row flex-col">
-            <div className="flex flex-col">
+          <div className="flex flex-col flex-1 md:flex-row justify-around">
+            <div className="flex flex-col items-center flex-1">
               <div id="color-swatch" className="border h-40 w-40" style={{ background: `#${selectedHexValue}` }}></div>
               <label htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
             </div>
-            <div>
-              <button onClick={(e) => {
+            <div className="flex flex-1 justify-center items-center">
+              <button className="m-24" onClick={(e) => {
                 setIsEditing(true);
               }}>edit</button>
             </div>
