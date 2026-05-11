@@ -59,7 +59,7 @@ const SelectOtherInput: React.FC<selectOtherInputProps> = ({
       </span>
       <div className=" sm:w-2/3 sm:flex sm:flex-row ml-10 sm:ml-0 justify-start">
         <input
-          className="rounded-md"
+          className="rounded-md dark:text-emerald-900"
           name={id}
           type="text"
           ref={inputBox}
@@ -83,7 +83,8 @@ const SelectOtherInput: React.FC<selectOtherInputProps> = ({
           }}
         />
         <button
-          className="border border-emerald-800 sm:block sm:flex-row sm:w-1/4 ml-4 px-2 py-2 rounded-md bg-emerald-300  hover:bg-emerald-100"
+          className="border border-emerald-800 sm:block sm:flex-row sm:w-1/4 ml-4 px-2 py-2 rounded-md 
+          bg-emerald-300  hover:bg-emerald-100  dark:text-emerald-900"
           onClick={(_e) => {
             customTextHelper();
           }}

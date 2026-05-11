@@ -14,7 +14,7 @@ export type ColorPickerProps = {
 };
 const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   const COLOR_MAX = 15;
-  const { dispatch } = useContext(WizardContext);
+  const { state: wizardState, dispatch } = useContext(WizardContext);
   const { state, dispatch: rgbDispatch } = useContext(RgbContext);
   const { isDefault, selectedHexValue, thirdColorLevel } = state;
 

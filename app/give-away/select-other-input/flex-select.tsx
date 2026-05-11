@@ -22,7 +22,7 @@ const FlexSelect = (props: FlexSelectProps) => {
 
   return (
     <select
-      className="flex w-full ml-10 sm:ml-0 rounded-md"
+      className="flex w-full ml-10 sm:ml-0 rounded-md dark:text-emerald-900"
       data-testid={`select-${props.id}`}
       value={props.selectedValue}
       id={props.id}

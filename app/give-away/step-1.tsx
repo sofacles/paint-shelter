@@ -39,7 +39,7 @@ const Step1 = (props: ValidatedStep1Props) => {
                             Upload a photo:
                         </label>
                     </span>
-                    <div className="w-2/3 flex items-center">
+                    <div className="w-2/3 flex items-center break-all overflow-wrap text-wrap">
                         <input
                             onChange={(e) => {
                                 setFileName(e.target.files![0].name);
@@ -54,7 +54,7 @@ const Step1 = (props: ValidatedStep1Props) => {
                             }}
 
                             type="file"
-                            className="text-sm text-black
+                            className="text-sm text-black dark:text-emerald-100
                                     file:mr-5 file:py-1 file:px-2 file:border-[1px]
                                     file:text-xs file:font-medium file:rounded-md
                                     file:bg-emerald-300 

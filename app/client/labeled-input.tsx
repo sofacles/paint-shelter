@@ -20,7 +20,7 @@ const LabeledInput = ({ id, label, inputType = "text" }: LabeledInputProps) => {
                     <label htmlFor="name">{label}:</label>
                 </span>
                 <input
-                    className="ml-10 sm:ml-0 w-2/3 rounded-md"
+                    className="ml-10 sm:ml-0 w-2/3 rounded-md dark:text-emerald-900"
                     data-testid={`textbox-${id}`}
                     {...register(id, { required: `Please add ${aOrAn(id)} ${id}` })}
                     type={inputType}

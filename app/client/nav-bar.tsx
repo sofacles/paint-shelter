@@ -44,8 +44,8 @@ const NavBar = () => {
                     <li>
                         <a
                             href="/"
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-black
-                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100  md:p-0"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 
+                             bg-emerald-300 rounded md:bg-transparent text-emerald-900  md:p-0"
                             aria-current="page"
                         >
                             Home
@@ -54,8 +54,8 @@ const NavBar = () => {
 
                     <li>
                         <a
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-black
-                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100 md:p-0"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4
+                             bg-emerald-300 rounded md:bg-transparent text-emerald-900 md:p-0"
                             href="/latest-paints"
                         >
                             Get paint
@@ -64,8 +64,8 @@ const NavBar = () => {
                     <li>
                         <a
                             href="/give-away"
-                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4 text-black
-                             bg-emerald-300 rounded md:bg-transparent dark:text-emerald-100 md:p-0"
+                            className="block py-2 mb-2 md:mb-0 pl-3 focus:bg-emerald-300 md:focus:bg-transparent md:focus:underline pr-4
+                             bg-emerald-300 rounded md:bg-transparent text-emerald-900 md:p-0"
                         >
                             Give away paint
                         </a>
