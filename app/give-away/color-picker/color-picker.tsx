@@ -7,7 +7,6 @@ import ThirdColorControl from "@/app/give-away/third-color/third-color-control";
 import { WizardContext } from "@/app/give-away/wizard-context";
 import { RgbContext } from "@/app/give-away/rgb-context-provider";
 
-import "@/app/app.css"
 import "@/app/give-away/color-picker/color-picker.css"
 import { OppositeHexColor } from "./opposite-color";
 
@@ -65,37 +64,46 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
   if (!isEditing) {
     return (
       <div className="flex flex-wrap">
-        <span className="w-1/3 flex justify-end p-2">
-          {/* This is where the two elements get exchanged  */}
-          {isDefault ? (<label
-            className="block text-sm  text-gray-900 dark:text-white"
-            htmlFor="name"
-          >
-            Pick a color:
-          </label>) : (<div style={{ background: isDefault ? "tranparent" : OppositeHexColor(selectedHexValue) }}
-            className="p-4 border dark:border-emerald-100"><span
-              style={{ color: `#${selectedHexValue}` }}>
-              {!isDefault && `#${selectedHexValue}`}
-            </span></div>)}
-        </span>
-        <div className="w-2/3 flex">
-          <button
-            className="border bg-emerald-300 text-black  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
-            data-testid="open-color-picker-btn"
+        {isDefault && <>
+          <span className="w-1/3 flex justify-end p-2">
+            <label
+              className="block text-sm  text-gray-900 dark:text-white"
+              htmlFor="name"
+            >
+              Pick a color:
+            </label>
+          </span>
+          <div className="w-2/3 flex">
+            <button
+              className="border bg-emerald-300 text-black  hover:bg-emerald-100 px-1 text-xs font-medium rounded-md"
+              data-testid="open-color-picker-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                setIsEditing(true);
+                dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "false" })
+              }}
+            >
+              Color picker
+            </button>
 
-            onClick={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              setIsEditing(true);
-              dispatch({ type: "SET_FILE_UPLOAD_VISIBLE", cargo: "false" })
-            }}
-          >
-            Color picker
-          </button>
+          </div>
+        </>
+        }
 
-        </div>
-
-
+        {!isDefault &&
+          <div className="flex md:flex-row flex-col">
+            <div className="flex flex-col">
+              <div id="color-swatch" className="border h-40 w-40" style={{ background: `#${selectedHexValue}` }}></div>
+              <label htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
+            </div>
+            <div>
+              <button onClick={(e) => {
+                setIsEditing(true);
+              }}>edit</button>
+            </div>
+          </div>
+        }
       </div>
     );
   }

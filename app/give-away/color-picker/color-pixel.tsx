@@ -1,7 +1,6 @@
 'use client'
 
 import { useContext } from "react";
-import "@/app/app.css"
 import { RgbContext } from "@/app/give-away/rgb-context-provider";
 import ComplementaryColor from "./opposite-color";
 import { RGB } from "@/lib/types";
