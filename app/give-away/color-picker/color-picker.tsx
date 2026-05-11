@@ -94,13 +94,13 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           <div className="flex flex-col flex-1 md:flex-row justify-around">
             <div className="flex flex-col items-center flex-1">
               <div id="color-swatch" className="border h-40 w-40" style={{ background: `#${selectedHexValue}` }}></div>
-              <label htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
+              <div className="flex w-40 justify-around  py-2">
+                <label htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
+                <button onClick={(e) => {
+                  setIsEditing(true);
+                }}>edit</button></div>
             </div>
-            <div className="flex flex-1 justify-center items-center">
-              <button className="m-24" onClick={(e) => {
-                setIsEditing(true);
-              }}>edit</button>
-            </div>
+
           </div>
         }
       </div>
