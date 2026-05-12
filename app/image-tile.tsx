@@ -19,20 +19,24 @@ export const ImageTile = ({ paint }: PaintTileProps) => {
 
     return (
 
-        <div className={`p-4 h-72 m-2 w-60`} style={rgbStyle}>
+        <div className={`p-4 h-72 m-2 w-60 flex flex-col overflow-hidden`} style={rgbStyle}>
             {paint.imageName.length > 0 ? (
-                <img alt="paint color" className="max-h-[90%]" width={200} src={paint.imageName} />
+                <img alt="paint color" className="min-h-0 object-contain" width={200} src={paint.imageName} />
             ) : (
                 <img
                     alt="paint color"
-                    className="opacity-0"
                     width={200}
-                    src={"blank.png"}
+                    src="/blank.png"
                 />
             )}
 
-            <div className="flex p-0 m-0 w-full my-4" style={tileTextStyle}>
-                {name}, {zipCode}  <Link href={`/send-message/${paint._id}`}><MessageSendIcon />
+            <div className="flex p-0 m-0 w-full mt-auto shrink-0" style={tileTextStyle}>
+                <div className='flex-1'>
+                    <h4>{name}</h4>
+                    <h5>{zipCode}</h5>
+                </div>
+                <Link className="self-end" href={`/send-message/${paint._id}`}>
+                    <MessageSendIcon />
                 </Link>
             </div>
         </div>

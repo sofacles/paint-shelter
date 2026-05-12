@@ -157,7 +157,7 @@ function GiveAwayPaint() {
 
                                 <div className="sm:flex sm:flex-wrap sm:justify-end">
                                     <input
-                                        className="bg-emerald-300 hover:bg-emerald-100 border-2
+                                        className="bg-emerald-300 hover:bg-emerald-100 border-2 active:bg-amber-400
                                         border-emerald-800 p-2 rounded-md dark:text-emerald-900"
                                         type="submit"
                                         value="save"
