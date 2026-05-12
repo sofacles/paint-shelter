@@ -1,17 +1,27 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ZipCodeFieldsType } from "@/lib/types"
 import { FormProvider, useForm } from "react-hook-form"
 import { ErrorMessage } from "@hookform/error-message"
 
-export type ZipCodePropsType = {
-    onUpdated: (distance: number, zip: string) => void;
-    value: ZipCodeFieldsType;
-};
 
-const ZipCode = (props: ZipCodePropsType) => {
-    const { zipCode, milesFrom } = props.value;
+const ZipCode = () => {
+
+    const [zipCode, setZipCode] = useState<string>();
+    useEffect(() => {
+        const zipCodeCookie = document.cookie
+            .split(";")
+            .find((x) => x.includes("zipCode") && x.split("=")[1].length === 5);
+        const existingZipCode = zipCodeCookie?.split("=")[1];
+        if (existingZipCode) {
+            setZipCode(existingZipCode);
+            router.push(`/${existingZipCode}`)
+        }
+
+    }, []);
+
     const router = useRouter();
     const methods = useForm<ZipCodeFieldsType>({ mode: "all" });
     const {
@@ -21,41 +31,41 @@ const ZipCode = (props: ZipCodePropsType) => {
     } = methods;
 
     const onSubmit = async (data: ZipCodeFieldsType) => {
-        const { milesFrom, zipCode } = data;
-        props.onUpdated(milesFrom, zipCode);
+        const { zipCode } = data;
+        document.cookie = `zipCode=${zipCode}`;
         router.push(`/${zipCode}`)
     };
 
     return (
         <FormProvider {...methods}>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <h2 className="block md:hidden mt-4">
-                    Show me opened paints
-                </h2>
-                <div className="items-baseline flex mt-4 max-h-[3rem]">
-                    <span className="hidden md:inline  mr-2 md:mr-1">
-                        Show me opened paints
-                    </span>
-                    <label htmlFor="milesFrom" className="mr-2  ">
-                        within 20 miles of
-                    </label>
+                {zipCode?.length !== 5 &&
+                    <h3 className="text-2xl">All paints</h3>
+                }
+                <div className="items-center flex mt-4 max-h-12">
+                    {zipCode?.length === 5 && <h3 className="text-2xl">Available paints near {zipCode}</h3>}
+                    {zipCode?.length !== 5 && <>
+                        <label htmlFor="milesFrom" className="mr-2 text-lg">
+                            Near zip code:
+                        </label>
 
-                    <input
-                        type="text"
-                        className="mr-2 w-[80px]  rounded-md h-6"
-                        {...register("zipCode", {
-                            required: "enter zip code",
-                            validate: (r) => /^\d{5}$/.test(r) || "enter 5 digits",
-                            value: zipCode,
-                        })}
-                    />
-                    <input
-                        className="bg-emerald-100 dark:bg-emerald-900 dark:text-emerald-100 text-black flex py-0 h-6 border-spacing-1 hover:bg-emerald-300 hover:shadow-md border-emerald-800 
-                        p-2 rounded-md"
-                        type="submit"
-                        value="OK"
-                    />
+                        <input
+                            type="text"
+                            className="rounded-md w-18"
+                            {...register("zipCode", {
+                                required: "enter zip code",
+                                validate: (r) => /^\d{5}$/.test(r) || "enter 5 digits",
+                                value: zipCode,
+                            })}
+                        />
+                        <input
+                            className="bg-emerald-400 border ml-1 rounded-md hover:bg-emerald-100"
+                            type="submit"
+                            value="OK"
+                        />
+                    </>}
                 </div>
+
                 <p className="mt-0 mb-4 pt-0 text-red-400 ml-10  text-sm">
                     <ErrorMessage
                         errors={errors}

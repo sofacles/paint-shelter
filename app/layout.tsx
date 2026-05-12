@@ -33,7 +33,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col">
         <NavBar />
-        <div className="flex-1  bg-emerald-100 dark:bg-emerald-900 py-6 px-6 lg:px-8  ">
+        <div className="bg-emerald-100 dark:bg-emerald-900 py-6 px-6 lg:px-8  ">
           {children}
         </div>
       </body>

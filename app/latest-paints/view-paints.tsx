@@ -1,5 +1,6 @@
 "use client"
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation';
 
 import { ImageTile } from '@/app/image-tile';
 import type { PaintType, ZipCodeFieldsType } from '@/lib/types';
@@ -12,24 +13,19 @@ export type PaintSPAPropsType = {
 }
 
 export function ViewPaints({ initialPaints }: PaintSPAPropsType) {
+    const router = useRouter();
     const [zipObj, setZipObj] = useState<ZipCodeFieldsType>({
         zipCode: "",
         milesFrom: 20,
     });
 
-    const handleZipCodeChange = (distance: number, zip: string) => {
-        setZipObj({ milesFrom: distance, zipCode: zip });
 
-        //document.cookie = `zipCode=${zip}`;
-
-
-    };
     let theTiles = initialPaints?.map((chip) => {
         return <ImageTile key={chip._id.toString()} paint={chip} />;
     });
     return (
         <>
-            <ZipCode onUpdated={handleZipCodeChange} value={zipObj} />
+            <ZipCode />
             <div className="flex justify-around flex-wrap"> {theTiles}</div>
         </>
     );
