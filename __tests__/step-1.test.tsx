@@ -3,6 +3,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { FormProvider, useForm } from 'react-hook-form'
 import Step1 from '@/app/give-away/step-1'
 import { WizardProvider } from '@/app/give-away/wizard-context'
+import { RgbProvider } from '@/app/give-away/rgb-context-provider'
 
 beforeAll(() => {
     global.URL.createObjectURL = vi.fn(() => 'blob:mock')
@@ -13,11 +14,13 @@ afterEach(cleanup)
 const Wrapper = ({ children }: { children: React.ReactNode }) => {
     const methods = useForm()
     return (
-        <WizardProvider>
-            <FormProvider {...methods}>
-                {children}
-            </FormProvider>
-        </WizardProvider>
+        <RgbProvider>
+            <WizardProvider>
+                <FormProvider {...methods}>
+                    {children}
+                </FormProvider>
+            </WizardProvider>
+        </RgbProvider>
     )
 }
 
