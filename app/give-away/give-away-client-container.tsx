@@ -7,7 +7,9 @@ function GiveAwayPaintClientContainer() {
 
     return (
         <RgbProvider>
-            <GiveAwayForm />
+            <div className="min-h-screen">
+                <GiveAwayForm />
+            </div>
         </RgbProvider>
     );
 }
