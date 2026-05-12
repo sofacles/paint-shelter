@@ -69,6 +69,12 @@ export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
             fd.append("paintID", paint._id)
 
             const a = await fetch("/api/paint", { method: "DELETE", body: fd })
+            if (a.ok) {
+              onDelete(paint._id)
+            } else {
+              alert("delete didn't work")
+            }
+
           }}
         >
           delete

@@ -25,8 +25,7 @@ const AdminSpa = (props: AdminSpaProps) => {
 
 
     return (<BrowserRouter>
-        <div>
-            <h3>Inside adminSpa</h3>
+        <div className="min-h-screen">
             <nav className="flex">
                 <Link className="text-blue-600 mr-2 hover:underline" to="/admin/paints">
                     Paints
