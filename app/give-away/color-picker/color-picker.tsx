@@ -52,13 +52,6 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
     color: "#333"
   };
 
-  let okBtnStyle = {
-    backgroundColor: isDefault ? "" : `#${selectedHexValue}`,
-    color: isDefault
-      ? "black"
-      : `#${ComplementaryColor(selectedHexValue)}`,
-  };
-
   const [isEditing, setIsEditing] = useState(false);
   if (!isEditing) {
     return (
@@ -93,7 +86,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
         {!isDefault &&
           <div className="flex flex-col flex-1 md:flex-row justify-around">
             <div className="flex flex-col items-center flex-1">
-              <div id="color-swatch" className="border h-40 w-40" style={{ background: `#${selectedHexValue}` }}></div>
+              <div id="color-swatch" className="border h-30 rounded-md w-30" style={{ background: `#${selectedHexValue}` }}></div>
               <div className="flex w-40 py-1 justify-around">
                 <label className="py-1 px-2" htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
                 <button className="active:bg-emerald-100 hover:rounded-md py-1 px-2 hover:bg-emerald-300" onClick={(e) => {
@@ -109,26 +102,28 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
 
   return (
     <div className="border-emerald-600 border-2 rounded-md flex flex-col py-6">
-      <div className="flex flex-col items-center h-64 p-2">
+      <div className="flex flex-col items-center flex-1 p-2">
         <div className="flex flex-row">
           <div>
             <div>{rows}</div>
           </div>
           <ThirdColorControl />
         </div>
-        <div className="flex flex-row w-full my-6">
+        <div className="flex flex-row items-center w-full my-6">
           <div
             className={`w-1/2 flex text-m justify-end mr-5`}
           >
             RGB: #{selectedHexValue}
           </div>
-          <div className="w-1/2" style={selectedColorStyle}></div>
+          <div className="flex-1">
+            <div style={selectedColorStyle} className="w-16 h-8 border-2 border-indigo-600 rounded-xl"></div>
+          </div>
         </div>
-        <div className="flex justify-center">
+        <div className="flex justify-center mb-8">
           <button
-            style={okBtnStyle}
-            className={`${isDefault ? "bg-green-300" : ""
-              } px-8 rounded-md hover:bg-emerald-100`}
+            disabled={isDefault}
+            className="bg-emerald-300 border text-sm enabled:hover:bg-emerald-100
+             text-black border-emerald-800 p-2 rounded-md disabled:opacity-50"
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();
@@ -139,7 +134,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
             OK
           </button>
           <button
-            className="bg-amber-500 px-8 ml-8 rounded-md hover:bg-emerald-100"
+            className="bg-amber-500 px-8 ml-8 rounded-md border hover:bg-emerald-100"
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();

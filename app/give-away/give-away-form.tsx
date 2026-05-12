@@ -115,19 +115,19 @@ function GiveAwayPaint() {
                                     <div className="flex flex-row justify-center">
                                         <img
                                             src={getValues("oneOf.uploadPhoto.preview")}
-                                            width="100px"
-                                            height="100px"
+                                            width="200px"
+                                            height="200px"
                                         />
                                     </div>
                                 )}
 
-                                {!isDefault && <div style={{ background: OppositeHexColor(selectedHexValue) }}
-                                    className="p-4 border dark:border-emerald-100"><span
-                                        style={selectedColorStyle}
-                                        className="text-2xl flex flex-row justify-center"
-                                    >
-                                        Your 12-bit color: #{getValues("oneOf.rgb")}
-                                    </span></div>
+                                {!isDefault && <div className="flex flex-col items-center flex-1">
+                                    <div id="color-swatch" className="border h-10 rounded-md w-[200px]" style={{ background: `#${selectedHexValue}` }}></div>
+                                    <div className="flex w-40 py-1 justify-around">
+                                        <label className="py-1 px-2" htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
+                                    </div>
+                                </div>
+
                                 }
 
                                 <h2>Step 2: about your paint</h2>
