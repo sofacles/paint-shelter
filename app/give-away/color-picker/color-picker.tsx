@@ -86,7 +86,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
         {!isDefault &&
           <div className="flex flex-col flex-1 md:flex-row justify-around">
             <div className="flex flex-col items-center flex-1">
-              <div id="color-swatch" className="border h-40 w-40" style={{ background: `#${selectedHexValue}` }}></div>
+              <div id="color-swatch" className="border h-30 rounded-md w-30" style={{ background: `#${selectedHexValue}` }}></div>
               <div className="flex w-40 py-1 justify-around">
                 <label className="py-1 px-2" htmlFor="color-swatch">{`#${selectedHexValue}`}</label>
                 <button className="active:bg-emerald-100 hover:rounded-md py-1 px-2 hover:bg-emerald-300" onClick={(e) => {
