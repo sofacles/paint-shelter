@@ -20,7 +20,7 @@ const home = async ({ searchParams }: { searchParams: Promise<{ email?: string, 
 
   if (updatedPersonWithEmail == null) {
     return (
-      <div className="px-6 py-4">
+      <div className="px-6 py-4 h-screen">
         <p>We were unable to find your user profile</p>
       </div>
     )
@@ -33,14 +33,14 @@ const home = async ({ searchParams }: { searchParams: Promise<{ email?: string, 
 
     if (thisPaint === null) {
       return (
-        <div className="px-6 py-4">
+        <div className="px-6 py-4 h-screen">
           <p>We were unable to find that paint</p>
         </div>
       )
     }
     return (
-      <div className="px-6 py-4" id="confirm-email-ssr">
-        <p>Email confirmed, thank you!</p>
+      <div className="px-6 py-8 h-screen" id="confirm-email-ssr">
+        <h2 className="text-2xl">Email confirmed, thank you!</h2>
       </div>
     );
   }

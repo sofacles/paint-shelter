@@ -2,8 +2,8 @@
 
 const ThankYou = () => {
     return (
-        <div className="px-6 py-4">
-            <h1 className="mb-4">Hey, Thanks for making your paint available!</h1>
+        <div className="px-6 py-8 h-screen">
+            <h1 className="mb-8 text-2xl">Thanks for making your paint available!</h1>
             <div>
                 Check your email for a confirmation link and click on the link inside.
                 After you confirm, we'll put your paint on our site. If somebody is

@@ -109,11 +109,11 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
           </div>
           <ThirdColorControl />
         </div>
-        <div className="flex flex-row items-center w-full my-6">
+        <div className="flex flex-row items-center w-full my-6" data-testid="rgb-display">
           <div
             className={`w-1/2 flex text-m justify-end mr-5`}
           >
-            RGB: #{selectedHexValue}
+            RGB #{selectedHexValue}
           </div>
           <div className="flex-1">
             <div style={selectedColorStyle} className="w-16 h-8 border-2 border-indigo-600 rounded-xl"></div>
