@@ -43,15 +43,17 @@ const ZipCode = () => {
                     <h3 className="text-2xl">All paints</h3>
                 }
                 <div className="items-center flex mt-4 max-h-12">
-                    {zipCode?.length === 5 && <h3 className="text-2xl">Available paints near {zipCode}</h3>}
+                    {zipCode?.length === 5 && <h3 className="text-2xl">Available paints near {zipCode} <button
+                        className="text-sm hover:underline"
+                        onClick={(e) => setZipCode('')}>edit</button></h3>}
                     {zipCode?.length !== 5 && <>
-                        <label htmlFor="milesFrom" className="mr-2 text-lg">
+                        <label htmlFor="milesFrom" className="mr-2 text-xl">
                             Near zip code:
                         </label>
 
                         <input
                             type="text"
-                            className="rounded-md w-18"
+                            className="rounded-md w-18 bg-emerald-50"
                             {...register("zipCode", {
                                 required: "enter zip code",
                                 validate: (r) => /^\d{5}$/.test(r) || "enter 5 digits",
@@ -59,7 +61,7 @@ const ZipCode = () => {
                             })}
                         />
                         <input
-                            className="bg-emerald-400 border ml-1 rounded-md hover:bg-emerald-100"
+                            className="bg-emerald-400 border ml-1 p-2 rounded-md hover:bg-emerald-100"
                             type="submit"
                             value="OK"
                         />
@@ -67,13 +69,6 @@ const ZipCode = () => {
                 </div>
 
                 <p className="mt-0 mb-4 pt-0 text-red-400 ml-10  text-sm">
-                    <ErrorMessage
-                        errors={errors}
-                        name="milesFrom"
-                        render={({ message }) => (
-                            <span className="mr-6 md:mr-16">{message}</span>
-                        )}
-                    />
                     <ErrorMessage
                         errors={errors}
                         name="zipCode"
