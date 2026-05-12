@@ -57,3 +57,44 @@ describe('Color picker → give-away form swatch integration', () => {
         expect(formSwatch.style.background).toBe('rgb(255, 0, 119)')
     })
 })
+
+
+describe('Color picker → ThirdColorControl', () => {
+    test('updates selected color when up arrow for blue is picked', async () => {
+        render(
+            <Wrapper>
+                <GiveAwayForm />
+            </Wrapper>
+        )
+
+        // Open the color picker
+        const openBtn = screen.getByTestId('open-color-picker-btn')
+        fireEvent.click(openBtn)
+
+
+        const upBlueButton = screen.getByTitle('increase blue')    //.getByTestId('open-color-picker-btn')
+        fireEvent.mouseDown(upBlueButton)
+
+        const rgbDisplay = screen.getByTestId("rgb-display");
+        expect(rgbDisplay).toHaveTextContent("778");
+    })
+
+    test('updates selected color when down arrow for blue is picked', async () => {
+        render(
+            <Wrapper>
+                <GiveAwayForm />
+            </Wrapper>
+        )
+
+        // Open the color picker
+        const openBtn = screen.getByTestId('open-color-picker-btn')
+        fireEvent.click(openBtn)
+
+
+        const upBlueButton = screen.getByTitle('decrease blue')    //.getByTestId('open-color-picker-btn')
+        fireEvent.mouseDown(upBlueButton)
+
+        const rgbDisplay = screen.getByTestId("rgb-display");
+        expect(rgbDisplay).toHaveTextContent("776");
+    })
+});
