@@ -67,7 +67,8 @@ export const setDonorEmailToConfirmed = async (paintId: string, isConfirmed = tr
             }
 
 
-            revalidatePath('/');
+            revalidatePath('/latest-paints');
+            revalidatePath('/admin')
             if (zipCode) {
                 revalidatePath(`/${zipCode}`)
             }
