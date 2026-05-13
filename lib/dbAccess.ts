@@ -25,8 +25,20 @@ if (process.env.NODE_ENV === 'development') {
     }
     mongoClientConnection = (global as any)._mongoClientConnection
 } else {
-    client = new MongoClient(uri || '')
-    mongoClientConnection = client.connect()
+    // In production on Vercel, cache the connection promise so it survives
+    // across requests within the same serverless function instance,
+    // and clear on failure so the next request retries
+    if (!(globalThis as any)._mongoClientConnection) {
+        client = new MongoClient(uri || '')
+        const promise = client.connect()
+        promise.catch((ex) => {
+            console.error("MongoDB connection failed in production")
+            console.error(JSON.stringify(ex, Object.getOwnPropertyNames(ex)));
+            (globalThis as any)._mongoClientConnection = undefined
+        })
+        ;(globalThis as any)._mongoClientConnection = promise
+    }
+    mongoClientConnection = (globalThis as any)._mongoClientConnection
 }
 
 export default mongoClientConnection

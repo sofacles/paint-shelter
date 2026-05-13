@@ -1,5 +1,7 @@
 import { ObjectId, type Document } from 'mongodb'
-import type { AdminPaintType } from "./types";
+import { revalidatePath } from "next/cache";
+import mongoClientConnection from '@/lib/dbAccess'
+import { getCombinedPaintAndEmail } from '@/lib/get-combined-paint-and-email'
 
 
 export const convertToAdminPaintType = (mongoPaint: Document) => {
@@ -34,4 +36,49 @@ export const convertToPaintType = (p: Document) => {
         zipCode: p.zipCode,
         postedOn: p.postedOn
     };
+}
+
+export const setDonorEmailToConfirmed = async (paintId: string, isConfirmed = true) => {
+    console.warn("at the top of setDonorEmailToConfirmed")
+    const client = await mongoClientConnection;
+    const db = client.db('paints');
+    const theCorrespondingPersonWithEmailAndPaint = await getCombinedPaintAndEmail(paintId);
+    if (theCorrespondingPersonWithEmailAndPaint) {
+        try {
+            // Set emailConfirmed on the PersonWithEmail
+            const updatedPersonWithEmailResult = await db.collection('personsWithEmails').findOneAndUpdate(
+                { _id: new ObjectId(theCorrespondingPersonWithEmailAndPaint.emailRef) },
+                { $set: { emailConfirmed: isConfirmed } },
+                { returnDocument: 'after' }
+            );
+            if (!updatedPersonWithEmailResult) {
+                console.error(`Unable to update the PersonWithEmail record for ${paintId})`)
+            }
+            //set emailConfirmed on the Paint document
+            const updatedPaintDocument = await db.collection('paintCans').findOneAndUpdate({ _id: new ObjectId(paintId) },
+                { $set: { emailConfirmed: isConfirmed } },
+                { returnDocument: 'after' })
+            if (!updatedPaintDocument) {
+                console.error(`Unable to update the paint document for ${paintId})`)
+            }
+            let zipCode: string | null = null;
+            const foo = updatedPaintDocument;
+            if (foo && foo.zipCode) {
+                zipCode = foo.zipCode
+            }
+
+
+            revalidatePath('/latest-paints');
+            revalidatePath('/admin')
+            if (zipCode) {
+                revalidatePath(`/${zipCode}`)
+            }
+
+            return (Boolean(updatedPersonWithEmailResult && updatedPaintDocument))
+        } catch (err) {
+            console.error(err);
+
+        }
+    }
+    return false;
 }

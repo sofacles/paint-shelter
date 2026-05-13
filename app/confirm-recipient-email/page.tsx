@@ -44,13 +44,12 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
     { returnDocument: 'after' })
 
   after(async () => {
-
     //send an email to the donor. First, get the paint donor's email address
     const thePaintInQuestionAggregated = await db.collection('paintCans')
       .aggregate<MessageAboutPaint>([
         {
           $match: {
-            _id: new ObjectId('69fcf1bf562af1685809d277')
+            _id: new ObjectId(paintId)
           }
         },
         {

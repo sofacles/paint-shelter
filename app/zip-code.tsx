@@ -49,7 +49,8 @@ const ZipCode = () => {
                             })}
                         />
                         <input
-                            className="bg-emerald-50 border ml-1 p-2 rounded-md hover:bg-emerald-100"
+                            className="bg-emerald-50 border ml-1 p-2 rounded-md hover:bg-emerald-100
+                        text-gray-900"
                             type="submit"
                             value="OK"
                         />
