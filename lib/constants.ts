@@ -47,3 +47,5 @@ export const ACCESS_TOKEN_LIFESPAN = 60 * 40;
 export const MAX_SEARCH_DISTANCE = 20;
 
 export const BASE_URL = "scrap-paint.com";
+
+export const BLANK_PNG_URL = "https://a9px1z1xzy8gf9mf.public.blob.vercel-storage.com/pea57e10a-1b18-400f-b8e5-68ef8b07b819.png"

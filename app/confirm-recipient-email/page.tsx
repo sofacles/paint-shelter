@@ -1,5 +1,6 @@
 import dotEnv from "dotenv"
 import { after } from 'next/server';
+import { revalidatePath } from 'next/cache'
 import { Resend } from 'resend';
 import mongoClientConnection from '@/lib/dbAccess'
 import { ObjectId } from 'mongodb';
@@ -43,6 +44,7 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
     { returnDocument: 'after' })
 
   after(async () => {
+
     //send an email to the donor. First, get the paint donor's email address
     const thePaintInQuestionAggregated = await db.collection('paintCans')
       .aggregate<MessageAboutPaint>([
@@ -76,14 +78,20 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
             postedOn: 1,
             email: '$person.email',
             messageText: '$message.text',
-            emailRef: 1
+            emailRef: 1,
+            zipCode: 1
           }
         }
       ])
     const thePaintInQuestion = await thePaintInQuestionAggregated.toArray();
     const thePaint = thePaintInQuestion[0];
-    const { email: donorEmail, messageText } = thePaint;
-    sendMessageToDonorInEmail(donorEmail, paintId, messageText)
+    if (thePaint) {
+      const { email: donorEmail, messageText, zipCode } = thePaint;
+      sendMessageToDonorInEmail(donorEmail, paintId, messageText)
+      revalidatePath('/latest-paints');
+      revalidatePath(`/${zipCode}`);
+    }
+
   })
 
   return (

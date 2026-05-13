@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { PaintTileProps } from '@/lib/types';
 import ComplementaryColor from "@/lib/opposite-color";
 import MessageSendIcon from "@/app/send-message/message-send-icon";
+import { BLANK_PNG_URL } from '@/lib/constants'
 
 export const ImageTile = ({ paint }: PaintTileProps) => {
     const { name, rgb, zipCode } = paint;
@@ -26,7 +27,7 @@ export const ImageTile = ({ paint }: PaintTileProps) => {
                 <img
                     alt="paint color"
                     width={200}
-                    src="/blank.png"
+                    src={BLANK_PNG_URL}
                 />
             )}
 

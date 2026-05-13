@@ -8,7 +8,7 @@ import { put } from "@vercel/blob";
 import { revalidatePath } from 'next/cache';
 import { Resend } from 'resend';
 import dotEnv from "dotenv";
-import { BASE_URL } from '@/lib/constants'
+import { BASE_URL, BLANK_PNG_URL } from '@/lib/constants'
 
 dotEnv.config();
 
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
       email: personWithEmail.email,
       emailConfirmed: false,
       emailRef: personWithEmailResult._id,
-      imageName: 'blank.png',
+      imageName: BLANK_PNG_URL,
       rgb: getFormString("rgb"),
       name: getFormString("name"),
       quantity: getFormString("quantity"),

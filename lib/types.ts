@@ -31,6 +31,7 @@ export type AdminPaintType = PaintType & {
 export type MessageAboutPaint = {
     email: string;
     messageText: string;
+    zipCode: string;
 }
 export type PaintTileProps = {
     paint: PaintType;
