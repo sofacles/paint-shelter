@@ -134,7 +134,7 @@ const ColorPicker = ({ onColorChosen }: ColorPickerProps) => {
             OK
           </button>
           <button
-            className="bg-amber-500 px-8 ml-8 rounded-md border hover:bg-emerald-100"
+            className="bg-amber-500 px-8 ml-8 rounded-md border hover:bg-emerald-100 dark:text-gray-900"
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();

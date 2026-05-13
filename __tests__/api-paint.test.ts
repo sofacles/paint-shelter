@@ -2,6 +2,7 @@
 import { describe, test, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import { MongoClient } from 'mongodb'
+import { BLANK_PNG_URL } from '@/lib/constants'
 
 // ---------- Mocks ----------
 // vi.mock calls are hoisted to the top of the file, so they take effect
@@ -143,6 +144,6 @@ describe('POST /api/paint', () => {
         expect(blobPutMock).not.toHaveBeenCalled()
 
         const paint = await mongoClient.db('paints').collection('paintCans').findOne({})
-        expect(paint?.imageName).toBe('blank.png')
+        expect(paint?.imageName).toBe(BLANK_PNG_URL)
     })
 })

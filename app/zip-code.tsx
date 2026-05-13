@@ -41,7 +41,8 @@ const ZipCode = () => {
 
                         <input
                             type="text"
-                            className="rounded-md w-18 bg-emerald-50 autofill:shadow-[inset_0_0_0px_1000px_#ecfdf5]"
+                            className="rounded-md w-18 bg-emerald-50 autofill:shadow-[inset_0_0_0px_1000px_#ecfdf5]
+                            dark:text-gray-900"
                             {...register("zipCode", {
                                 required: "enter zip code",
                                 validate: (r) => /^\d{5}$/.test(r) || "enter 5 digits",

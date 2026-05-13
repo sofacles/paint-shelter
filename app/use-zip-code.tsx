@@ -20,7 +20,12 @@ const UseZipCode = () => {
         document.cookie = `zipCode=${zip}`;
         setZipCodeInternal(zip)
     }
-    return { isLoading, zipCode, setZipCode }
+
+    const resetZipCode = () => {
+        document.cookie = "zipCode=; max-age=0; path=/";
+
+    }
+    return { isLoading, resetZipCode, setZipCode, zipCode, }
 };
 
 export default UseZipCode;

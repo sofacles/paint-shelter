@@ -1,10 +1,11 @@
 import { after, NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from "uuid";
+import sharp from "sharp";
 import mongoClientConnection from '@/lib/dbAccess'
 import type { AdminPaintType, NewPaint, PersonWithEmail } from '@/lib/types';
 import type { Document } from 'mongodb'
 import { ObjectId } from 'mongodb';
-import { put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
 import { revalidatePath } from 'next/cache';
 import { Resend } from 'resend';
 import dotEnv from "dotenv";
@@ -52,10 +53,16 @@ export async function POST(request: NextRequest) {
 
     const imageFile = formData.get('uploadPhoto') as File | null
     if (imageFile) {
-      const extension = imageFile.name.substring(imageFile.name.lastIndexOf('.') + 1)
-      const newFileName = `p${uuidv4()}.${extension}`;
-      const blob = await put(newFileName, imageFile, {
-        access: 'public',           // or 'private'
+      const newFileName = `p${uuidv4()}.webp`;
+      const buffer = await imageFile.arrayBuffer();
+
+      const resized = await sharp(Buffer.from(buffer))
+        .resize(200, 200, { fit: 'inside', withoutEnlargement: true })
+        .rotate()
+        .webp()
+        .toBuffer()
+      const blob = await put(newFileName, resized, {
+        access: 'public'
       })
 
       newPaint.imageName = blob.url;
@@ -79,7 +86,7 @@ export async function POST(request: NextRequest) {
 export async function sendConfirmationEmail(toAddress: string, paintId: string, slug: string) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   const confirmUrl = `${BASE_URL}/confirm-donor-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
-  const deleteEmail = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
+  const deleteUrl = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
   //TODO: add the token to the delete link
   // <div>When you've successfully gotten rid of your paint, please click this link to <a href=${deleteEmail} >delete your paint.</a > 
 
@@ -139,6 +146,10 @@ export async function DELETE(request: NextRequest) {
       ]).toArray();
     const thePaint = paint[0];
 
+    const imageUrl = thePaint.imageName;
+    if (imageUrl !== BLANK_PNG_URL) {
+      await del(imageUrl);
+    }
 
     const deletePersonWithEmailResult = db.collection('personsWithEmails').findOneAndDelete({ _id: new ObjectId(thePaint.emailRef) })
     const deletePaintResult = db.collection('paintCans').findOneAndDelete({ _id: new ObjectId(paintID) });

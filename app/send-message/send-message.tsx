@@ -16,10 +16,11 @@ const SendMessage = ({ paint }: { paint: AdminPaintType }) => {
         height: "100px",
         backgroundColor: `${needHash ? "#" : ""}${paint.rgb && paint.rgb.length > 0 ? paint.rgb : "#fff"
             }`,
+        borderRadius: "10px",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        marginTop: "10px",
+        margin: "10px 100px",
     };
 
     const imgStyle = {
@@ -57,7 +58,7 @@ const SendMessage = ({ paint }: { paint: AdminPaintType }) => {
     };
 
     return mailSent ? (
-        <div>
+        <div className="h-screen">
             Thanks for your message. Please check your inbox for an email from our
             system to confirm your email address.
         </div>
@@ -136,13 +137,13 @@ const SendMessage = ({ paint }: { paint: AdminPaintType }) => {
                         <input
                             type="submit"
                             value="send email"
-                            className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
+                            className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md dark:text-gray-900"
                         ></input>
                         <button
-                            className="bg-emerald-300 border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md"
+                            className="bg-amber-500  border-2 hover:bg-emerald-100 border-emerald-800 p-2 rounded-md dark:text-gray-900"
                             onClick={router.back}
                         >
-                            cancel
+                            Cancel
                         </button>
                     </div>
                 </form>

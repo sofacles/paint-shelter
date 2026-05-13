@@ -1,6 +1,8 @@
 export const revalidate = 3;
 
+
 import { ViewPaints } from '@/app/latest-paints/view-paints'
+import ResetZip from '@/app/[zipCode]/reset-zip';
 import type { PaintType, ZipCodeType } from '@/lib/types';
 import { convertToPaintType } from '@/lib/server-utils';
 import mongoClientConnection from '@/lib/dbAccess';
@@ -21,7 +23,10 @@ const ViewPaintForZipCode = async (props: ViewPaintsForZipCodeProps) => {
     const searchZipCode = allZipCodes.filter((z) => z.zip === zipCode)?.[0] || null;
 
     if (!searchZipCode) {
-        return <div>We don't have that zip code</div>
+        return <div className="h-screen flex flex-col items-center justify-center">
+            <h2>I am unaware of such a zip code</h2>
+            <ResetZip />
+        </div>
     } else {
         const { lat: searchLatitude, lng: searchLongitude } = searchZipCode;
         const allPaints: Array<PaintType> = allPaintChips
