@@ -11,8 +11,10 @@ import { BLANK_PNG_URL } from '@/lib/constants'
 const blobPutMock = vi.fn(async (filename: string) => ({
     url: `https://blob.test/${filename}`,
 }))
+const blobDelMock = vi.fn(async () => { })
 vi.mock('@vercel/blob', () => ({
     put: blobPutMock,
+    del: blobDelMock,
 }))
 
 const emailSendMock = vi.fn(async () => ({ data: { id: 'mock-id' }, error: null }))
@@ -25,6 +27,16 @@ vi.mock('resend', () => ({
 vi.mock('next/cache', () => ({
     revalidatePath: vi.fn(),
 }))
+
+vi.mock('sharp', () => {
+    const mockSharp = () => ({
+        resize: () => mockSharp(),
+        rotate: () => mockSharp(),
+        webp: () => mockSharp(),
+        toBuffer: async () => Buffer.from('fake-resized-image'),
+    })
+    return { default: mockSharp }
+})
 
 // Replace `after()` with synchronous execution so the test can assert on the email
 // having been sent before the test finishes.
@@ -41,6 +53,7 @@ vi.mock('next/server', async (importOriginal) => {
 let mongoServer: MongoMemoryServer
 let mongoClient: MongoClient
 let POST: typeof import('@/app/api/paint/route').POST
+let DELETE: typeof import('@/app/api/paint/route').DELETE
 
 beforeAll(async () => {
     // Pin to a MongoDB version that doesn't require AVX (8.x does, 6.x doesn't)
@@ -53,6 +66,7 @@ beforeAll(async () => {
     // Dynamic import so MONGO_URI is in place before dbAccess.ts reads it.
     const routeModule = await import('@/app/api/paint/route')
     POST = routeModule.POST
+    DELETE = routeModule.DELETE
 
     mongoClient = new MongoClient(process.env.MONGO_URI)
     await mongoClient.connect()
@@ -126,7 +140,12 @@ describe('POST /api/paint', () => {
     })
 
     test('uploads the file to blob storage and stores the returned URL on the paint', async () => {
-        const file = new File(['fake-image-bytes'], 'paint.jpg', { type: 'image/jpeg' })
+        // 1. Create a Uint8Array with fake binary data (e.g., 256 bytes)
+        const binaryData = new Uint8Array(256).map((val, index) => index);
+
+        // 2. Wrap the binary data in a Blob
+        const blob = new Blob([binaryData], { type: 'application/octet-stream' });
+        const file = new File([blob], 'paint.jpg', { type: 'image/jpeg' })
         const response = await POST(buildRequest(buildFormData({ uploadPhoto: file })) as never)
         const body = await response.json()
 
@@ -145,5 +164,73 @@ describe('POST /api/paint', () => {
 
         const paint = await mongoClient.db('paints').collection('paintCans').findOne({})
         expect(paint?.imageName).toBe(BLANK_PNG_URL)
+    })
+})
+
+// ---------- DELETE tests ----------
+
+const buildDeleteRequest = (formData: FormData) =>
+    new Request('http://localhost/api/paint', { method: 'DELETE', body: formData })
+
+/** Helper: POST a paint and return the paintID and the secret token */
+const createPaint = async () => {
+    await POST(buildRequest(buildFormData()) as never)
+    const db = mongoClient.db('paints')
+    const paint = await db.collection('paintCans').findOne({})
+    const person = await db.collection('personsWithEmails').findOne({})
+    return { paintID: paint!._id.toString(), token: person!.secret as string }
+}
+
+describe('DELETE /api/paint', () => {
+    test('deletes the paint and person when the correct token is provided', async () => {
+        const { paintID, token } = await createPaint()
+
+        const fd = new FormData()
+        fd.set('paintID', paintID)
+        fd.set('token', token)
+
+        const response = await DELETE(buildDeleteRequest(fd) as never)
+        const body = await response.json()
+
+        expect(body.success).toBe(true)
+
+        const db = mongoClient.db('paints')
+        expect(await db.collection('paintCans').countDocuments()).toBe(0)
+        expect(await db.collection('personsWithEmails').countDocuments()).toBe(0)
+    })
+
+    test('returns 401 when no token is provided', async () => {
+        const { paintID } = await createPaint()
+
+        const fd = new FormData()
+        fd.set('paintID', paintID)
+
+        const response = await DELETE(buildDeleteRequest(fd) as never)
+        const body = await response.json()
+
+        expect(response.status).toBe(401)
+        expect(body.success).toBe(false)
+
+        // Paint should still exist
+        const db = mongoClient.db('paints')
+        expect(await db.collection('paintCans').countDocuments()).toBe(1)
+    })
+
+    test('returns 401 when the wrong token is provided', async () => {
+        const { paintID } = await createPaint()
+
+        const fd = new FormData()
+        fd.set('paintID', paintID)
+        fd.set('token', 'wrong-token-value')
+
+        const response = await DELETE(buildDeleteRequest(fd) as never)
+        const body = await response.json()
+
+        expect(response.status).toBe(401)
+        expect(body.success).toBe(false)
+
+        // Paint should still exist
+        const db = mongoClient.db('paints')
+        expect(await db.collection('paintCans').countDocuments()).toBe(1)
     })
 })

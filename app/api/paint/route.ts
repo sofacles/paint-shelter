@@ -108,6 +108,7 @@ export async function sendConfirmationEmail(toAddress: string, paintId: string, 
 export async function DELETE(request: NextRequest) {
   const formData = await request.formData()
   const paintID = String(formData.get("paintID")) ?? "";
+  const token = String(formData.get("token")) ?? "";
   const client = await mongoClientConnection;
   const db = client.db('paints');
 
@@ -140,11 +141,16 @@ export async function DELETE(request: NextRequest) {
             postedOn: 1,
             email: '$person.email',
             emailConfirmed: '$person.emailConfirmed',
-            emailRef: 1
+            emailRef: 1,
+            secret: '$person.secret'
           }
         }
       ]).toArray();
     const thePaint = paint[0];
+
+    if (!thePaint || thePaint.secret !== token) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
 
     const imageUrl = thePaint.imageName;
     if (imageUrl !== BLANK_PNG_URL) {
