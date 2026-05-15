@@ -10,6 +10,7 @@ import { revalidatePath } from 'next/cache';
 import { Resend } from 'resend';
 import dotEnv from "dotenv";
 import { BASE_URL, BLANK_PNG_URL } from '@/lib/constants'
+import { getBaseURL } from '@/lib/server-utils'
 
 dotEnv.config();
 
@@ -85,14 +86,17 @@ export async function POST(request: NextRequest) {
 
 export async function sendConfirmationEmail(toAddress: string, paintId: string, slug: string) {
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const confirmUrl = `${BASE_URL}/confirm-donor-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
-  const deleteUrl = `${BASE_URL}/delete-paint?paintId=${paintId}&token=${slug}`;
+  const confirmUrl = `${getBaseURL()}/confirm-donor-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
+  const deleteUrl = `${getBaseURL()}/delete-paint?paintId=${paintId}&token=${slug}`;
   //TODO: add the token to the delete link
   // <div>When you've successfully gotten rid of your paint, please click this link to <a href=${deleteEmail} >delete your paint.</a > 
 
 
   const html = `<html><body><h1>Thanks for posting your paint.</h1> 
-                <div>Please <a href=${confirmUrl}>confirm your email</a > and we'll start showing your paint to people within 20 miles of your zipcode.<div>
+                <div>
+                Please <a href=${confirmUrl}>confirm your email</a > and we'll start showing your paint to people within 20 miles of your zipcode.</div>
+                <div>
+                  When you've successfully gotten rid of your paint, please click this link to <a href=${deleteUrl} >delete your paint.</a > 
                </div>
               </body><html>`;
   await resend.emails.send({
@@ -108,7 +112,7 @@ export async function sendConfirmationEmail(toAddress: string, paintId: string, 
 export async function DELETE(request: NextRequest) {
   const formData = await request.formData()
   const paintID = String(formData.get("paintID")) ?? "";
-  const token = String(formData.get("token")) ?? "";
+  const providedToken = String(formData.get("token")) ?? "";
   const client = await mongoClientConnection;
   const db = client.db('paints');
 
@@ -148,7 +152,7 @@ export async function DELETE(request: NextRequest) {
       ]).toArray();
     const thePaint = paint[0];
 
-    if (!thePaint || thePaint.secret !== token) {
+    if (!thePaint || thePaint.token !== providedToken) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
     }
 

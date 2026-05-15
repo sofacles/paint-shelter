@@ -37,6 +37,7 @@ export const getCombinedPaintAndEmail = async (paintID: string) => {
                 quantity: 1,
                 rgb: 1,
                 sheen: 1,
+                token: '$person.secret',
                 zipCode: 1
             }
         }
