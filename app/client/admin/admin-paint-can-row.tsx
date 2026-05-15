@@ -67,6 +67,7 @@ export const AdminPaintCanRow = (props: AdminPaintCanProps) => {
           onClick={async (e) => {
             const fd = new FormData()
             fd.append("paintID", paint._id)
+            fd.append("token", paint.token)
 
             const a = await fetch("/api/paint", { method: "DELETE", body: fd })
             if (a.ok) {

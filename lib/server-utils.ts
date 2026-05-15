@@ -17,6 +17,7 @@ export const convertToAdminPaintType = (mongoPaint: Document) => {
         name: mongoPaint.name,
         quantity: mongoPaint.quantity,
         sheen: mongoPaint.sheen,
+        token: mongoPaint.token,
         zipCode: mongoPaint.zipCode,
     };
 }

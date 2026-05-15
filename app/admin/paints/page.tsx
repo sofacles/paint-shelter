@@ -30,6 +30,7 @@ const PaintChipAdmin = async () => {
                 quantity: 1,
                 rgb: 1,
                 sheen: 1,
+                token: '$person.token',
                 zipCode: 1
 
             }
