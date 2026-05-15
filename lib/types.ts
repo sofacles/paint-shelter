@@ -25,7 +25,8 @@ export type NewPaint = Omit<PaintType, '_id' | 'postedOn'> & {
 };
 
 export type AdminPaintType = PaintType & {
-    email: string
+    email: string,
+    token: string //using this for the admin delete paint endpoint.  I might end up putting it on paint... but it's actually on PersonWithEmail, so...
 }
 
 export type MessageAboutPaint = {

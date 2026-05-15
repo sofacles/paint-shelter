@@ -2,6 +2,9 @@ import { ObjectId, type Document } from 'mongodb'
 import { revalidatePath } from "next/cache";
 import mongoClientConnection from '@/lib/dbAccess'
 import { getCombinedPaintAndEmail } from '@/lib/get-combined-paint-and-email'
+import dotEnv from "dotenv";
+
+dotEnv.config()
 
 
 export const convertToAdminPaintType = (mongoPaint: Document) => {
@@ -17,6 +20,7 @@ export const convertToAdminPaintType = (mongoPaint: Document) => {
         name: mongoPaint.name,
         quantity: mongoPaint.quantity,
         sheen: mongoPaint.sheen,
+        token: mongoPaint.token,
         zipCode: mongoPaint.zipCode,
     };
 }
@@ -81,4 +85,11 @@ export const setDonorEmailToConfirmed = async (paintId: string, isConfirmed = tr
         }
     }
     return false;
+}
+
+export const getBaseURL = () => {
+    if (process.env.NODE_ENV === 'development') {
+        return 'http://localhost:3000'
+    }
+    return 'scrap-paint.com';
 }

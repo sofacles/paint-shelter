@@ -6,26 +6,24 @@ import { BLANK_PNG_URL } from '@/lib/constants'
 
 export const ImageTile = ({ paint }: PaintTileProps) => {
     const { name, rgb, zipCode } = paint;
+    const actualRgb = rgb === 'no rgb' ? 'FFF' : rgb
     const rgbStyle = {
-        backgroundColor: `#${rgb}`,
+        backgroundColor: `#${actualRgb}`,
     };
 
     const tileTextStyle = {
         color: "#333",
     };
-
-    if (rgb) {
-        tileTextStyle.color = `#${ComplementaryColor(rgb)}`;
-    }
+    tileTextStyle.color = `#${ComplementaryColor(actualRgb)}`;
 
     return (
 
-        <div className={`flex flex-col overflow-hidden p-4 h-72 m-2 w-60 rounded-md`} style={rgbStyle}>
+        <div className={`flex flex-col overflow-hidden p-4 border border-emerald-500 h-72 m-2 w-60 rounded-md`} style={rgbStyle}>
             {paint.imageName.length > 0 ? (
                 <img alt="paint color" className="min-h-0 object-contain" width={200} src={paint.imageName} />
             ) : (
                 <img
-                    alt="paint color"
+                    alt="No RGB color providedr"
                     width={200}
                     src={BLANK_PNG_URL}
                 />
