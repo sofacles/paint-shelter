@@ -88,16 +88,16 @@ export async function sendConfirmationEmail(toAddress: string, paintId: string, 
   const resend = new Resend(process.env.RESEND_API_KEY);
   const confirmUrl = `${getBaseURL()}/confirm-donor-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
   const deleteUrl = `${getBaseURL()}/delete-paint?paintId=${paintId}&token=${slug}`;
-  //TODO: add the token to the delete link
-  // <div>When you've successfully gotten rid of your paint, please click this link to <a href=${deleteEmail} >delete your paint.</a > 
 
 
   const html = `<html><body><h1>Thanks for posting your paint.</h1> 
                 <div>
                 Please <a href=${confirmUrl}>confirm your email</a > and we'll start showing your paint to people within 20 miles of your zipcode.</div>
+                <p>If the link above doesn't work, try opening another tab and pasting ${confirmUrl} into the address bar.</p>
                 <div>
                   When you've successfully gotten rid of your paint, please click this link to <a href=${deleteUrl} >delete your paint.</a > 
                </div>
+                <p>If the link above doesn't work either, try pasting ${deleteUrl} into the address bar.</p>
               </body><html>`;
   await resend.emails.send({
     from: `noreply@${BASE_URL}`,

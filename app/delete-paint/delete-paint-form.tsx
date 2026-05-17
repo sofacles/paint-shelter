@@ -51,14 +51,14 @@ const DeletePaintForm = ({ paintId, token }: DeletePaintFormProps) => {
             />
         </div>
         {
-            deleteState === 'finished' && <p>
+            deleteState === 'finished' && <div>
                 <h2>Your paint is deleted. </h2>
                 <span> Thanks again for posting it. </span>
                 <a
                     className="text-xl mt-4 text-emerald-900 dark:text-emerald-100 hover:underline"
                     href="/give-away">Give away some more
                 </a>
-            </p>
+            </div>
         }
         <p>{errorState}</p>
     </div>
