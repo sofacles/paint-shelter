@@ -2,21 +2,23 @@ import { after, NextRequest, NextResponse } from "next/server";
 import dotEnv from 'dotenv';
 import { v4 as uuidv4 } from "uuid";
 import { Resend } from 'resend';
-import { ObjectId, type Document } from 'mongodb'
+import { ObjectId, InsertOneResult } from 'mongodb'
 import mongoClientConnection from "@/lib/dbAccess";
 import { PersonWithEmail } from "@/lib/types";
 import { BASE_URL } from '@/lib/constants'
+import { getBaseURL } from "@/lib/server-utils";
 
 
 dotEnv.config();
 const { RESEND_API_KEY } = process.env;
 export async function sendConfirmationEmailToPaintRecipient(toAddress: string, paintId: string, slug: string) {
     const resend = new Resend(RESEND_API_KEY);
-    const confirmUrl = `${BASE_URL}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
+    const confirmUrl = `${getBaseURL()}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
     const html = `<html><head>
     <style>a {color: blue;} a:hover {text-decoration:underline}</style> 
     </head><body><h1>Would you like this paint?</h1> 
-                  <div>Please <a href="https://${confirmUrl}">confirm your email</a> and we'll pass your message on to the owner of the paint </div>
+                  <div>Please <a href="${confirmUrl}">confirm your email</a> and we'll pass your message on to the owner of the paint </div>
+                  <div>If the link above doesn' work, try pasting this URL into your address bar: ${confirmUrl}.
                 </body><html>`;
     await resend.emails.send({
         from: `noreply@${BASE_URL}`,
@@ -49,7 +51,7 @@ export async function POST(request: NextRequest) {
         emailConfirmed: false
     }
 
-    let personWithEmailResult: Document;
+    let personWithEmailResult: InsertOneResult;
 
     try {
         //TODO: check if we already have this email.  If we do, we can skip this step.
@@ -62,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     const newMessage = {
         emailConfirmed: false,
-        interestedPartyEmail: new ObjectId(personWithEmailResult._id),
+        interestedPartyEmail: personWithEmailResult.insertedId,
         text: text,
         paintId: new ObjectId(paintId),
     };
