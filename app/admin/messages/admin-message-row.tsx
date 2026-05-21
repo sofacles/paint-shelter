@@ -13,6 +13,7 @@ const AdminMessageRow = (props: { messageInfo: MessageAboutPaintType }) => {
             <BTD>{messageInfo.messageText}</BTD>
             <BTD>{messageInfo.donorEmail}</BTD>
             <BTD>{messageInfo.recipientEmail}</BTD>
+            <BTD>{messageInfo.recipientEmailConfirmed ? 'Yes' : 'No'}</BTD>
             <BTD>{messageInfo.zipCode}</BTD>
         </tr>
     );

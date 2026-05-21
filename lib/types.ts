@@ -33,6 +33,7 @@ export type MessageAboutPaintType = {
     _id: string;
     donorEmail: string;
     recipientEmail: string;
+    recipientEmailConfirmed: boolean;
     messageText: string;
     paintName: string;
     zipCode: string;

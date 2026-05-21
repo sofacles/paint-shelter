@@ -47,6 +47,7 @@ const Page = async () => {
                     postedOn: 1,
                     donorEmail: '$donor.email',
                     recipientEmail: '$recipient.email',
+                    recipientEmailConfirmed: '$recipient.emailConfirmed',
                     messageText: '$message.text',
                     emailRef: 1,
                     zipCode: 1
@@ -72,6 +73,7 @@ const Page = async () => {
                         <th>Message Text</th>
                         <th>Donor Email</th>
                         <th>Recipient Email</th>
+                        <th>Recipient Email Confirmed</th>
                         <th>Zip Code</th>
                     </tr>
                 </thead>

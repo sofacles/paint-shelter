@@ -47,6 +47,7 @@ export const convertToMessageAboutPaintType = (mongoPaint: Document) => {
         _id: mongoPaint._id.toString(),
         donorEmail: mongoPaint.donorEmail,
         recipientEmail: mongoPaint.recipientEmail,
+        recipientEmailConfirmed: mongoPaint.recipientEmailConfirmed,
         messageText: mongoPaint.messageText,
         paintName: mongoPaint.name,
         zipCode: mongoPaint.zipCode
