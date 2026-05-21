@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     let personWithEmailResult: InsertOneResult;
 
     try {
-        //TODO: check if we already have this email.  If we do, we can skip this step.
+        console.warn(`Inserting a PWE for ${eMail}`)
         personWithEmailResult = await db.collection('personsWithEmails').insertOne(recipientWithEmail);
     } catch (err) {
         console.error("Unable to save a new personWithEmail");

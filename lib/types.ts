@@ -29,9 +29,12 @@ export type AdminPaintType = PaintType & {
     token: string //using this for the admin delete paint endpoint.  I might end up putting it on paint... but it's actually on PersonWithEmail, so...
 }
 
-export type MessageAboutPaint = {
-    email: string;
+export type MessageAboutPaintType = {
+    _id: string;
+    donorEmail: string;
+    recipientEmail: string;
     messageText: string;
+    paintName: string;
     zipCode: string;
 }
 export type PaintTileProps = {
