@@ -63,6 +63,11 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
           $unwind: '$message'
         },
         {
+          $match: {
+            'message._id': new ObjectId(messageId)
+          }
+        },
+        {
           $lookup: {
             from: 'personsWithEmails',
             localField: 'emailRef',
