@@ -11,9 +11,9 @@ import { getBaseURL } from "@/lib/server-utils";
 
 dotEnv.config();
 const { RESEND_API_KEY } = process.env;
-export async function sendConfirmationEmailToPaintRecipient(toAddress: string, paintId: string, slug: string) {
+export async function sendConfirmationEmailToPaintRecipient(toAddress: string, paintId: string, messageId: string, slug: string) {
     const resend = new Resend(RESEND_API_KEY);
-    const confirmUrl = `${getBaseURL()}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}`
+    const confirmUrl = `${getBaseURL()}/confirm-recipient-email?email=${encodeURIComponent(toAddress)}&token=${slug}&paintId=${paintId}&messageId=${messageId}`
     const html = `<html><head>
     <style>a {color: blue;} a:hover {text-decoration:underline}</style> 
     </head><body><h1>Would you like this paint?</h1> 
@@ -44,33 +44,18 @@ export async function POST(request: NextRequest) {
 
     const client = await mongoClientConnection;
     const db = client.db('paints');
-    //First, save their email
-    let recipientWithEmail: PersonWithEmail = {
-        email: eMail || '',
-        secret: uuidv4(),
-        emailConfirmed: false
-    }
-
-    let personWithEmailResult: InsertOneResult;
-
-    try {
-        //TODO: check if we already have this email.  If we do, we can skip this step.
-        personWithEmailResult = await db.collection('personsWithEmails').insertOne(recipientWithEmail);
-    } catch (err) {
-        console.error("Unable to save a new personWithEmail");
-        console.error(err)
-        return NextResponse.json({ success: false, error: `${err}` });
-    }
+    let insertedMessageResult: InsertOneResult;
 
     const newMessage = {
+        email: eMail || '',
+        secret: uuidv4(),
         emailConfirmed: false,
-        interestedPartyEmail: personWithEmailResult.insertedId,
         text: text,
         paintId: new ObjectId(paintId),
     };
     try {
         //save the message in the unconfirmed state
-        await db.collection('messages').insertOne(newMessage);
+        insertedMessageResult = await db.collection('messages').insertOne(newMessage);
     } catch (err) {
         console.error("Unable to save message");
         console.error(JSON.stringify(newMessage))
@@ -80,7 +65,9 @@ export async function POST(request: NextRequest) {
     }
 
     after(async () => {
-        sendConfirmationEmailToPaintRecipient(eMail, paintId, recipientWithEmail.secret)
+        if (insertedMessageResult) {
+            sendConfirmationEmailToPaintRecipient(eMail, paintId, insertedMessageResult.insertedId.toString(), newMessage.secret)
+        }
     })
     return NextResponse.json({ success: true, message: '' });
 

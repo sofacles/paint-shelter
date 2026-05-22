@@ -10,13 +10,13 @@ import { MessageAboutPaint } from "@/lib/types";
 //prevent this page from being prerendered, since it requires props
 export const dynamic = 'force-dynamic'
 
-export type ConfirmRecipientEmailPropsType = { searchParams: Promise<{ email?: string, token?: string, paintId?: string }> };
+export type ConfirmRecipientEmailPropsType = { searchParams: Promise<{ email?: string, token?: string, paintId?: string, messageId?: string }> };
 
 dotEnv.config();
 const { RESEND_API_KEY } = process.env;
 
 const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: ConfirmRecipientEmailPropsType) => {
-  const { token, paintId, email } = await searchParams;
+  const { token, paintId, email, messageId } = await searchParams;
   if (!token || token.length < 12 || !paintId || paintId.length < 12 || !email || email.length < 4) {
     return <div className="px-6 py-4" id="confirm-email-ssr">
       <p>Invalid request</p>
@@ -24,24 +24,25 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
   }
   const client = await mongoClientConnection
   const db = client.db('paints');
-  //see if the slug matches the token
-  const updatedRecipientPersonWithEmail = await db.collection('personsWithEmails').findOneAndUpdate(
-    { email, secret: token },
-    { $set: { emailConfirmed: true } },
-    { returnDocument: 'after' });
 
-  if (updatedRecipientPersonWithEmail == null) {
+
+  //get their message and mark its email as confirmed
+  const findThisMessageResult = await db.collection('messages').findOneAndUpdate({
+    _id: new ObjectId(messageId),
+    secret: token
+  },
+    { $set: { emailConfirmed: true } },
+    { returnDocument: 'after' })
+
+  //see if the slug matches the token
+
+  if (findThisMessageResult == null) {
     return (
-      <div className="px-6 py-4">
+      <div className="px-6 py-4 h-screen" id="confirm-email-ssr">
         <p>We were unable to find your user profile</p>
       </div>
     )
   }
-
-  //get their message and mark its email as confirmed
-  const findThisMessageResult = await db.collection('messages').findOneAndUpdate({ interestedPartyEmail: updatedRecipientPersonWithEmail._id },
-    { $set: { emailConfirmed: true } },
-    { returnDocument: 'after' })
 
   after(async () => {
     //send an email to the donor. First, get the paint donor's email address
@@ -94,7 +95,7 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
   })
 
   return (
-    <div className="px-6 py-4" id="confirm-email-ssr">
+    <div className="px-6 py-4 h-screen" id="confirm-email-ssr">
       <p>Email confirmed, thank you!</p>
     </div>
   );
