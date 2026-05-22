@@ -29,14 +29,18 @@ if (process.env.NODE_ENV === 'development') {
     // across requests within the same serverless function instance,
     // and clear on failure so the next request retries
     if (!(globalThis as any)._mongoClientConnection) {
-        client = new MongoClient(uri || '')
+        client = new MongoClient(uri || '', {
+            serverSelectionTimeoutMS: 5000,   // 
+            connectTimeoutMS: 10000,
+            maxPoolSize: 10,
+        })
         const promise = client.connect()
         promise.catch((ex) => {
             console.error("MongoDB connection failed in production")
             console.error(JSON.stringify(ex, Object.getOwnPropertyNames(ex)));
             (globalThis as any)._mongoClientConnection = undefined
         })
-        ;(globalThis as any)._mongoClientConnection = promise
+            ; (globalThis as any)._mongoClientConnection = promise
     }
     mongoClientConnection = (globalThis as any)._mongoClientConnection
 }
