@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import mongoClientConnection from '@/lib/dbAccess'
 import { getCombinedPaintAndEmail } from '@/lib/get-combined-paint-and-email'
 import dotEnv from "dotenv";
+import PaintChipAdmin from '@/app/admin/paints/page';
 
 dotEnv.config()
 
@@ -44,13 +45,14 @@ export const convertToPaintType = (p: Document) => {
 
 export const convertToMessageAboutPaintType = (mongoPaint: Document) => {
     return {
-        _id: mongoPaint._id.toString(),
+        messageId: mongoPaint.messageId.toString(),
+        paintId: mongoPaint._id.toString(),
         donorEmail: mongoPaint.donorEmail,
         recipientEmail: mongoPaint.recipientEmail,
         recipientEmailConfirmed: mongoPaint.recipientEmailConfirmed,
         messageText: mongoPaint.messageText,
         paintName: mongoPaint.name,
-        zipCode: mongoPaint.zipCode
+
     };
 }
 

@@ -43,14 +43,15 @@ const Page = async () => {
             { $unwind: '$recipient' },
             {
                 $project: {
+                    paintId: '$_id',
                     name: 1,
                     postedOn: 1,
                     donorEmail: '$donor.email',
                     recipientEmail: '$recipient.email',
                     recipientEmailConfirmed: '$recipient.emailConfirmed',
+                    messageId: '$message._id',
                     messageText: '$message.text',
-                    emailRef: 1,
-                    zipCode: 1
+
                 }
             }
         ]).toArray();
@@ -60,7 +61,7 @@ const Page = async () => {
         return convertToMessageAboutPaintType(p)
     });
     let thePaints = allTheMessages.map((msg) => {
-        return <AdminMessageRow key={msg._id} messageInfo={msg} />;
+        return <AdminMessageRow key={msg.messageId} messageInfo={msg} />;
     });
 
     return (
@@ -74,7 +75,7 @@ const Page = async () => {
                         <th>Donor Email</th>
                         <th>Recipient Email</th>
                         <th>Recipient Email Confirmed</th>
-                        <th>Zip Code</th>
+                        <th>Message ID</th>
                     </tr>
                 </thead>
                 <tbody>{thePaints}</tbody>

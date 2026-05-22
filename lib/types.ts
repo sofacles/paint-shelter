@@ -30,13 +30,13 @@ export type AdminPaintType = PaintType & {
 }
 
 export type MessageAboutPaintType = {
-    _id: string;
+    paintId: string;
     donorEmail: string;
+    messageId: string;
     recipientEmail: string;
     recipientEmailConfirmed: boolean;
     messageText: string;
     paintName: string;
-    zipCode: string;
 }
 export type PaintTileProps = {
     paint: PaintType;
