@@ -5,7 +5,7 @@ import { Resend } from 'resend';
 import mongoClientConnection from '@/lib/dbAccess'
 import { ObjectId } from 'mongodb';
 import { BASE_URL } from '@/lib/constants'
-import { MessageAboutPaint } from "@/lib/types";
+import { MessageAboutPaintType } from "@/lib/types";
 
 //prevent this page from being prerendered, since it requires props
 export const dynamic = 'force-dynamic'
@@ -34,8 +34,6 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
     { $set: { emailConfirmed: true } },
     { returnDocument: 'after' })
 
-  //see if the slug matches the token
-
   if (findThisMessageResult == null) {
     return (
       <div className="px-6 py-4 h-screen" id="confirm-email-ssr">
@@ -46,8 +44,8 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
 
   after(async () => {
     //send an email to the donor. First, get the paint donor's email address
-    const thePaintInQuestionAggregated = await db.collection('paintCans')
-      .aggregate<MessageAboutPaint>([
+    const theMessageInQuestionAggregated = await db.collection('paintCans')
+      .aggregate<MessageAboutPaintType>([
         {
           $match: {
             _id: new ObjectId(paintId)
@@ -83,13 +81,11 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
           }
         }
       ])
-    const thePaintInQuestion = await thePaintInQuestionAggregated.toArray();
-    const thePaint = thePaintInQuestion[0];
-    if (thePaint) {
-      const { email: donorEmail, messageText, zipCode } = thePaint;
+    const theMessageInQuestion = await theMessageInQuestionAggregated.toArray();
+    const theMessage = theMessageInQuestion[0];
+    if (theMessage) {
+      const { donorEmail, messageText, paintId } = theMessage;
       sendMessageToDonorInEmail(donorEmail, paintId, messageText)
-      revalidatePath('/latest-paints');
-      revalidatePath(`/${zipCode}`);
     }
 
   })

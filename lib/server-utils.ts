@@ -42,6 +42,19 @@ export const convertToPaintType = (p: Document) => {
     };
 }
 
+export const convertToMessageAboutPaintType = (mongoPaint: Document) => {
+    return {
+        messageId: mongoPaint.messageId.toString(),
+        paintId: mongoPaint._id.toString(),
+        donorEmail: mongoPaint.donorEmail,
+        recipientEmail: mongoPaint.recipientEmail,
+        recipientEmailConfirmed: mongoPaint.recipientEmailConfirmed,
+        messageText: mongoPaint.messageText,
+        paintName: mongoPaint.name,
+
+    };
+}
+
 export const setDonorEmailToConfirmed = async (paintId: string, isConfirmed = true) => {
     console.warn("at the top of setDonorEmailToConfirmed")
     const client = await mongoClientConnection;
