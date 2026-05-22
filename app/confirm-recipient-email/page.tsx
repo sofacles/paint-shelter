@@ -63,18 +63,23 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
           $unwind: '$message'
         },
         {
+          $match: {
+            'message._id': new ObjectId(messageId)
+          }
+        },
+        {
           $lookup: {
             from: 'personsWithEmails',
             localField: 'emailRef',
             foreignField: '_id',
-            as: 'person'
+            as: 'donor'
           }
         },
-        { $unwind: '$person' },
+        { $unwind: '$donor' },
         {
           $project: {
             postedOn: 1,
-            email: '$person.email',
+            donorEmail: '$donor.email',
             messageText: '$message.text',
             emailRef: 1,
             zipCode: 1
@@ -84,7 +89,7 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
     const theMessageInQuestion = await theMessageInQuestionAggregated.toArray();
     const theMessage = theMessageInQuestion[0];
     if (theMessage) {
-      const { donorEmail, messageText, paintId } = theMessage;
+      const { donorEmail, messageText } = theMessage;
       sendMessageToDonorInEmail(donorEmail, paintId, messageText)
     }
 
