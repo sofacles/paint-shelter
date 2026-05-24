@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     after(async () => {
         if (insertedMessageResult) {
-            sendConfirmationEmailToPaintRecipient(eMail, paintId, insertedMessageResult.insertedId.toString(), newMessage.secret)
+            await sendConfirmationEmailToPaintRecipient(eMail, paintId, insertedMessageResult.insertedId.toString(), newMessage.secret)
         }
     })
     return NextResponse.json({ success: true, message: '' });

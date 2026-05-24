@@ -106,7 +106,7 @@ const ConfirmRecipientEmailAddressAndSendMailToDonor = async ({ searchParams }: 
     if (theMessage) {
       const { donorEmail, messageText } = theMessage;
       console.warn('after handler was able to get the donor email and message text', donorEmail, messageText);
-      sendMessageToDonorInEmail(donorEmail, paintId, messageText)
+      await sendMessageToDonorInEmail(donorEmail, paintId, messageText)
     }
 
   })
