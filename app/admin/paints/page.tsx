@@ -6,37 +6,36 @@ import { convertToAdminPaintType } from '@/lib/server-utils';
 const PaintChipAdmin = async () => {
     const client = await mongoClientConnection
     const db = client.db('paints')
-    const paintsWithEmails = await db.collection('paintCans').aggregate<AdminPaintType>([
-        {
-            $lookup: {
-                from: 'personWithEmail',       // the collection to join
-                localField: 'emailRef',        // field in paintCans
-                foreignField: '_id',           // field in personWithEmail
-                as: 'person'                   // output array field name
-            }
-        },
-        {
-            $unwind: '$person'               // flatten the array to a single object
-        },
-        {
-            $project: {                      // shape the output
-                brand: 1,
-                email: '$person.email',
-                emailConfirmed: '$person.emailConfirmed',
-                emailRef: 1,
-                imageName: 1,
-                name: 1,
-                postedOn: 1,
-                quantity: 1,
-                rgb: 1,
-                sheen: 1,
-                token: '$person.token',
-                zipCode: 1
-
-            }
-        }
-    ])
-        .toArray();
+   const paintsWithEmails = await db.collection('paintCans').aggregate<AdminPaintType>([
+    {
+      $lookup: {
+        from: 'personsWithEmails',       // the collection to join
+        localField: 'emailRef',        // field in paintCans
+        foreignField: '_id',           // field in personWithEmail
+        as: 'person'                   // output array field name
+      }
+    },
+    {
+      $unwind: '$person'               // flatten the array to a single object
+    },
+    {
+      $project: {                      // shape the output
+        brand: 1,
+        email: '$person.email',
+        emailConfirmed: '$person.emailConfirmed',
+        emailRef: 1,
+        imageName: 1,
+        name: 1,
+        postedOn: 1,
+        quantity: 1,
+        rgb: 1,
+        sheen: 1,
+        token: '$person.secret',
+        zipCode: 1,
+      }
+    }
+  ]).toArray()
+        debugger;
 
     const allPaints: Array<AdminPaintType> = paintsWithEmails.map((p) => {
         return convertToAdminPaintType(p)

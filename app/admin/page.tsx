@@ -53,6 +53,5 @@ export default async function Home() {
     <div>
       <PaintChipAdmin />
 
-      <AdminSPA initialPaints={allPaints} />
     </div>)
 }
