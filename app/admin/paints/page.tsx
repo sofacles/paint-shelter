@@ -3,6 +3,7 @@ import mongoClientConnection from '@/lib/dbAccess'
 import { convertToAdminPaintType } from '@/lib/server-utils';
 import { deletePaint } from '@/app/admin/paints/actions'
 import {BLANK_PNG_URL} from '@/lib/constants';
+import DeleteButton from '@/app/admin/paints/delete-button';
 
 
 const PaintChipAdmin = async () => {
@@ -71,14 +72,7 @@ const PaintChipAdmin = async () => {
                 />
             </td>
             <td className="border px-4 py-2">
-                <form action={deletePaint}>
-                    <input type="hidden" name="_id" value={paint._id.toString()} />
-                    <button
-                        className="bg-emerald-400 border-2 rounded-md p-1  hover:border-red-500"
-                    >
-                        delete
-                    </button>
-                </form>
+                <DeleteButton paintId={paint._id.toString()} />
             </td>
         </tr>;
     });
