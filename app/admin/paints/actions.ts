@@ -1,5 +1,6 @@
 import { ObjectId } from 'mongodb'
 import mongoClientConnection from '@/lib/dbAccess'
+import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
 
 
 
@@ -16,6 +17,7 @@ export const deletePaint = async (formData: FormData) => {
         const queryCondition = new ObjectId(rawId);
         // You can now safely pass 'queryCondition' to your query
         db.collection('paintCans').deleteOne({ _id: queryCondition });
+        revalidatePath('/admin/paints');
         //return "Paint deleted successfully";
     } else {
         // Handle the missing, null, or invalid ID scenario

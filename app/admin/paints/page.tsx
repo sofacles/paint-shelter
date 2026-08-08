@@ -2,6 +2,7 @@ import { AdminPaintType } from '@/lib/types'
 import mongoClientConnection from '@/lib/dbAccess'
 import { convertToAdminPaintType } from '@/lib/server-utils';
 import { deletePaint } from '@/app/admin/paints/actions'
+import {BLANK_PNG_URL} from '@/lib/constants';
 
 
 const PaintChipAdmin = async () => {
@@ -46,9 +47,6 @@ const PaintChipAdmin = async () => {
         return convertToAdminPaintType(p)
     });
 
-    //const deletePaintWithId = deletePaint.bind(null, paint._id.toString());
-
-
 
     let thePaints = allPaints.map((paint) => {
         return <tr key={`tr-${paint._id}`}>
@@ -57,10 +55,10 @@ const PaintChipAdmin = async () => {
             </td>
 
             <td className="border px-4 py-2">
-                {paint.imageName ? (
+                {paint.imageName !== BLANK_PNG_URL ? (
                     <img alt="paint color" style={imgStyle} src={paint.imageName} />
                 ) : (
-                    <div style={{backgroundColor: `#${paint.rgb}`,height: "30px", width: "160px", }}>just RGB somehow</div>
+                    <div style={{backgroundColor: `#${paint.rgb}`,height: "30px", width: "160px", }}>from RGB picker</div>
                 )}
             </td>
             <td className="border px-4 py-2">{paint.email}</td>
@@ -73,7 +71,7 @@ const PaintChipAdmin = async () => {
                 />
             </td>
             <td className="border px-4 py-2">
-                <form action={deletePaint} method="POST">
+                <form action={deletePaint}>
                     <input type="hidden" name="_id" value={paint._id.toString()} />
                     <button
                         className="bg-emerald-400 border-2 rounded-md p-1  hover:border-red-500"
@@ -84,8 +82,6 @@ const PaintChipAdmin = async () => {
             </td>
         </tr>;
     });
-
-
 
     return (
         <div id="admin-layout">
