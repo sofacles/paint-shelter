@@ -1,4 +1,3 @@
-import { ObjectId } from 'mongodb'
 import { MessageAboutPaintType } from '@/lib/types'
 import mongoClientConnection from '@/lib/dbAccess'
 import AdminMessageRow from '@/app/admin/messages/admin-message-row';
@@ -7,7 +6,6 @@ import { convertToMessageAboutPaintType } from '@/lib/server-utils';
 const Page = async () => {
     const client = await mongoClientConnection
     const db = client.db('paints')
-    //experiment: can I recreate the repro the wrong message problem?
     const allMessaages = await db.collection('paintCans')
         .aggregate<MessageAboutPaintType>([
             {
