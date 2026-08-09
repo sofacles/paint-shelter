@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
   const eMail = getFormString("email");
   const client = await mongoClientConnection;
   const db = client.db('paints');
-  //First, save their email
+  //First, save their email - TODO: decide whether we consider a previously existing email to be reused.  This might be handy for blocking problem users.
   let personWithEmail: PersonWithEmail = {
     email: eMail || '',
     secret: uuidv4(),

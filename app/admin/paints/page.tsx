@@ -1,9 +1,10 @@
 import { AdminPaintType } from '@/lib/types'
 import mongoClientConnection from '@/lib/dbAccess'
 import { convertToAdminPaintType } from '@/lib/server-utils';
-import { deletePaint } from '@/app/admin/paints/actions'
+import { updateEmailConfirmedOnPaint } from '@/app/admin/paints/actions'
 import {BLANK_PNG_URL} from '@/lib/constants';
 import DeleteButton from '@/app/admin/paints/delete-button';
+import ToggleEmailConfirmed from '@/app/admin/paints/toggle-email-confirmed';
 
 
 const PaintChipAdmin = async () => {
@@ -64,12 +65,7 @@ const PaintChipAdmin = async () => {
             </td>
             <td className="border px-4 py-2">{paint.email}</td>
             <td className="border px-4 py-2">
-                email confirmed?
-                <input
-                    className="ml-2"
-                    type="checkbox"
-                    defaultChecked={paint.emailConfirmed}
-                />
+                <ToggleEmailConfirmed paintId={paint._id.toString()} emailConfirmed={paint.emailConfirmed} />
             </td>
             <td className="border px-4 py-2">
                 <DeleteButton paintId={paint._id.toString()} />
