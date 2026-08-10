@@ -10,7 +10,7 @@ const DeleteButton = ({ messageId }: { messageId: string }) => {
                 className="bg-emerald-400 border-2 rounded-md p-1  hover:border-red-500"
                 type="submit"
             >
-                Delete bees
+                Delete
             </button>
         </form>
     );
