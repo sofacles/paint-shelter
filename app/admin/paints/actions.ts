@@ -4,11 +4,7 @@ import { ObjectId } from 'mongodb'
 import mongoClientConnection from '@/lib/dbAccess'
 import { revalidatePath } from 'next/dist/server/web/spec-extension/revalidate';
 
-
-
-
 export const deletePaint = async (formData: FormData) => {
-
     const client = await mongoClientConnection
     const db = client.db('paints')
     const rawId = formData.get('_id'); // Type: FormDataEntryValue | null

@@ -2,7 +2,6 @@ import mongoClientConnection from '@/lib/dbAccess'
 import type { AdminPaintType } from '@/lib/types';
 import PaintChipAdmin from '@/app/admin/paints/page'
 import { ImageTile } from '@/app/image-tile';
-import AdminSPA from "@/app/client/admin/admin-spa"
 import { convertToAdminPaintType } from '@/lib/server-utils';
 
 
